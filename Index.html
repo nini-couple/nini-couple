@@ -561,6 +561,13 @@ document.querySelectorAll('.navlinks a').forEach(link=>{
  });
 });
 </script>
+ <script type="module">
+import { supabase } from './supabase.js';
+
+window.supabase = supabase;
+
+console.log('Supabase client connected');
+ </script>
 
 </body>
 </html>
