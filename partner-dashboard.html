@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NiNi Couple | Partner Dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f4f5f8;
+      color: #202432;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      max-width: 700px;
+      margin: 35px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 3px 18px #00000012;
+    }
+
+    h1 { margin-top: 0; }
+
+    button {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: #252b3b;
+      color: white;
+      font-size: 15px;
+    }
+
+    #status { color: #555; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>NiNi Couple — Partner Dashboard</h1>
+    <p id="welcome">Checking account...</p>
+    <p id="status">Loading dashboard...</p>
+    <button id="logout">Logout</button>
+  </main>
+
+  <script type="module">
+    import { getCurrentProfile, signOut } from './auth.js';
+
+    const welcome = document.getElementById('welcome');
+    const status = document.getElementById('status');
+
+    const session = await getCurrentProfile();
+
+    if (!session || session.profile.role !== 'partner') {
+      window.location.replace('./login.html');
+    } else {
+      welcome.textContent =
+        `Welcome, ${session.profile.display_name || 'Partner'}`;
+
+      status.textContent =
+        'Partner account verified. Dashboard is ready for the next features.';
+    }
+
+    document.getElementById('logout').addEventListener('click', async () => {
+      await signOut();
+      window.location.replace('./login.html');
+    });
+  </script>
+</body>
+</html>
