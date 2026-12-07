@@ -1,0 +1,566 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="NiNi Couple — Our Little Universe.">
+<title>NiNi Couple | Our Little Universe</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+ --bg:#09090b;
+ --panel:#111115;
+ --gold:#c9a96e;
+ --gold2:#e8d2a4;
+ --white:#f5f0e7;
+ --muted:#aaa39a;
+ --line:rgba(201,169,110,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+ background:var(--bg);color:var(--white);
+ font-family:Montserrat,sans-serif;
+ overflow-x:hidden;line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.container{width:90%;max-width:1200px;margin:auto}
+.gold{color:var(--gold)}
+.section{padding:110px 0}
+.section-head{text-align:center;margin-bottom:55px}
+.section-head .eyebrow{
+ color:var(--gold);letter-spacing:5px;font-size:10px;
+ text-transform:uppercase;
+}
+.section-head h2{
+ font:400 clamp(38px,6vw,58px) 'Cormorant Garamond',serif;
+ margin:10px 0;
+}
+.section-head p{font-size:12px;color:var(--muted)}
+.line{
+ width:65px;height:1px;background:var(--gold);
+ margin:18px auto;
+}
+header{
+ position:fixed;top:0;width:100%;z-index:1000;
+ background:rgba(9,9,11,.88);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);
+}
+nav{
+ height:82px;display:flex;align-items:center;
+ justify-content:space-between;
+}
+.brand{
+ font:500 30px 'Cormorant Garamond',serif;
+ letter-spacing:2px;color:var(--gold);
+}
+.brand span{font-size:20px}
+.navlinks{display:flex;align-items:center;gap:26px}
+.navlinks a{
+ font-size:10px;letter-spacing:1.5px;
+ text-transform:uppercase;color:#ddd;
+ transition:.3s;
+}
+.navlinks a:hover{color:var(--gold)}
+.navlinks .nav-contact{
+ border:1px solid var(--gold);padding:10px 16px;color:var(--gold)
+}
+.menu{
+ display:none;background:none;border:0;
+ color:var(--gold);font-size:24px;
+}
+.hero{
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;text-align:center;
+ position:relative;
+ background:
+ linear-gradient(90deg,rgba(5,5,7,.82),rgba(5,5,7,.43),rgba(5,5,7,.82)),
+ linear-gradient(0deg,#09090b,transparent 35%),
+ url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=90') center/cover;
+}
+.hero-content{padding:130px 15px 100px;position:relative}
+.hero-top{
+ color:var(--gold2);font-size:10px;
+ letter-spacing:6px;text-transform:uppercase;
+}
+.infinity{
+ color:var(--gold);font:300 75px 'Cormorant Garamond',serif;
+ margin:5px 0;
+ animation:glow 3s ease-in-out infinite alternate;
+}
+@keyframes glow{
+ from{text-shadow:0 0 8px rgba(201,169,110,.15)}
+ to{text-shadow:0 0 35px rgba(201,169,110,.8)}
+}
+.hero h1{
+ font:300 clamp(65px,12vw,125px) 'Cormorant Garamond',serif;
+ letter-spacing:3px;line-height:1;
+}
+.hero h1 span{color:var(--gold)}
+.hero-sub{
+ margin-top:23px;font-size:11px;
+ letter-spacing:4px;color:#ddd;
+}
+.hero-buttons{
+ margin-top:42px;display:flex;
+ gap:16px;justify-content:center;flex-wrap:wrap;
+}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-width:175px;padding:14px 22px;
+ font-size:10px;letter-spacing:2px;text-transform:uppercase;
+ border:1px solid var(--gold);transition:.35s;
+}
+.btn.gold-btn{background:var(--gold);color:#100e0b}
+.btn:hover{background:var(--white);border-color:var(--white);color:#111}
+.scroll{
+ position:absolute;bottom:25px;left:50%;
+ transform:translateX(-50%);
+ color:var(--gold);font-size:9px;letter-spacing:3px;
+}
+.about-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:35px;margin-top:55px;
+}
+.profile{
+ background:linear-gradient(145deg,#17171b,#0d0d10);
+ border:1px solid var(--line);
+ text-align:center;padding:45px 25px;
+ position:relative;overflow:hidden;
+ transition:.4s;
+}
+.profile:hover{transform:translateY(-8px);border-color:var(--gold)}
+.profile:before{
+ content:"";position:absolute;inset:10px;
+ border:1px solid rgba(201,169,110,.09);
+ pointer-events:none;
+}
+.profile-icon{
+ width:100px;height:100px;border-radius:50%;
+ border:1px solid var(--gold);
+ display:grid;place-items:center;
+ margin:0 auto 23px;
+ font:50px 'Cormorant Garamond',serif;color:var(--gold);
+ background:#0a0a0c;
+}
+.profile h3{
+ font:400 36px 'Cormorant Garamond',serif;
+}
+.role{
+ color:var(--gold);font-size:9px;
+ letter-spacing:4px;margin:6px 0 18px;
+}
+.profile p{color:var(--muted);font-size:11px}
+.about-note{
+ max-width:750px;margin:45px auto 0;
+ text-align:center;color:#c5beb4;font-size:13px;
+}
+#anniversary{
+ background:linear-gradient(180deg,#0d0d10,#15130f,#0d0d10);
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+}
+.anniv-date{
+ color:var(--gold2);letter-spacing:5px;
+ font-size:12px;margin:20px 0;
+}
+.counter{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:17px;max-width:800px;margin:40px auto;
+}
+.counter-item{
+ padding:30px 12px;
+ border:1px solid var(--line);
+ background:rgba(0,0,0,.24);
+}
+.counter-item strong{
+ display:block;color:var(--gold);
+ font:400 55px 'Cormorant Garamond',serif;
+}
+.counter-item span{
+ color:var(--muted);font-size:9px;
+ letter-spacing:3px;
+}
+.next-date{color:var(--gold);font-size:12px}
+.gallery-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:17px;
+}
+.gallery-card{
+ position:relative;overflow:hidden;height:330px;
+ background:#161619;border:1px solid var(--line);
+}
+.gallery-card img{
+ width:100%;height:100%;object-fit:cover;
+ transition:transform .7s;
+ filter:brightness(.78);
+}
+.gallery-card:hover img{
+ transform:scale(1.09);filter:brightness(1);
+}
+.gallery-caption{
+ position:absolute;bottom:0;left:0;width:100%;
+ padding:30px 15px 15px;
+ background:linear-gradient(transparent,rgba(0,0,0,.8));
+ font:22px 'Cormorant Garamond',serif;
+}
+.gallery-more{text-align:center;margin-top:35px}
+.video-section{background:#101014}
+.video-placeholder{
+ max-width:850px;margin:auto;text-align:center;
+ border:1px solid var(--line);
+ padding:80px 20px;
+ background:linear-gradient(135deg,#18171a,#0c0c0f);
+}
+.play{
+ width:75px;height:75px;border-radius:50%;
+ border:1px solid var(--gold);
+ display:grid;place-items:center;
+ color:var(--gold);font-size:20px;margin:0 auto 25px;
+}
+.video-placeholder h3{
+ font:35px 'Cormorant Garamond',serif;margin-bottom:8px;
+}
+.video-placeholder p{font-size:11px;color:var(--muted)}
+.timeline{max-width:750px;margin:auto;position:relative}
+.timeline:before{
+ content:"";position:absolute;left:12px;top:8px;bottom:8px;
+ width:1px;background:var(--gold);
+}
+.timeline-item{position:relative;padding:0 0 40px 48px}
+.timeline-item:before{
+ content:"";position:absolute;left:7px;top:9px;
+ width:11px;height:11px;border-radius:50%;
+ background:var(--gold);box-shadow:0 0 12px var(--gold);
+}
+.timeline-item small{
+ color:var(--gold);letter-spacing:3px;font-size:9px;
+}
+.timeline-item h3{
+ font:32px 'Cormorant Garamond',serif;margin:5px 0;
+}
+.timeline-item p{font-size:12px;color:var(--muted)}
+#contact{
+ background:linear-gradient(180deg,#101014,#09090b);
+ border-top:1px solid var(--line);
+}
+.contact-box{
+ max-width:850px;margin:auto;padding:55px 25px;
+ text-align:center;background:#111115;
+ border:1px solid var(--line);
+}
+.contact-box h3{
+ font:40px 'Cormorant Garamond',serif;
+}
+.contact-box p{color:var(--muted);font-size:12px;margin:10px 0 30px}
+.socials{
+ display:flex;justify-content:center;gap:18px;flex-wrap:wrap;
+}
+.social{
+ min-width:145px;padding:15px 20px;
+ border:1px solid var(--line);
+ color:var(--gold);font-size:11px;
+ letter-spacing:1px;transition:.3s;
+}
+.social i{margin-right:8px;font-size:16px}
+.social:hover{background:var(--gold);color:#111}
+footer{
+ text-align:center;padding:50px 15px 30px;
+ background:#060607;border-top:1px solid var(--line);
+}
+.footer-brand{
+ font:38px 'Cormorant Garamond',serif;color:var(--gold);
+}
+footer p{font-size:10px;color:var(--muted);margin-top:9px}
+.back-top{
+ position:fixed;right:20px;bottom:20px;
+ width:40px;height:40px;background:var(--gold);
+ color:#111;display:grid;place-items:center;
+ z-index:50;
+}
+@media(max-width:850px){
+ .menu{display:block}
+ .navlinks{
+  display:none;position:absolute;top:82px;left:0;width:100%;
+  background:#101014;padding:25px;
+  flex-direction:column;gap:22px;
+  border-bottom:1px solid var(--line);
+ }
+ .navlinks.show{display:flex}
+ .about-grid{gap:15px}
+ .gallery-card{height:250px}
+}
+@media(max-width:600px){
+ .section{padding:80px 0}
+ .hero{min-height:90vh}
+ .hero-top{letter-spacing:3px;font-size:9px}
+ .hero-sub{font-size:9px;letter-spacing:2px}
+ .about-grid{grid-template-columns:1fr}
+ .counter{gap:8px}
+ .counter-item{padding:19px 4px}
+ .counter-item strong{font-size:35px}
+ .counter-item span{font-size:7px;letter-spacing:1px}
+ .gallery-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .gallery-card{height:190px}
+ .gallery-caption{font-size:16px;padding:20px 8px 8px}
+ .social{min-width:125px}
+ .contact-box{padding:40px 15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+<a href="#home" class="brand">NiNi <span>ᥫ᭡</span></a>
+<button class="menu" aria-label="Open menu" onclick="document.querySelector('.navlinks').classList.toggle('show')">
+<i class="fa-solid fa-bars"></i>
+</button>
+<div class="navlinks">
+<a href="#home">Home</a>
+<a href="#about">About Us</a>
+<a href="#anniversary">Anniversary</a>
+<a href="#gallery">Gallery</a>
+<a href="#videos">Videos</a>
+<a href="#story">Our Story</a>
+<a href="#contact" class="nav-contact">Contact Us</a>
+</div>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="hero-top">A beautiful journey · A timeless love</div>
+<div class="infinity">∞</div>
+<h1>NiNi <span>Couple</span></h1>
+<p class="hero-sub">OUR LITTLE UNIVERSE · OUR FOREVER STORY</p>
+<div class="hero-buttons">
+<a class="btn gold-btn" href="#gallery">Explore Memories</a>
+<a class="btn" href="#story">Discover Our Story</a>
+</div>
+</div>
+<div class="scroll">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<section class="section" id="about">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">THE HEART OF OUR UNIVERSE</div>
+<h2>About <span class="gold">Us</span></h2>
+<div class="line"></div>
+<p>Two names · One beautiful journey</p>
+</div>
+<div class="about-grid">
+<div class="profile">
+<div class="profile-icon">♔</div>
+<h3>Nishchal Timalsina</h3>
+<div class="role">THE OWNER</div>
+<p>Welcome to our little universe.</p>
+</div>
+<div class="profile">
+<div class="profile-icon">♕</div>
+<h3>Nirjala Sapkota</h3>
+<div class="role">THE PARTNER</div>
+<p>A special place for our memories.</p>
+</div>
+</div>
+<div class="about-note">
+A little world of photographs, films, words and moments.
+A place where our beautiful memories live forever.
+</div>
+</div>
+</section>
+
+<section class="section" id="anniversary">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">A DATE TO REMEMBER</div>
+<h2>Our <span class="gold">Anniversary</span></h2>
+<div class="line"></div>
+<div class="anniv-date">14 MAY 2026</div>
+</div>
+<div class="counter">
+<div class="counter-item"><strong id="years">0</strong><span>YEARS</span></div>
+<div class="counter-item"><strong id="months">0</strong><span>MONTHS</span></div>
+<div class="counter-item"><strong id="days">0</strong><span>DAYS</span></div>
+<div class="counter-item"><strong id="hours">0</strong><span>HOURS</span></div>
+</div>
+<p class="next-date" style="text-align:center" id="nextAnniversary"></p>
+</div>
+</section>
+
+<section class="section" id="gallery">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">THE ART OF REMEMBERING</div>
+<h2>Our <span class="gold">Gallery</span></h2>
+<div class="line"></div>
+<p>Every photograph holds a beautiful moment.</p>
+</div>
+<div class="gallery-grid">
+<div class="gallery-card">
+<img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=85" alt="Memory">
+<div class="gallery-caption">Beautiful Moments</div>
+</div>
+<div class="gallery-card">
+<img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=85" alt="Memory">
+<div class="gallery-caption">Forever Together</div>
+</div>
+<div class="gallery-card">
+<img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=700&q=85" alt="Memory">
+<div class="gallery-caption">Little Memories</div>
+</div>
+</div>
+<div class="gallery-more">
+<p style="font-size:11px;color:var(--muted)">Our personal photographs will be added to this gallery.</p>
+</div>
+</div>
+</section>
+
+<section class="section video-section" id="videos">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">MEMORIES IN MOTION</div>
+<h2>Video <span class="gold">Memories</span></h2>
+<div class="line"></div>
+<p>Little moments, captured forever.</p>
+</div>
+<div class="video-placeholder">
+<div class="play"><i class="fa-solid fa-play"></i></div>
+<h3>Our Special Moments</h3>
+<p>Our personal videos and beautiful memories will appear here.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="story">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">CHAPTERS OF OUR LIFE</div>
+<h2>Our Love <span class="gold">Story</span></h2>
+<div class="line"></div>
+<p>A story that belongs to us.</p>
+</div>
+<div class="timeline">
+<div class="timeline-item">
+<small>CHAPTER 01</small>
+<h3>Our Beginning</h3>
+<p>Our real beginning and first meeting story will be added here.</p>
+</div>
+<div class="timeline-item">
+<small>CHAPTER 02</small>
+<h3>Our Journey</h3>
+<p>Every special moment and memory will find its place here.</p>
+</div>
+<div class="timeline-item">
+<small>14 MAY 2026</small>
+<h3>Our Anniversary</h3>
+<p>A special date in our beautiful journey together.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">LET'S STAY CONNECTED</div>
+<h2>Contact <span class="gold">Us</span></h2>
+<div class="line"></div>
+<p>Find us on our social platforms.</p>
+</div>
+<div class="contact-box">
+<h3>Stay Connected</h3>
+<p>Follow our journey and connect with NiNi Couple.</p>
+<div class="socials">
+<a class="social" href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+<i class="fa-brands fa-facebook-f"></i> Facebook
+</a>
+<a class="social" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+<i class="fa-brands fa-instagram"></i> Instagram
+</a>
+<a class="social" href="#" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+<i class="fa-brands fa-tiktok"></i> TikTok
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="footer-brand">NiNi ᥫ᭡ Couple</div>
+<p>OUR LITTLE UNIVERSE · OUR FOREVER STORY</p>
+<p>Made with love ♡</p>
+<p>© <span id="copyrightYear"></span> NiNi Couple. All rights reserved.</p>
+</footer>
+
+<a href="#home" class="back-top" aria-label="Back to top">
+<i class="fa-solid fa-arrow-up"></i>
+</a>
+
+<script>
+const startDate = new Date(2026, 4, 14);
+
+function updateAnniversary(){
+ const now = new Date();
+ if(now < startDate){
+  document.getElementById('years').textContent='0';
+  document.getElementById('months').textContent='0';
+  document.getElementById('days').textContent='0';
+  document.getElementById('hours').textContent='0';
+ }else{
+  let years = now.getFullYear()-startDate.getFullYear();
+  let anchor = new Date(startDate);
+  anchor.setFullYear(startDate.getFullYear()+years);
+  if(anchor>now){
+   years--;
+   anchor.setFullYear(startDate.getFullYear()+years);
+  }
+  let months=0;
+  let cursor=new Date(anchor);
+  while(true){
+   let next=new Date(cursor);
+   next.setMonth(next.getMonth()+1);
+   if(next>now)break;
+   cursor=next;
+   months++;
+  }
+  const elapsed=now-cursor;
+  document.getElementById('years').textContent=years;
+  document.getElementById('months').textContent=months;
+  document.getElementById('days').textContent=Math.floor(elapsed/86400000);
+  document.getElementById('hours').textContent=Math.floor((elapsed%86400000)/3600000);
+ }
+ let nextDate=new Date(startDate);
+ nextDate.setFullYear(now.getFullYear());
+ if(now>=nextDate)nextDate.setFullYear(now.getFullYear()+1);
+ const remaining=Math.ceil((nextDate-now)/86400000);
+ document.getElementById('nextAnniversary').textContent=
+ 'Next Anniversary · '+remaining+' days to go ♡';
+}
+updateAnniversary();
+setInterval(updateAnniversary,3600000);
+document.getElementById('copyrightYear').textContent=new Date().getFullYear();
+
+document.querySelectorAll('.navlinks a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  document.querySelector('.navlinks').classList.remove('show');
+ });
+});
+</script>
+
+</body>
+</html>
