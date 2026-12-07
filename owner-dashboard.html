@@ -41,25 +41,6 @@
     <button id="logout">Logout</button>
   </main>
 
-  <script type="module">
-    import { getCurrentProfile, signOut } from './auth.js';
-
-    const welcome = document.getElementById('welcome');
-    const status = document.getElementById('status');
-
-    const session = await getCurrentProfile();
-
-    if (!session || session.profile.role !== 'owner') {
-      window.location.replace('./login.html');
-    } else {
-      welcome.textContent = `Welcome, ${session.profile.display_name || 'Owner'}`;
-      status.textContent = 'Owner account verified. Dashboard is ready for the next features.';
-    }
-
-    document.getElementById('logout').addEventListener('click', async () => {
-      await signOut();
-      window.location.replace('./login.html');
-    });
-  </script>
+  <script type="module" src="./dashboard.js"></script>
 </body>
 </html>
