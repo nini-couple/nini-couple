@@ -1,131 +1,415 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NiNi Couple | Our Love Story</title>
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="The love story of NiNi Couple — from a school-time crush to a lifetime together.">
+  <title>Our Love Story | NiNi Couple</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    * { box-sizing: border-box; }
-
-    body {
+    * {
       margin: 0;
-      padding: 20px;
-      background: #f4f5f8;
-      color: #202432;
-      font-family: Arial, sans-serif;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    header {
+    :root {
+      --black: #090909;
+      --midnight: #111111;
+      --gold: #d6b66c;
+      --light-gold: #f0d99c;
+      --white: #f7f4ed;
+      --muted: #aaa49a;
+      --border: rgba(214,182,108,.25);
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .nav {
+      width: 100%;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: rgba(9,9,9,.96);
+    }
+
+    .logo {
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
       text-align: center;
+      padding: 100px 20px 75px;
+      background:
+        radial-gradient(ellipse at top, rgba(214,182,108,.13), transparent 65%),
+        var(--black);
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      font-size: 11px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 8vw, 76px);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--white);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: 20px;
+      font-size: 15px;
+    }
+
+    .gold-line {
+      width: 75px;
+      height: 1px;
+      background: var(--gold);
       margin: 30px auto;
     }
 
-    .intro {
-      color: #666;
+    .story {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px 25px 100px;
     }
 
-    .timeline {
-      max-width: 750px;
-      margin: 35px auto;
+    .intro {
+      text-align: center;
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0 auto 55px;
+      max-width: 720px;
     }
 
     .chapter {
-      background: white;
-      padding: 22px;
-      margin: 20px 0;
-      border-radius: 14px;
-      box-shadow: 0 3px 15px #00000010;
-      border-left: 4px solid #d5b978;
+      position: relative;
+      padding: 30px 35px;
+      margin-bottom: 25px;
+      background: linear-gradient(145deg, #151515, #0d0d0d);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 35px rgba(0,0,0,.2);
+    }
+
+    .chapter-date {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
     }
 
     .chapter h2 {
-      margin-top: 0;
+      color: var(--light-gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 600;
+      margin-bottom: 15px;
     }
 
     .chapter p {
-      color: #666;
-      line-height: 1.7;
+      color: #c5c0b7;
+      font-size: 14px;
+      margin-bottom: 13px;
     }
 
-    .date {
-      color: #9b7b3c;
-      font-weight: bold;
+    .chapter p:last-child {
+      margin-bottom: 0;
     }
 
-    .anniversary {
-      max-width: 750px;
-      margin: 25px auto;
-      padding: 25px;
+    .highlight {
+      color: var(--gold);
+    }
+
+    .ending {
       text-align: center;
-      background: white;
-      border-radius: 14px;
+      padding: 65px 25px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: radial-gradient(ellipse at center, rgba(214,182,108,.10), transparent 75%);
+      margin-top: 45px;
     }
 
-    nav {
+    .ending h2 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--gold);
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .ending p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .heart {
+      color: var(--gold);
+      font-size: 28px;
+      margin-top: 20px;
+    }
+
+    footer {
       text-align: center;
-      margin: 30px;
+      padding: 28px 15px;
+      border-top: 1px solid var(--border);
+      color: #77716a;
+      font-size: 12px;
     }
 
-    nav a {
-      margin: 8px;
-      color: #252b3b;
-      text-decoration: none;
+    @media (max-width: 600px) {
+      .nav {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 75px 18px 55px;
+      }
+
+      .story {
+        padding: 10px 15px 70px;
+      }
+
+      .chapter {
+        padding: 23px 20px;
+      }
+
+      .chapter h2 {
+        font-size: 26px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <header>
-    <h1>Our Love Story ♡</h1>
-    <p class="intro">
-      Every love story is beautiful, but ours is our favorite.
-    </p>
-    <h3>Nishchal & Nirjala</h3>
+  <nav class="nav">
+    <a href="index.html" class="logo">NiNi ᥫ᭡ Couple</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="love-story.html">Love Story</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">Nishchal & Nirjala</div>
+    <h1>Our Love Story ❤️</h1>
+    <div class="gold-line"></div>
+    <p class="subtitle">From a simple coincidence to a lifetime of togetherness.</p>
   </header>
 
-  <main class="timeline">
+  <main class="story">
 
-    <article class="chapter">
-      <p class="date">Chapter 01</p>
-      <h2>Our First Meeting</h2>
-      <p>
-        Our first meeting story will be added here.
-      </p>
-    </article>
+    <p class="intro">
+      Every love story has its own beginning. Ours began with a simple school-time
+      connection, continued through years of distance, and slowly became a journey
+      of love, patience, and togetherness.
+    </p>
 
-    <article class="chapter">
-      <p class="date">Chapter 02</p>
-      <h2>Our Special Moments</h2>
+    <section class="chapter">
+      <div class="chapter-date">The Beginning · Grade 5</div>
+      <h2>A Small Attraction at School</h2>
       <p>
-        Our beautiful memories and special moments
-        will be written here.
+        We first met in Grade 5 at Shree Geeta Basic School. She was a teacher's
+        daughter, and I was a farmer's son. During those school days, I silently
+        admired her, but I never had the courage to express my feelings.
       </p>
-    </article>
+      <p>
+        After we later became a couple, she told me that she had liked me too
+        during our school days. It was surprising to know that the feeling I had
+        kept silently was not one-sided.
+      </p>
+      <p>
+        She lived in Bhorleni, while I lived with my family. After our Grade 5
+        final examinations, she returned to her village before the results were
+        published. She continued her studies in her village, and I continued mine
+        in my own place. We stayed apart as I continued my education up to Grade 11.
+      </p>
+    </section>
 
-    <article class="chapter">
-      <p class="date">Chapter 03</p>
-      <h2>Our Journey Together</h2>
+    <section class="chapter">
+      <div class="chapter-date">After SEE · A New Connection</div>
+      <h2>Finding Each Other Again</h2>
       <p>
-        More chapters of our journey will be added here.
+        After my SEE examination, I got a phone and started using social media.
+        One day, I found her Facebook account, <span class="highlight">Nirjala Sapkota</span>,
+        and sent her a friend request.
       </p>
-    </article>
+      <p>
+        After three or four months, she accepted my request. On
+        <span class="highlight">December 12, 2023</span>, after seven long years,
+        we finally started chatting on Facebook.
+      </p>
+      <p>
+        At one point, I saw her photo with the caption "Maya". We started talking
+        about love and asked each other whether there was someone special in our
+        lives. Then she asked me, "I love you. Do you love me?" I replied yes.
+      </p>
+      <p>
+        From that moment, our conversations became more meaningful. We talked
+        about our families and our lives, sometimes until two or three in the
+        morning. We started talking more frequently, and our love slowly grew.
+      </p>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-date">Nearly Two Years Later · First Meeting</div>
+      <h2>Finally Meeting in Person</h2>
+      <p>
+        After nearly two years of talking and growing closer, we planned to meet
+        in person. Our first meeting took place at
+        <span class="highlight">Bajrabarahi Temple on December 8, 2025</span>.
+      </p>
+      <p>
+        We spent around one to two hours together. After that, I went to my elder
+        sister's house, and she returned to her mother's house. That meeting
+        became a special memory in our journey.
+      </p>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-date">A New Chapter · Kathmandu</div>
+      <h2>Distance Could Not Keep Us Apart</h2>
+      <p>
+        Later, I moved to Kathmandu to study at Metropolitan College in Koteshwor.
+        Nirjala lived in Chapagaun Basti, while I lived in Koteshwor. Even though
+        we were not living together, we managed to meet around three or four times.
+      </p>
+      <p>
+        Every meeting became a beautiful memory, and every moment together made
+        our relationship stronger.
+      </p>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-date">April 9 · Her Birthday</div>
+      <h2>A Birthday Surprise and a Family Meeting</h2>
+      <p>
+        On Nirjala's birthday, April 9, I planned a surprise for her with a cake
+        and gifts at her village, Thuladurlung.
+      </p>
+      <p>
+        I was nervous because I had not met her father and mother together before.
+        I had met her mother previously in Bhorleni. However, on that day, her
+        father was away for work, and her mother had also gone to another village.
+      </p>
+      <p>
+        We celebrated with cake and spent time with her family, maternal uncles,
+        and relatives. They asked me to stay for another day. The next day, I
+        finally met her father and explained our relationship and my intentions
+        for the future. He listened to me and gave me advice.
+      </p>
+      <p>
+        After that, I returned to my studies and work. At that time, she had
+        stopped attending her bachelor's classes and was staying at home.
+      </p>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-date">A Decision for Our Future</div>
+      <h2>Choosing a Life Together</h2>
+      <p>
+        Later, she returned to Chapagaun because she wanted to continue her
+        studies. We shared everything openly with each other.
+      </p>
+      <p>
+        Eventually, we both made a major decision to leave our studies midway
+        and get married. One day, a dream she had inspired us to think seriously
+        about marriage and our future.
+      </p>
+      <p>
+        After two or three months of thinking, we decided to leave home together
+        and begin a new chapter of our lives.
+      </p>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-date">May 8, 2026 · A New Beginning</div>
+      <h2>The Day We Started Our New Journey</h2>
+      <p>
+        On <span class="highlight">May 8, 2026</span>, she left her family, home,
+        and village to go with me and begin a new chapter of our lives.
+      </p>
+      <p>
+        It was a big decision and the beginning of a new journey for both of us.
+      </p>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-date">May 14, 2026 · Forever Together</div>
+      <h2>Our Wedding Day ❤️</h2>
+      <p>
+        On <span class="highlight">May 14, 2026</span>, we got married.
+        The journey that had started with a small attraction in Grade 5,
+        continued through seven years of distance, social media conversations,
+        love, waiting, meetings, struggles, and ups and downs, finally brought
+        us together in marriage.
+      </p>
+    </section>
+
+    <section class="ending">
+      <h2>This Is Just the Beginning</h2>
+      <p>
+        This is not the end of our story. It is the beginning of a beautiful
+        new chapter.
+      </p>
+      <p class="heart">To be continued... ❤️</p>
+    </section>
 
   </main>
 
-  <section class="anniversary">
-    <h2>Our Anniversary ♡</h2>
-    <h3>14 May 2026</h3>
-    <p>One special date, countless beautiful memories.</p>
-  </section>
-
-  <nav>
-    <a href="./about.html">About Us</a>
-    <a href="./gallery.html">Our Gallery</a>
-    <a href="./login.html">Login</a>
-  </nav>
+  <footer>
+    © 2026 NiNi Couple. Made with love ❤️
+  </footer>
 
 </body>
 </html>
