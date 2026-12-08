@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NiNi Couple | Memories Gallery</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f4f5f8;
+      color: #202432;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      max-width: 1100px;
+      margin: 20px auto 30px;
+      text-align: center;
+    }
+
+    h1 { margin-bottom: 8px; }
+
+    header p { color: #666; }
+
+    .gallery {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: 0 3px 15px #00000010;
+      overflow: hidden;
+    }
+
+    .card img, .card video {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .card h3 {
+      overflow-wrap: anywhere;
+    }
+
+    .card p {
+      color: #666;
+      overflow-wrap: anywhere;
+    }
+
+    #message {
+      text-align: center;
+      margin: 30px 0;
+      color: #555;
+    }
+
+    a {
+      color: #252b3b;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>NiNi Couple ♡</h1>
+    <p>Our Beautiful Memories</p>
+    <a href="./login.html">Owner & Partner Login</a>
+  </header>
+
+  <p id="message">Loading memories...</p>
+
+  <main class="gallery" id="gallery"></main>
+
+  <script type="module">
+    import { getMemories } from './media.js';
+
+    const gallery = document.getElementById('gallery');
+    const message = document.getElementById('message');
+
+    async function loadGallery() {
+      try {
+        const memories = await getMemories();
+
+        gallery.replaceChildren();
+
+        if (!memories.length) {
+          message.textContent = 'अहिलेसम्म कुनै Memory Upload भएको छैन।';
+          return;
+        }
+
+        for (const memory of memories) {
+          const card = document.createElement('article');
+          card.className = 'card';
+
+          const title = document.createElement('h3');
+          title.textContent = memory.title;
+
+          const description = document.createElement('p');
+          description.textContent = memory.description || '';
+
+          let media;
+
+          if (memory.media_type === 'video') {
+            media = document.createElement('video');
+            media.controls = true;
+            media.preload = 'metadata';
+          } else {
+            media = document.createElement('img');
+            media.alt = memory.title;
+            media.loading = 'lazy';
+          }
+
+          media.src = memory.media_url;
+
+          card.append(title, media, description);
+          gallery.appendChild(card);
+        }
+
+        message.textContent = '';
+      } catch (error) {
+        message.textContent =
+          'Gallery खोल्न सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।';
+      }
+    }
+
+    loadGallery();
+  </script>
+
+</body>
+</html>
