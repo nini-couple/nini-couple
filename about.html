@@ -4,142 +4,511 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NiNi Couple | About Us</title>
+  <meta name="theme-color" content="#090909">
+  <title>About Us | NiNi Couple</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --black:#090909;
+      --midnight:#111;
+      --gold:#d6b56d;
+      --light-gold:#f0dca8;
+      --white:#f7f4ed;
+      --muted:#aaa49a;
+      --border:rgba(214,181,109,.25);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
 
     body {
-      margin: 0;
-      padding: 20px;
-      background: #f4f5f8;
-      color: #202432;
-      font-family: Arial, sans-serif;
+      background:var(--black);
+      color:var(--white);
+      font-family:'DM Sans',sans-serif;
+      line-height:1.7;
     }
+
+    a { color:inherit; text-decoration:none; }
+
+    .container { width:min(1100px,90%); margin:auto; }
+    .gold { color:var(--gold); }
 
     header {
-      text-align: center;
-      margin: 25px auto 35px;
+      position:sticky;
+      top:0;
+      z-index:100;
+      background:rgba(9,9,9,.96);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
     }
 
-    header h1 { margin-bottom: 8px; }
-
-    .profiles {
-      max-width: 850px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
+    .navbar {
+      min-height:76px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
     }
 
-    .profile {
-      background: white;
-      padding: 24px;
-      border-radius: 15px;
-      text-align: center;
-      box-shadow: 0 3px 18px #00000010;
+    .logo {
+      font-family:'Cormorant Garamond',serif;
+      font-size:30px;
+      font-weight:700;
+      color:var(--light-gold);
+      letter-spacing:2px;
     }
 
-    .photo {
-      width: 150px;
-      height: 150px;
-      margin: auto;
-      border-radius: 50%;
-      background: #e8eaf0;
-      display: grid;
-      place-items: center;
-      color: #666;
-      overflow: hidden;
-    }
+    .logo span { color:var(--white); }
 
-    .photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .profile h2 { margin-bottom: 5px; }
-
-    .role { color: #777; }
-
-    .bio {
-      min-height: 55px;
-      color: #555;
-      line-height: 1.6;
-    }
-
-    .story {
-      max-width: 850px;
-      margin: 25px auto;
-      padding: 25px;
-      background: white;
-      border-radius: 15px;
-      line-height: 1.7;
-    }
-
-    nav {
-      text-align: center;
-      margin: 25px;
-    }
+    nav { display:flex; align-items:center; gap:24px; }
 
     nav a {
-      display: inline-block;
-      margin: 8px;
-      color: #252b3b;
-      text-decoration: none;
+      font-size:12px;
+      color:#d2cec5;
+      transition:.3s;
+    }
+
+    nav a:hover { color:var(--gold); }
+
+    .menu-btn {
+      display:none;
+      background:transparent;
+      border:1px solid var(--border);
+      color:var(--gold);
+      padding:9px 12px;
+      font-size:19px;
+      border-radius:7px;
+    }
+
+    .hero {
+      padding:105px 0 90px;
+      text-align:center;
+      background:
+        radial-gradient(ellipse at top,rgba(214,181,109,.13),transparent 65%),
+        linear-gradient(180deg,#111,#090909);
+      border-bottom:1px solid var(--border);
+    }
+
+    .infinity {
+      color:var(--gold);
+      font-size:58px;
+      margin-bottom:12px;
+    }
+
+    .eyebrow {
+      color:var(--gold);
+      font-size:11px;
+      letter-spacing:5px;
+      text-transform:uppercase;
+    }
+
+    h1,h2,h3 {
+      font-family:'Cormorant Garamond',serif;
+      font-weight:500;
+    }
+
+    .hero h1 {
+      font-size:clamp(52px,9vw,85px);
+      line-height:1.1;
+      margin:12px 0;
+    }
+
+    .hero p {
+      max-width:600px;
+      margin:15px auto 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    section { padding:80px 0; }
+
+    .section-heading {
+      text-align:center;
+      margin-bottom:45px;
+    }
+
+    .section-heading small {
+      color:var(--gold);
+      letter-spacing:4px;
+      font-size:10px;
+      text-transform:uppercase;
+    }
+
+    .section-heading h2 {
+      font-size:clamp(38px,6vw,55px);
+      margin-top:8px;
+    }
+
+    .section-heading p {
+      color:var(--muted);
+      font-size:13px;
+      margin-top:8px;
+    }
+
+    .profiles {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:25px;
+    }
+
+    .profile-card {
+      background:linear-gradient(145deg,#181818,#0d0d0d);
+      border:1px solid var(--border);
+      padding:30px;
+      text-align:center;
+      transition:.3s;
+    }
+
+    .profile-card:hover {
+      border-color:var(--gold);
+      transform:translateY(-5px);
+    }
+
+    .photo-frame {
+      width:100%;
+      max-width:290px;
+      height:340px;
+      margin:0 auto 25px;
+      border:1px solid var(--gold);
+      padding:6px;
+      background:#111;
+    }
+
+    .photo-frame img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .profile-card h3 {
+      font-size:34px;
+      color:var(--light-gold);
+    }
+
+    .role {
+      color:var(--gold);
+      font-size:11px;
+      letter-spacing:3px;
+      text-transform:uppercase;
+      margin:5px 0 18px;
+    }
+
+    .bio {
+      color:#d5d0c6;
+      font-size:14px;
+      margin-bottom:20px;
+    }
+
+    .details {
+      border-top:1px solid var(--border);
+      padding-top:18px;
+      text-align:left;
+    }
+
+    .detail {
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      color:var(--muted);
+      font-size:13px;
+      margin:12px 0;
+    }
+
+    .detail i {
+      color:var(--gold);
+      width:18px;
+      margin-top:4px;
+    }
+
+    .detail strong {
+      color:var(--light-gold);
+      font-weight:500;
+    }
+
+    .journey {
+      background:linear-gradient(135deg,#17140e,#0b0b0b);
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+      text-align:center;
+    }
+
+    .journey-box {
+      max-width:700px;
+      margin:auto;
+      padding:35px 25px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.02);
+    }
+
+    .journey-icon {
+      font-size:42px;
+      color:var(--gold);
+    }
+
+    .journey-box h3 {
+      font-size:36px;
+      color:var(--light-gold);
+    }
+
+    .date {
+      font-family:'Cormorant Garamond',serif;
+      font-size:29px;
+      color:var(--gold);
+      margin-top:10px;
+    }
+
+    .journey-box p {
+      color:var(--muted);
+      font-size:13px;
+      margin-top:10px;
+    }
+
+    .socials {
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-top:25px;
+    }
+
+    .socials a {
+      width:46px;
+      height:46px;
+      display:grid;
+      place-items:center;
+      border:1px solid var(--border);
+      border-radius:50%;
+      color:var(--gold);
+      transition:.3s;
+    }
+
+    .socials a:hover {
+      background:var(--gold);
+      color:#111;
+    }
+
+    .back-home {
+      display:inline-block;
+      padding:12px 25px;
+      border:1px solid var(--gold);
+      color:var(--gold);
+      font-size:11px;
+      letter-spacing:2px;
+      margin-top:30px;
+    }
+
+    footer {
+      padding:35px 0;
+      text-align:center;
+      background:#070707;
+      border-top:1px solid var(--border);
+    }
+
+    footer p {
+      color:var(--muted);
+      font-size:11px;
+      margin-top:10px;
+    }
+
+    @media(max-width:760px) {
+      .menu-btn { display:block; }
+
+      nav {
+        display:none;
+        position:absolute;
+        top:76px;
+        left:0;
+        right:0;
+        background:#0b0b0b;
+        border-bottom:1px solid var(--border);
+        padding:20px;
+        flex-direction:column;
+        gap:18px;
+      }
+
+      nav.open { display:flex; }
+      .profiles { grid-template-columns:1fr; }
+      section { padding:60px 0; }
+      .hero { padding:80px 0; }
+      .photo-frame { height:380px; }
     }
   </style>
 </head>
 
 <body>
 
-  <header>
-    <h1>About NiNi Couple ♡</h1>
-    <p>Two people, countless memories.</p>
-  </header>
+<header>
+  <div class="container navbar">
+    <a class="logo" href="index.html">NiNi <span>ᥫ᭡</span></a>
 
-  <main>
-    <section class="profiles">
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
 
-      <article class="profile">
-        <div class="photo">Owner Photo</div>
-        <h2>Nishchal Timalsina</h2>
-        <p class="role">Owner</p>
-        <p class="bio">
-          Your personal bio will be added here.
-        </p>
-      </article>
+    <nav id="navMenu">
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="love-story.html">OUR STORY</a>
+      <a href="login.html">LOGIN</a>
+    </nav>
+  </div>
+</header>
 
-      <article class="profile">
-        <div class="photo">Partner Photo</div>
-        <h2>Nirjala Sapkota</h2>
-        <p class="role">Partner</p>
-        <p class="bio">
-          Your personal bio will be added here.
-        </p>
-      </article>
+<main>
 
-    </section>
-
-    <section class="story">
-      <h2>Our Story ♡</h2>
+  <section class="hero">
+    <div class="container">
+      <div class="infinity">∞</div>
+      <div class="eyebrow">The Hearts Behind NiNi</div>
+      <h1>About <span class="gold">Us</span></h1>
       <p>
-        Our beautiful story will be written here.
-        More memories and special moments will be added later.
+        Two hearts, two personalities and one beautiful journey.
+        Welcome to our little world.
       </p>
-    </section>
+    </div>
+  </section>
 
-    <section class="story">
-      <h2>Our Anniversary</h2>
-      <p>14 May 2026</p>
-      <p>Celebrating our special day together.</p>
-    </section>
-  </main>
+  <section>
+    <div class="container">
+      <div class="section-heading">
+        <small>MEET THE COUPLE</small>
+        <h2>Two Hearts, <span class="gold">One Story</span></h2>
+        <p>Get to know the people behind NiNi Couple.</p>
+      </div>
 
-  <nav>
-    <a href="./gallery.html">Photo & Video Gallery</a>
-    <a href="./login.html">Owner & Partner Login</a>
-  </nav>
+      <div class="profiles">
+
+        <article class="profile-card">
+          <div class="photo-frame">
+            <img src="images/nishchal.jpg"
+                 alt="Nishchal Timalsina">
+          </div>
+
+          <h3>Nishchal Timalsina</h3>
+          <div class="role">Owner · NiNi Couple</div>
+
+          <p class="bio">Computer Engineer</p>
+
+          <div class="details">
+            <div class="detail">
+              <i class="fa-solid fa-cake-candles"></i>
+              <span><strong>Birthday:</strong> 6 June</span>
+            </div>
+
+            <div class="detail">
+              <i class="fa-solid fa-location-dot"></i>
+              <span><strong>District:</strong> Makawanpur</span>
+            </div>
+
+            <div class="detail">
+              <i class="fa-solid fa-heart"></i>
+              <span><strong>Interests:</strong> Gaming, Travelling, Studying</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="profile-card">
+          <div class="photo-frame">
+            <img src="images/nirjala.jpg"
+                 alt="Nirjala Sapkota">
+          </div>
+
+          <h3>Nirjala Sapkota</h3>
+          <div class="role">Partner · NiNi Couple</div>
+
+          <p class="bio">My husband is my everything.</p>
+
+          <div class="details">
+            <div class="detail">
+              <i class="fa-solid fa-cake-candles"></i>
+              <span><strong>Birthday:</strong> 9 April</span>
+            </div>
+
+            <div class="detail">
+              <i class="fa-solid fa-location-dot"></i>
+              <span><strong>District:</strong> Makawanpur</span>
+            </div>
+
+            <div class="detail">
+              <i class="fa-solid fa-heart"></i>
+              <span><strong>Interests:</strong> Dancing, Travelling, Singing</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="journey">
+    <div class="container">
+      <div class="section-heading">
+        <small>A SPECIAL DATE</small>
+        <h2>Our <span class="gold">Anniversary</span></h2>
+      </div>
+
+      <div class="journey-box">
+        <div class="journey-icon">∞</div>
+        <h3>Our Journey Together</h3>
+        <div class="date">14 May 2026</div>
+        <p>A special date in our story, forever close to our hearts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-heading">
+        <small>FOLLOW OUR WORLD</small>
+        <h2>Stay <span class="gold">Connected</span></h2>
+        <p>Find NiNi Couple on social media.</p>
+
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+
+        <a href="index.html" class="back-home">
+          <i class="fa-solid fa-arrow-left"></i> BACK TO HOME
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <a href="index.html" class="logo">NiNi <span>ᥫ᭡</span> Couple</a>
+    <p>Made with love · Nishchal & Nirjala</p>
+    <p>© <span id="yearNow"></span> NiNi Couple. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navMenu = document.getElementById('navMenu');
+
+  menuBtn.addEventListener('click', () => {
+    navMenu.classList.toggle('open');
+  });
+
+  navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('open');
+    });
+  });
+
+  document.getElementById('yearNow').textContent =
+    new Date().getFullYear();
+</script>
 
 </body>
 </html>
