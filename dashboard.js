@@ -1,4 +1,5 @@
 
+import { supabase } from './supabase.js';
 import { getCurrentProfile, signOut } from './auth.js';
 import {
   uploadMemory,
@@ -26,6 +27,16 @@ const translations = {
     loading: 'Loading dashboard...',
     back: '← Back',
     logout: 'Logout',
+    profile: 'My Profile',
+    name: 'Display Name',
+    bio: 'About Me / Bio',
+    bioPlaceholder: 'Write something about yourself...',
+    photo: 'Profile Photo',
+    saveProfile: 'Save Profile',
+    savingProfile: 'Saving...',
+    profileSuccess: 'Profile updated successfully!',
+    profileError: 'Could not update profile.',
+    photoError: 'Please select a valid image under 5 MB.',
     uploadTitle: 'Upload Photo & Video',
     titlePlaceholder: 'Photo or Video Title',
     descriptionPlaceholder: 'Description (Optional)',
@@ -55,6 +66,16 @@ const translations = {
     loading: 'Dashboard खुल्दैछ...',
     back: '← पछाडि',
     logout: 'लगआउट',
+    profile: 'मेरो प्रोफाइल',
+    name: 'प्रदर्शन नाम',
+    bio: 'आफ्नो परिचय',
+    bioPlaceholder: 'आफ्नो बारेमा केही लेख्नुहोस्...',
+    photo: 'प्रोफाइल फोटो',
+    saveProfile: 'प्रोफाइल सुरक्षित गर्नुहोस्',
+    savingProfile: 'सुरक्षित हुँदैछ...',
+    profileSuccess: 'प्रोफाइल सफलतापूर्वक परिवर्तन भयो!',
+    profileError: 'प्रोफाइल परिवर्तन गर्न सकिएन।',
+    photoError: '५ MB भन्दा कमको सही फोटो छान्नुहोस्।',
     uploadTitle: 'फोटो र भिडियो अपलोड गर्नुहोस्',
     titlePlaceholder: 'फोटो वा भिडियोको शीर्षक',
     descriptionPlaceholder: 'विवरण (ऐच्छिक)',
@@ -84,6 +105,16 @@ const translations = {
     loading: 'Dashboard खुल रहा है...',
     back: '← वापस',
     logout: 'लॉगआउट',
+    profile: 'मेरी प्रोफ़ाइल',
+    name: 'प्रदर्शन नाम',
+    bio: 'मेरे बारे में',
+    bioPlaceholder: 'अपने बारे में कुछ लिखें...',
+    photo: 'प्रोफ़ाइल फोटो',
+    saveProfile: 'प्रोफ़ाइल सुरक्षित करें',
+    savingProfile: 'सुरक्षित हो रहा है...',
+    profileSuccess: 'प्रोफ़ाइल सफलतापूर्वक अपडेट हुई!',
+    profileError: 'प्रोफ़ाइल अपडेट नहीं हो सकी।',
+    photoError: '5 MB से कम की सही फोटो चुनें।',
     uploadTitle: 'फोटो और वीडियो अपलोड करें',
     titlePlaceholder: 'फोटो या वीडियो का शीर्षक',
     descriptionPlaceholder: 'विवरण (वैकल्पिक)',
@@ -108,46 +139,34 @@ const translations = {
 };
 
 function t(key) {
-  return translations[currentLanguage][key] || translations.en[key] || key;
-}
-
-function applyLanguage() {
-  const role = currentSession?.profile?.role || 'owner';
-
-  document.documentElement.lang = currentLanguage;
-  dashboardTitle.textContent = `NiNi Couple — ${t(role)}`;
-  backButton.textContent = t('back');
-  logoutButton.textContent = t('logout');
-
-  if (uploadButton) {
-    uploadButton.textContent = t('upload');
-  }
-
-  const uploadHeading = document.getElementById('uploadHeading');
-  if (uploadHeading) uploadHeading.textContent = t('uploadTitle');
-
-  const galleryHeading = document.getElementById('galleryHeading');
-  if (galleryHeading) galleryHeading.textContent = t('memories');
-
-  const titleInput = document.getElementById('memoryTitle');
-  if (titleInput) titleInput.placeholder = t('titlePlaceholder');
-
-  const descriptionInput = document.getElementById('memoryDescription');
-  if (descriptionInput) descriptionInput.placeholder = t('descriptionPlaceholder');
-
-  if (galleryElement) renderGallery(galleryElement);
+  return translations[currentLanguage][key] ||
+    translations.en[key] || key;
 }
 
 const style = document.createElement('style');
-style.textContent = `
-  .media-section { margin-top: 30px; }
 
+style.textContent = `
+  .media-section,
+  .profile-section {
+    margin-top: 30px;
+  }
+
+  .profile-section {
+    padding: 20px;
+    border: 1px solid #b99a5b66;
+    border-radius: 12px;
+    background: #171717;
+  }
+
+  .profile-form,
   .upload-form {
     display: grid;
     gap: 12px;
     margin: 20px 0;
   }
 
+  .profile-form input,
+  .profile-form textarea,
   .upload-form input,
   .upload-form textarea {
     width: 100%;
@@ -160,6 +179,12 @@ style.textContent = `
     font-size: 15px;
   }
 
+  .profile-form label {
+    color: #d9bd80;
+    font-weight: 600;
+  }
+
+  .profile-form button,
   .upload-form button,
   .delete-media {
     padding: 12px;
@@ -171,10 +196,20 @@ style.textContent = `
     font-weight: 600;
   }
 
+  .profile-form button:disabled,
   .upload-form button:disabled,
   .delete-media:disabled {
     opacity: .6;
     cursor: not-allowed;
+  }
+
+  .profile-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 2px solid #c6a96b;
+    object-fit: cover;
+    background: #090909;
   }
 
   .media-grid {
@@ -210,19 +245,238 @@ style.textContent = `
     overflow-wrap: anywhere;
   }
 `;
+
 document.head.appendChild(style);
 
 function createElement(tag, text, className) {
   const element = document.createElement(tag);
-  if (text !== undefined) element.textContent = text;
-  if (className) element.className = className;
+
+  if (text !== undefined) {
+    element.textContent = text;
+  }
+
+  if (className) {
+    element.className = className;
+  }
+
   return element;
+}
+
+function applyLanguage() {
+  const role = currentSession?.profile?.role || 'owner';
+
+  document.documentElement.lang = currentLanguage;
+  dashboardTitle.textContent = `NiNi Couple — ${t(role)}`;
+  backButton.textContent = t('back');
+  logoutButton.textContent = t('logout');
+
+  const profileHeading = document.getElementById('profileHeading');
+  if (profileHeading) profileHeading.textContent = t('profile');
+
+  const nameLabel = document.getElementById('nameLabel');
+  if (nameLabel) nameLabel.textContent = t('name');
+
+  const bioLabel = document.getElementById('bioLabel');
+  if (bioLabel) bioLabel.textContent = t('bio');
+
+  const photoLabel = document.getElementById('photoLabel');
+  if (photoLabel) photoLabel.textContent = t('photo');
+
+  const saveProfileButton = document.getElementById('saveProfile');
+  if (saveProfileButton) saveProfileButton.textContent = t('saveProfile');
+
+  if (uploadButton) uploadButton.textContent = t('upload');
+
+  const uploadHeading = document.getElementById('uploadHeading');
+  if (uploadHeading) uploadHeading.textContent = t('uploadTitle');
+
+  const galleryHeading = document.getElementById('galleryHeading');
+  if (galleryHeading) galleryHeading.textContent = t('memories');
+
+  const titleInput = document.getElementById('memoryTitle');
+  if (titleInput) titleInput.placeholder = t('titlePlaceholder');
+
+  const descriptionInput = document.getElementById('memoryDescription');
+  if (descriptionInput) {
+    descriptionInput.placeholder = t('descriptionPlaceholder');
+  }
+
+  const bioInput = document.getElementById('profileBio');
+  if (bioInput) bioInput.placeholder = t('bioPlaceholder');
+
+  if (galleryElement) renderGallery(galleryElement);
+}
+
+async function createProfileSection() {
+  const main = document.querySelector('main');
+
+  const section = createElement('section', undefined, 'profile-section');
+
+  const heading = createElement('h2', t('profile'));
+  heading.id = 'profileHeading';
+
+  const form = createElement('form', undefined, 'profile-form');
+
+  const preview = document.createElement('img');
+  preview.className = 'profile-preview';
+  preview.alt = 'Profile Photo';
+
+  if (currentSession.profile.avatar_url) {
+    preview.src = currentSession.profile.avatar_url;
+  }
+
+  const nameLabel = createElement('label', t('name'));
+  nameLabel.id = 'nameLabel';
+  nameLabel.htmlFor = 'profileName';
+
+  const nameInput = document.createElement('input');
+  nameInput.id = 'profileName';
+  nameInput.type = 'text';
+  nameInput.value = currentSession.profile.display_name || '';
+  nameInput.required = true;
+  nameInput.maxLength = 100;
+
+  const bioLabel = createElement('label', t('bio'));
+  bioLabel.id = 'bioLabel';
+  bioLabel.htmlFor = 'profileBio';
+
+  const bioInput = document.createElement('textarea');
+  bioInput.id = 'profileBio';
+  bioInput.rows = 4;
+  bioInput.maxLength = 1000;
+  bioInput.placeholder = t('bioPlaceholder');
+  bioInput.value = currentSession.profile.bio || '';
+
+  const photoLabel = createElement('label', t('photo'));
+  photoLabel.id = 'photoLabel';
+  photoLabel.htmlFor = 'profilePhoto';
+
+  const photoInput = document.createElement('input');
+  photoInput.id = 'profilePhoto';
+  photoInput.type = 'file';
+  photoInput.accept = 'image/jpeg,image/png,image/webp';
+
+  photoInput.addEventListener('change', () => {
+    const file = photoInput.files[0];
+
+    if (!file) return;
+
+    if (
+      !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ||
+      file.size > 5 * 1024 * 1024
+    ) {
+      status.textContent = t('photoError');
+      photoInput.value = '';
+      return;
+    }
+
+    preview.src = URL.createObjectURL(file);
+  });
+
+  const saveButton = createElement('button', t('saveProfile'));
+  saveButton.id = 'saveProfile';
+  saveButton.type = 'submit';
+
+  form.append(
+    nameLabel,
+    nameInput,
+    bioLabel,
+    bioInput,
+    photoLabel,
+    photoInput,
+    saveButton
+  );
+
+  section.append(heading, preview, form);
+  main.insertBefore(section, logoutButton);
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const name = nameInput.value.trim();
+    const bio = bioInput.value.trim();
+    const photo = photoInput.files[0];
+
+    if (!name) {
+      status.textContent = t('profileError');
+      return;
+    }
+
+    if (
+      photo &&
+      (
+        !['image/jpeg', 'image/png', 'image/webp'].includes(photo.type) ||
+        photo.size > 5 * 1024 * 1024
+      )
+    ) {
+      status.textContent = t('photoError');
+      return;
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent = t('savingProfile');
+    status.textContent = t('savingProfile');
+
+    try {
+      let avatarUrl = currentSession.profile.avatar_url || null;
+
+      if (photo) {
+        const extension = photo.name.split('.').pop().toLowerCase();
+        const filePath =
+          `${currentSession.user.id}/${Date.now()}.${extension}`;
+
+        const { error: uploadError } = await supabase.storage
+          .from('profile-photos')
+          .upload(filePath, photo, {
+            cacheControl: '3600',
+            upsert: false
+          });
+
+        if (uploadError) throw uploadError;
+
+        const { data: publicData } = supabase.storage
+          .from('profile-photos')
+          .getPublicUrl(filePath);
+
+        avatarUrl = publicData.publicUrl;
+      }
+
+      const { data: updatedProfile, error } = await supabase
+        .from('profiles')
+        .update({
+          display_name: name,
+          bio,
+          avatar_url: avatarUrl
+        })
+        .eq('id', currentSession.user.id)
+        .select('id, role, display_name, bio, avatar_url')
+        .single();
+
+      if (error) throw error;
+
+      currentSession.profile = updatedProfile;
+      welcome.textContent = `Welcome, ${updatedProfile.display_name}`;
+
+      preview.src = updatedProfile.avatar_url || '';
+      photoInput.value = '';
+
+      status.textContent = t('profileSuccess');
+
+    } catch (error) {
+      console.error('Profile update error:', error);
+      status.textContent = error.message || t('profileError');
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = t('saveProfile');
+    }
+  });
 }
 
 function createUploadSection() {
   const main = document.querySelector('main');
 
   const section = createElement('section', undefined, 'media-section');
+
   const uploadHeading = createElement('h2', t('uploadTitle'));
   uploadHeading.id = 'uploadHeading';
 
@@ -276,8 +530,10 @@ function createUploadSection() {
       form.reset();
       status.textContent = t('uploadSuccess');
       await renderGallery(gallery);
+
     } catch (error) {
       status.textContent = error.message || t('uploadError');
+
     } finally {
       uploadButton.disabled = false;
       uploadButton.textContent = t('upload');
@@ -331,6 +587,7 @@ async function renderGallery(gallery) {
           await deleteMemory(memory);
           status.textContent = t('deleteSuccess');
           await renderGallery(gallery);
+
         } catch (error) {
           status.textContent = error.message || t('deleteError');
           deleteButton.disabled = false;
@@ -340,6 +597,7 @@ async function renderGallery(gallery) {
       card.append(heading, media, description, deleteButton);
       gallery.appendChild(card);
     }
+
   } catch (error) {
     gallery.replaceChildren();
     gallery.appendChild(createElement('p', t('galleryError')));
@@ -374,16 +632,28 @@ async function loadDashboard() {
       return;
     }
 
+    const { data: fullProfile, error } = await supabase
+      .from('profiles')
+      .select('id, role, display_name, bio, avatar_url')
+      .eq('id', currentSession.user.id)
+      .single();
+
+    if (error) throw error;
+
+    currentSession.profile = fullProfile;
+
     welcome.textContent =
-      `Welcome, ${currentSession.profile.display_name || 'NiNi Couple'}`;
+      `Welcome, ${fullProfile.display_name || 'NiNi Couple'}`;
 
     status.textContent = t('dashboardReady');
 
+    await createProfileSection();
     createUploadSection();
     applyLanguage();
 
   } catch (error) {
-    status.textContent = t('loadError');
+    console.error('Dashboard error:', error);
+    status.textContent = error.message || t('loadError');
   }
 }
 
@@ -414,6 +684,7 @@ logoutButton.addEventListener('click', async () => {
   try {
     await signOut();
     window.location.replace('./login.html');
+
   } catch (error) {
     status.textContent = t('logoutError');
   }
