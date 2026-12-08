@@ -1,44 +1,99 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
   <title>NiNi Couple | Owner Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       padding: 20px;
-      background: #f4f5f8;
-      color: #202432;
-      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background: #090909;
+      color: #f5f0e6;
+      font-family: 'DM Sans', sans-serif;
     }
+
     main {
-      max-width: 700px;
-      margin: 35px auto;
+      max-width: 850px;
+      margin: 25px auto;
       padding: 25px;
-      background: white;
-      border-radius: 14px;
-      box-shadow: 0 3px 18px #00000012;
+      background: #111;
+      border: 1px solid #b99a5b55;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px #0008;
     }
-    h1 { margin-top: 0; }
-    button {
-      padding: 12px 18px;
-      border: 0;
+
+    .toolbar {
+      max-width: 850px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button, select {
+      padding: 11px 16px;
+      border: 1px solid #c6a96b;
       border-radius: 8px;
-      background: #252b3b;
-      color: white;
-      font-size: 15px;
+      background: #171717;
+      color: #e8d3a0;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
     }
-    #status { color: #555; }
+
+    button:hover {
+      background: #c6a96b;
+      color: #090909;
+    }
+
+    h1, h2 {
+      font-family: 'Cormorant Garamond', serif;
+      color: #d9bd80;
+    }
+
+    h1 { font-size: 34px; }
+    h2 { font-size: 27px; }
+
+    #welcome { color: #e8d3a0; }
+    #status { color: #c8c0b0; line-height: 1.6; }
+
+    @media (max-width: 480px) {
+      body { padding: 12px; }
+      main { padding: 18px; }
+      h1 { font-size: 29px; }
+    }
   </style>
 </head>
+
 <body>
+  <div class="toolbar">
+    <button id="backButton" type="button">← Back</button>
+
+    <select id="languageSelector" aria-label="Select language">
+      <option value="en">English</option>
+      <option value="ne">नेपाली</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+  </div>
+
   <main>
-    <h1>NiNi Couple — Owner Dashboard</h1>
+    <h1 id="dashboardTitle">NiNi Couple — Owner Dashboard</h1>
     <p id="welcome">Checking account...</p>
     <p id="status">Loading dashboard...</p>
-    <button id="logout">Logout</button>
+    <button id="logout" type="button">Logout</button>
   </main>
 
   <script type="module" src="./dashboard.js"></script>
