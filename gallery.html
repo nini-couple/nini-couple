@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
   <title>NiNi Couple | Memories Gallery</title>
 
   <style>
@@ -12,83 +13,305 @@
     body {
       margin: 0;
       padding: 20px;
-      background: #f4f5f8;
-      color: #202432;
+      background: #090909;
+      color: #f5f0e6;
       font-family: Arial, sans-serif;
     }
 
     header {
       max-width: 1100px;
-      margin: 20px auto 30px;
+      margin: 15px auto 35px;
       text-align: center;
     }
 
-    h1 { margin-bottom: 8px; }
+    .topbar {
+      max-width: 1100px;
+      margin: 0 auto 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-    header p { color: #666; }
+    .back-btn, select {
+      background: #171717;
+      color: #e8c878;
+      border: 1px solid #b99a55;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+
+    .back-btn {
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    h1 {
+      color: #e8c878;
+      font-family: Georgia, serif;
+      font-size: clamp(28px, 5vw, 42px);
+      margin-bottom: 8px;
+    }
+
+    header p { color: #c5bda9; }
+
+    header a {
+      color: #e8c878;
+      text-decoration: none;
+    }
 
     .gallery {
       max-width: 1100px;
       margin: auto;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
 
     .card {
-      background: white;
-      padding: 12px;
+      background: #151515;
+      padding: 13px;
+      border: 1px solid #6f5a30;
       border-radius: 12px;
-      box-shadow: 0 3px 15px #00000010;
       overflow: hidden;
     }
 
-    .card img, .card video {
+    .card img {
       width: 100%;
-      max-height: 300px;
+      height: 250px;
       object-fit: cover;
       border-radius: 8px;
+      cursor: zoom-in;
+      display: block;
+    }
+
+    .card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      object-fit: contain;
+      background: #000;
+      border-radius: 8px;
+      cursor: pointer;
+      display: block;
     }
 
     .card h3 {
+      color: #e8c878;
       overflow-wrap: anywhere;
     }
 
     .card p {
-      color: #666;
+      color: #d0c8b8;
       overflow-wrap: anywhere;
+      line-height: 1.6;
     }
 
     #message {
       text-align: center;
       margin: 30px 0;
-      color: #555;
+      color: #d0c8b8;
     }
 
-    a {
-      color: #252b3b;
-      text-decoration: none;
+    /* Media Viewer */
+    .viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,.96);
+      align-items: center;
+      justify-content: center;
+      padding: 55px 15px 20px;
+    }
+
+    .viewer.open { display: flex; }
+
+    .viewer img,
+    .viewer video {
+      max-width: 100%;
+      max-height: 85vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .viewer video {
+      width: min(100%, 1000px);
+      background: #000;
+    }
+
+    .close-viewer {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      border: 1px solid #b99a55;
+      background: #171717;
+      color: #e8c878;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 14px; }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .card img { height: 230px; }
+
+      .viewer {
+        padding: 55px 8px 15px;
+      }
+
+      .viewer img,
+      .viewer video {
+        max-height: 80vh;
+      }
     }
   </style>
 </head>
 
 <body>
 
+  <div class="topbar">
+    <button class="back-btn" id="backBtn">← Back</button>
+
+    <select id="languageSelect" aria-label="Choose language">
+      <option value="en">🇬🇧 English</option>
+      <option value="ne">🇳🇵 नेपाली</option>
+      <option value="hi">🇮🇳 हिन्दी</option>
+    </select>
+  </div>
+
   <header>
     <h1>NiNi Couple ♡</h1>
-    <p>Our Beautiful Memories</p>
-    <a href="./login.html">Owner & Partner Login</a>
+    <p id="subtitle">Our Beautiful Memories</p>
+    <a href="./login.html" id="loginLink">Owner & Partner Login</a>
   </header>
 
   <p id="message">Loading memories...</p>
 
   <main class="gallery" id="gallery"></main>
 
+  <div class="viewer" id="viewer">
+    <button class="close-viewer" id="closeViewer" aria-label="Close">×</button>
+    <div id="viewerContent"></div>
+  </div>
+
   <script type="module">
     import { getMemories } from './media.js';
 
     const gallery = document.getElementById('gallery');
     const message = document.getElementById('message');
+    const viewer = document.getElementById('viewer');
+    const viewerContent = document.getElementById('viewerContent');
+
+    const translations = {
+      en: {
+        subtitle: 'Our Beautiful Memories',
+        login: 'Owner & Partner Login',
+        loading: 'Loading memories...',
+        empty: 'No memories uploaded yet.',
+        error: 'Could not load gallery. Please try again later.',
+        back: '← Back'
+      },
+      ne: {
+        subtitle: 'हाम्रा सुन्दर सम्झनाहरू',
+        login: 'Owner र Partner Login',
+        loading: 'सम्झनाहरू Load हुँदैछन्...',
+        empty: 'अहिलेसम्म कुनै Memory Upload भएको छैन।',
+        error: 'Gallery खोल्न सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।',
+        back: '← पछाडि'
+      },
+      hi: {
+        subtitle: 'हमारी खूबसूरत यादें',
+        login: 'Owner और Partner Login',
+        loading: 'यादें Load हो रही हैं...',
+        empty: 'अभी तक कोई Memory Upload नहीं हुई है।',
+        error: 'Gallery नहीं खुल सकी। कृपया बाद में फिर कोशिश करें।',
+        back: '← वापस'
+      }
+    };
+
+    function applyLanguage(language) {
+      const t = translations[language] || translations.en;
+
+      document.documentElement.lang = language;
+      document.getElementById('subtitle').textContent = t.subtitle;
+      document.getElementById('loginLink').textContent = t.login;
+      document.getElementById('backBtn').textContent = t.back;
+
+      if (message.dataset.state === 'loading') {
+        message.textContent = t.loading;
+      } else if (message.dataset.state === 'empty') {
+        message.textContent = t.empty;
+      } else if (message.dataset.state === 'error') {
+        message.textContent = t.error;
+      }
+    }
+
+    document.getElementById('languageSelect').addEventListener('change', (event) => {
+      applyLanguage(event.target.value);
+    });
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = './index.html';
+      }
+    });
+
+    function openViewer(media) {
+      viewerContent.replaceChildren();
+
+      const largeMedia = document.createElement(media.tagName.toLowerCase());
+
+      largeMedia.src = media.src;
+      largeMedia.alt = media.alt || '';
+
+      if (media.tagName === 'VIDEO') {
+        largeMedia.controls = true;
+        largeMedia.autoplay = true;
+        largeMedia.playsInline = true;
+      }
+
+      viewerContent.appendChild(largeMedia);
+      viewer.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeViewer() {
+      const video = viewerContent.querySelector('video');
+
+      if (video) {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      }
+
+      viewer.classList.remove('open');
+      viewerContent.replaceChildren();
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeViewer').addEventListener('click', closeViewer);
+
+    viewer.addEventListener('click', (event) => {
+      if (event.target === viewer) closeViewer();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeViewer();
+    });
 
     async function loadGallery() {
       try {
@@ -97,7 +320,8 @@
         gallery.replaceChildren();
 
         if (!memories.length) {
-          message.textContent = 'अहिलेसम्म कुनै Memory Upload भएको छैन।';
+          message.dataset.state = 'empty';
+          applyLanguage(document.getElementById('languageSelect').value);
           return;
         }
 
@@ -115,8 +339,10 @@
 
           if (memory.media_type === 'video') {
             media = document.createElement('video');
-            media.controls = true;
+            media.muted = true;
+            media.playsInline = true;
             media.preload = 'metadata';
+            media.controls = false;
           } else {
             media = document.createElement('img');
             media.alt = memory.title;
@@ -125,17 +351,23 @@
 
           media.src = memory.media_url;
 
+          media.addEventListener('click', () => openViewer(media));
+
           card.append(title, media, description);
           gallery.appendChild(card);
         }
 
         message.textContent = '';
+        message.dataset.state = 'loaded';
+
       } catch (error) {
-        message.textContent =
-          'Gallery खोल्न सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।';
+        message.dataset.state = 'error';
+        applyLanguage(document.getElementById('languageSelect').value);
       }
     }
 
+    message.dataset.state = 'loading';
+    applyLanguage('en');
     loadGallery();
   </script>
 
