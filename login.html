@@ -66,7 +66,7 @@
       <button type="submit">Login</button>
     </form>
     <p style="text-align:right; margin-top:15px;">
-  <a href="./reset-password.html"
+  <a href="#" id="forgotPasswordLink"
      style="color:#e6ca8b; text-decoration:none;">
     Forgot Password?
   </a>
@@ -76,10 +76,32 @@
   </main>
 
   <script type="module">
-    import { signIn } from './auth.js';
+    import { signIn, sendPasswordRecovery } from './auth.js';
 
     const form = document.getElementById('loginForm');
-    const message = document.getElementById('message');
+    const forgotLink = document.getElementById('forgotPasswordLink');
+const message = document.getElementById('message');
+forgotLink.addEventListener('click', async (event) => {
+  event.preventDefault();
+
+  const emailInput = document.getElementById('email');
+  const email = emailInput.value.trim();
+
+  if (!email) {
+    message.textContent = 'Please enter your email address first.';
+    emailInput.focus();
+    return;
+  }
+
+  message.textContent = 'Sending recovery email...';
+
+  try {
+    await sendPasswordRecovery(email);
+    message.textContent = 'Password recovery email sent. Please check your Gmail.';
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
