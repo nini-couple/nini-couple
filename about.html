@@ -51,7 +51,7 @@
       display:flex;
       align-items:center;
       justify-content:space-between;
-      gap:20px;
+      gap:15px;
     }
 
     .logo {
@@ -60,11 +60,12 @@
       font-weight:700;
       color:var(--light-gold);
       letter-spacing:2px;
+      white-space:nowrap;
     }
 
     .logo span { color:var(--white); }
 
-    nav { display:flex; align-items:center; gap:24px; }
+    nav { display:flex; align-items:center; gap:20px; }
 
     nav a {
       font-size:12px;
@@ -74,15 +75,33 @@
 
     nav a:hover { color:var(--gold); }
 
-    .menu-btn {
-      display:none;
-      background:transparent;
+    .header-tools {
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .language-select {
+      background:#171717;
+      color:var(--gold);
+      border:1px solid var(--border);
+      border-radius:7px;
+      padding:9px;
+      font-size:12px;
+      max-width:125px;
+    }
+
+    .back-btn, .menu-btn {
+      background:#171717;
       border:1px solid var(--border);
       color:var(--gold);
       padding:9px 12px;
-      font-size:19px;
+      font-size:14px;
       border-radius:7px;
+      cursor:pointer;
     }
+
+    .menu-btn { display:none; }
 
     .hero {
       padding:105px 0 90px;
@@ -315,7 +334,7 @@
       margin-top:10px;
     }
 
-    @media(max-width:760px) {
+    @media(max-width:900px) {
       .menu-btn { display:block; }
 
       nav {
@@ -337,6 +356,17 @@
       .hero { padding:80px 0; }
       .photo-frame { height:380px; }
     }
+
+    @media(max-width:430px) {
+      .container { width:94%; }
+      .navbar { gap:7px; }
+      .logo { font-size:25px; }
+      .header-tools { gap:6px; }
+      .language-select { max-width:105px; padding:8px 5px; }
+      .back-btn { padding:8px; font-size:12px; }
+      .menu-btn { padding:8px 10px; }
+      .profile-card { padding:20px 15px; }
+    }
   </style>
 </head>
 
@@ -346,17 +376,27 @@
   <div class="container navbar">
     <a class="logo" href="index.html">NiNi <span>ᥫ᭡</span></a>
 
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu">
-      <i class="fa-solid fa-bars"></i>
-    </button>
-
     <nav id="navMenu">
-      <a href="index.html">HOME</a>
-      <a href="about.html">ABOUT</a>
-      <a href="gallery.html">GALLERY</a>
-      <a href="love-story.html">OUR STORY</a>
-      <a href="login.html">LOGIN</a>
+      <a href="index.html" data-i18n="home">HOME</a>
+      <a href="about.html" data-i18n="about">ABOUT</a>
+      <a href="gallery.html" data-i18n="gallery">GALLERY</a>
+      <a href="love-story.html" data-i18n="story">OUR STORY</a>
+      <a href="login.html" data-i18n="login">LOGIN</a>
     </nav>
+
+    <div class="header-tools">
+      <button class="back-btn" id="backBtn">← Back</button>
+
+      <select class="language-select" id="languageSelect" aria-label="Choose language">
+        <option value="en">🇬🇧 English</option>
+        <option value="ne">🇳🇵 नेपाली</option>
+        <option value="hi">🇮🇳 हिन्दी</option>
+      </select>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -365,9 +405,9 @@
   <section class="hero">
     <div class="container">
       <div class="infinity">∞</div>
-      <div class="eyebrow">The Hearts Behind NiNi</div>
-      <h1>About <span class="gold">Us</span></h1>
-      <p>
+      <div class="eyebrow" data-i18n="eyebrow">The Hearts Behind NiNi</div>
+      <h1><span data-i18n="aboutTitle">About</span> <span class="gold" data-i18n="us">Us</span></h1>
+      <p data-i18n="heroText">
         Two hearts, two personalities and one beautiful journey.
         Welcome to our little world.
       </p>
@@ -377,9 +417,9 @@
   <section>
     <div class="container">
       <div class="section-heading">
-        <small>MEET THE COUPLE</small>
-        <h2>Two Hearts, <span class="gold">One Story</span></h2>
-        <p>Get to know the people behind NiNi Couple.</p>
+        <small data-i18n="meet">MEET THE COUPLE</small>
+        <h2><span data-i18n="twoHearts">Two Hearts,</span> <span class="gold" data-i18n="oneStory">One Story</span></h2>
+        <p data-i18n="meetText">Get to know the people behind NiNi Couple.</p>
       </div>
 
       <div class="profiles">
@@ -391,24 +431,24 @@
           </div>
 
           <h3>Nishchal Timalsina</h3>
-          <div class="role">Owner · NiNi Couple</div>
+          <div class="role" data-i18n="owner">Owner · NiNi Couple</div>
 
           <p class="bio">Computer Engineer</p>
 
           <div class="details">
             <div class="detail">
               <i class="fa-solid fa-cake-candles"></i>
-              <span><strong>Birthday:</strong> 6 June</span>
+              <span><strong data-i18n="birthday">Birthday:</strong> 6 June</span>
             </div>
 
             <div class="detail">
               <i class="fa-solid fa-location-dot"></i>
-              <span><strong>District:</strong> Makawanpur</span>
+              <span><strong data-i18n="district">District:</strong> Makawanpur</span>
             </div>
 
             <div class="detail">
               <i class="fa-solid fa-heart"></i>
-              <span><strong>Interests:</strong> Gaming, Travelling, Studying</span>
+              <span><strong data-i18n="interests">Interests:</strong> <span data-i18n="ownerInterests">Gaming, Travelling, Studying</span></span>
             </div>
           </div>
         </article>
@@ -420,24 +460,24 @@
           </div>
 
           <h3>Nirjala Sapkota</h3>
-          <div class="role">Partner · NiNi Couple</div>
+          <div class="role" data-i18n="partner">Partner · NiNi Couple</div>
 
-          <p class="bio">My husband is my everything.</p>
+          <p class="bio" data-i18n="partnerBio">My husband is my everything.</p>
 
           <div class="details">
             <div class="detail">
               <i class="fa-solid fa-cake-candles"></i>
-              <span><strong>Birthday:</strong> 9 April</span>
+              <span><strong data-i18n="birthday">Birthday:</strong> 9 April</span>
             </div>
 
             <div class="detail">
               <i class="fa-solid fa-location-dot"></i>
-              <span><strong>District:</strong> Makawanpur</span>
+              <span><strong data-i18n="district">District:</strong> Makawanpur</span>
             </div>
 
             <div class="detail">
               <i class="fa-solid fa-heart"></i>
-              <span><strong>Interests:</strong> Dancing, Travelling, Singing</span>
+              <span><strong data-i18n="interests">Interests:</strong> <span data-i18n="partnerInterests">Dancing, Travelling, Singing</span></span>
             </div>
           </div>
         </article>
@@ -449,15 +489,15 @@
   <section class="journey">
     <div class="container">
       <div class="section-heading">
-        <small>A SPECIAL DATE</small>
-        <h2>Our <span class="gold">Anniversary</span></h2>
+        <small data-i18n="specialDate">A SPECIAL DATE</small>
+        <h2><span data-i18n="our">Our</span> <span class="gold" data-i18n="anniversary">Anniversary</span></h2>
       </div>
 
       <div class="journey-box">
         <div class="journey-icon">∞</div>
-        <h3>Our Journey Together</h3>
+        <h3 data-i18n="journeyTogether">Our Journey Together</h3>
         <div class="date">14 May 2026</div>
-        <p>A special date in our story, forever close to our hearts.</p>
+        <p data-i18n="anniversaryText">A special date in our story, forever close to our hearts.</p>
       </div>
     </div>
   </section>
@@ -465,26 +505,27 @@
   <section>
     <div class="container">
       <div class="section-heading">
-        <small>FOLLOW OUR WORLD</small>
-        <h2>Stay <span class="gold">Connected</span></h2>
-        <p>Find NiNi Couple on social media.</p>
+        <small data-i18n="follow">FOLLOW OUR WORLD</small>
+        <h2><span data-i18n="stay">Stay</span> <span class="gold" data-i18n="connected">Connected</span></h2>
+        <p data-i18n="socialText">Find NiNi Couple on social media.</p>
 
         <div class="socials">
-  <a href="https://www.facebook.com/share/1ALqvRFUWb/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-    <i class="fa-brands fa-facebook-f"></i>
-  </a>
+          <a href="https://www.facebook.com/share/1ALqvRFUWb/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
 
-  <a href="https://www.instagram.com/iamyour__1432/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-    <i class="fa-brands fa-instagram"></i>
-  </a>
+          <a href="https://www.instagram.com/iamyour__1432/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
 
-  <a href="https://www.tiktok.com/@weareyours_143?_r=1&_t=ZS-9C3T5qxVyXR" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-    <i class="fa-brands fa-tiktok"></i>
-  </a>
+          <a href="https://www.tiktok.com/@weareyours_143?_r=1&_t=ZS-9C3T5qxVyXR" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
         </div>
 
         <a href="index.html" class="back-home">
-          <i class="fa-solid fa-arrow-left"></i> BACK TO HOME
+          <i class="fa-solid fa-arrow-left"></i>
+          <span data-i18n="backHome">BACK TO HOME</span>
         </a>
       </div>
     </div>
@@ -495,8 +536,8 @@
 <footer>
   <div class="container">
     <a href="index.html" class="logo">NiNi <span>ᥫ᭡</span> Couple</a>
-    <p>Made with love · Nishchal & Nirjala</p>
-    <p>© <span id="yearNow"></span> NiNi Couple. All Rights Reserved.</p>
+    <p data-i18n="footerMade">Made with love · Nishchal & Nirjala</p>
+    <p>© <span id="yearNow"></span> NiNi Couple. <span data-i18n="rights">All Rights Reserved.</span></p>
   </div>
 </footer>
 
@@ -513,6 +554,121 @@
       navMenu.classList.remove('open');
     });
   });
+
+  document.getElementById('backBtn').addEventListener('click', () => {
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.location.href = 'index.html';
+    }
+  });
+
+  const translations = {
+    en: {
+      home:'HOME', about:'ABOUT', gallery:'GALLERY',
+      story:'OUR STORY', login:'LOGIN',
+      eyebrow:'The Hearts Behind NiNi',
+      aboutTitle:'About', us:'Us',
+      heroText:'Two hearts, two personalities and one beautiful journey. Welcome to our little world.',
+      meet:'MEET THE COUPLE',
+      twoHearts:'Two Hearts,', oneStory:'One Story',
+      meetText:'Get to know the people behind NiNi Couple.',
+      owner:'Owner · NiNi Couple',
+      partner:'Partner · NiNi Couple',
+      birthday:'Birthday:', district:'District:',
+      interests:'Interests:',
+      ownerInterests:'Gaming, Travelling, Studying',
+      partnerInterests:'Dancing, Travelling, Singing',
+      partnerBio:'My husband is my everything.',
+      specialDate:'A SPECIAL DATE', our:'Our',
+      anniversary:'Anniversary',
+      journeyTogether:'Our Journey Together',
+      anniversaryText:'A special date in our story, forever close to our hearts.',
+      follow:'FOLLOW OUR WORLD', stay:'Stay',
+      connected:'Connected',
+      socialText:'Find NiNi Couple on social media.',
+      backHome:'BACK TO HOME',
+      footerMade:'Made with love · Nishchal & Nirjala',
+      rights:'All Rights Reserved.'
+    },
+    ne: {
+      home:'गृहपृष्ठ', about:'हाम्रो बारेमा', gallery:'ग्यालरी',
+      story:'हाम्रो प्रेमकथा', login:'लगइन',
+      eyebrow:'NiNi का दुई मुटु',
+      aboutTitle:'हाम्रो', us:'परिचय',
+      heroText:'दुई मुटु, दुई व्यक्तित्व र एउटा सुन्दर यात्रा। हाम्रो सानो संसारमा स्वागत छ।',
+      meet:'हाम्रो जोडी',
+      twoHearts:'दुई मुटु,', oneStory:'एउटै कथा',
+      meetText:'NiNi Couple पछाडिका व्यक्तिहरूलाई चिन्नुहोस्।',
+      owner:'मालिक · NiNi Couple',
+      partner:'जीवनसाथी · NiNi Couple',
+      birthday:'जन्मदिन:', district:'जिल्ला:',
+      interests:'रुचिहरू:',
+      ownerInterests:'गेमिङ, घुमफिर, अध्ययन',
+      partnerInterests:'नृत्य, घुमफिर, गायन',
+      partnerBio:'मेरो श्रीमान् नै मेरो सबैथोक हुनुहुन्छ।',
+      specialDate:'विशेष मिति', our:'हाम्रो',
+      anniversary:'वार्षिकोत्सव',
+      journeyTogether:'हाम्रो सँगैको यात्रा',
+      anniversaryText:'हाम्रो कथाको एउटा विशेष मिति, जुन सधैँ हाम्रो मनमा रहनेछ।',
+      follow:'हाम्रो संसारलाई पछ्याउनुहोस्',
+      stay:'जोडिइरहनुहोस्',
+      connected:'हामीसँग',
+      socialText:'सामाजिक सञ्जालमा NiNi Couple भेट्नुहोस्।',
+      backHome:'गृहपृष्ठमा फर्कनुहोस्',
+      footerMade:'मायाका साथ बनाइएको · Nishchal र Nirjala',
+      rights:'सर्वाधिकार सुरक्षित।'
+    },
+    hi: {
+      home:'होम', about:'हमारे बारे में', gallery:'गैलरी',
+      story:'हमारी प्रेम कहानी', login:'लॉगिन',
+      eyebrow:'NiNi के दो दिल',
+      aboutTitle:'हमारे', us:'बारे में',
+      heroText:'दो दिल, दो व्यक्तित्व और एक खूबसूरत सफर। हमारी छोटी सी दुनिया में आपका स्वागत है।',
+      meet:'हमारी जोड़ी से मिलें',
+      twoHearts:'दो दिल,', oneStory:'एक कहानी',
+      meetText:'NiNi Couple के पीछे के लोगों को जानें।',
+      owner:'मालिक · NiNi Couple',
+      partner:'जीवनसाथी · NiNi Couple',
+      birthday:'जन्मदिन:', district:'जिला:',
+      interests:'रुचियाँ:',
+      ownerInterests:'गेमिंग, घूमना, पढ़ाई',
+      partnerInterests:'नृत्य, घूमना, गायन',
+      partnerBio:'मेरे पति ही मेरी पूरी दुनिया हैं।',
+      specialDate:'एक खास तारीख', our:'हमारी',
+      anniversary:'सालगिरह',
+      journeyTogether:'हमारा साथ का सफर',
+      anniversaryText:'हमारी कहानी की एक खास तारीख, जो हमेशा हमारे दिलों के करीब रहेगी।',
+      follow:'हमारी दुनिया से जुड़ें',
+      stay:'हमेशा',
+      connected:'जुड़े रहें',
+      socialText:'सोशल मीडिया पर NiNi Couple को खोजें।',
+      backHome:'होम पर वापस जाएँ',
+      footerMade:'प्यार से बनाया गया · Nishchal और Nirjala',
+      rights:'सर्वाधिकार सुरक्षित।'
+    }
+  };
+
+  function applyLanguage(language) {
+    const selected = translations[language] || translations.en;
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+      const key = element.dataset.i18n;
+      if (selected[key] !== undefined) {
+        element.textContent = selected[key];
+      }
+    });
+  }
+
+  const languageSelect = document.getElementById('languageSelect');
+
+  languageSelect.addEventListener('change', event => {
+    applyLanguage(event.target.value);
+  });
+
+  applyLanguage('en');
 
   document.getElementById('yearNow').textContent =
     new Date().getFullYear();
