@@ -4,40 +4,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
   <title>NiNi Couple | Login</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
       padding: 20px;
-      background: #10131d;
-      color: #fff;
-      font-family: Arial, sans-serif;
+      background: #090909;
+      color: #f5f0e6;
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
+
+    .toolbar {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    button, select {
+      padding: 11px 15px;
+      border: 1px solid #c6a96b;
+      border-radius: 8px;
+      background: #171717;
+      color: #e8d3a0;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
     .login {
       width: 100%;
-      max-width: 390px;
+      max-width: 430px;
       padding: 32px 25px;
-      border: 1px solid #d5b978;
+      border: 1px solid #b99a5b88;
       border-radius: 18px;
-      background: #1b2030;
+      background: #111;
+      box-shadow: 0 12px 40px #0009;
     }
-    h1 { text-align: center; color: #e6ca8b; }
-    p { text-align: center; color: #c4c6ce; }
-    label { display: block; margin: 18px 0 7px; }
+
+    h1 {
+      text-align: center;
+      color: #e6ca8b;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      margin: 0 0 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #c4c6ce;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 7px;
+      color: #e8d3a0;
+    }
+
     input {
       width: 100%;
       padding: 13px;
       border-radius: 8px;
       border: 1px solid #777;
-      background: #10131d;
+      background: #090909;
       color: white;
       font-size: 16px;
+      font-family: inherit;
     }
-    button {
+
+    .login-button {
       width: 100%;
       margin-top: 22px;
       padding: 14px;
@@ -48,28 +99,64 @@
       font-weight: bold;
       font-size: 16px;
     }
-    #message { margin-top: 16px; }
+
+    .login-button:hover {
+      background: #ead49d;
+    }
+
+    .forgot {
+      text-align: right;
+      margin-top: 17px;
+    }
+
+    .forgot a {
+      color: #e6ca8b;
+      text-decoration: none;
+    }
+
+    #message {
+      margin-top: 16px;
+      color: #e8d3a0;
+      text-align: center;
+      overflow-wrap: anywhere;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 420px) {
+      .login { padding: 27px 20px; }
+      h1 { font-size: 35px; }
+    }
   </style>
 </head>
+
 <body>
+
+  <div class="toolbar">
+    <button id="backButton" type="button">← Back</button>
+
+    <select id="languageSelector" aria-label="Select language">
+      <option value="en">English</option>
+      <option value="ne">नेपाली</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+  </div>
+
   <main class="login">
     <h1>NiNi Couple</h1>
-    <p>Owner & Partner Login</p>
+    <p class="subtitle" id="subtitle">Owner & Partner Login</p>
 
     <form id="loginForm">
-      <label for="email">Email Address</label>
+      <label for="email" id="emailLabel">Email Address</label>
       <input id="email" type="email" required autocomplete="username">
 
-      <label for="password">Password</label>
+      <label for="password" id="passwordLabel">Password</label>
       <input id="password" type="password" required autocomplete="current-password">
 
-      <button type="submit">Login</button>
+      <button class="login-button" id="loginButton" type="submit">Login</button>
     </form>
-    <p style="text-align:right; margin-top:15px;">
-  <a href="#" id="forgotPasswordLink"
-     style="color:#e6ca8b; text-decoration:none;">
-    Forgot Password?
-  </a>
+
+    <p class="forgot">
+      <a href="#" id="forgotPasswordLink">Forgot Password?</a>
     </p>
 
     <p id="message" role="status"></p>
@@ -80,40 +167,121 @@
 
     const form = document.getElementById('loginForm');
     const forgotLink = document.getElementById('forgotPasswordLink');
-const message = document.getElementById('message');
-forgotLink.addEventListener('click', async (event) => {
-  event.preventDefault();
+    const message = document.getElementById('message');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const languageSelector = document.getElementById('languageSelector');
 
-  const emailInput = document.getElementById('email');
-  const email = emailInput.value.trim();
+    const translations = {
+      en: {
+        subtitle: 'Owner & Partner Login',
+        email: 'Email Address',
+        password: 'Password',
+        login: 'Login',
+        forgot: 'Forgot Password?',
+        back: '← Back',
+        enterEmail: 'Please enter your email address first.',
+        sending: 'Sending recovery email...',
+        sent: 'Password recovery email sent. Please check your Gmail.',
+        wait: 'Please wait...'
+      },
+      ne: {
+        subtitle: 'Owner र Partner Login',
+        email: 'इमेल ठेगाना',
+        password: 'पासवर्ड',
+        login: 'लगइन गर्नुहोस्',
+        forgot: 'पासवर्ड बिर्सनुभयो?',
+        back: '← पछाडि',
+        enterEmail: 'पहिले आफ्नो इमेल ठेगाना लेख्नुहोस्।',
+        sending: 'Recovery Email पठाइँदैछ...',
+        sent: 'Password Recovery Email पठाइयो। आफ्नो Gmail जाँच गर्नुहोस्।',
+        wait: 'कृपया पर्खनुहोस्...'
+      },
+      hi: {
+        subtitle: 'Owner और Partner Login',
+        email: 'ईमेल पता',
+        password: 'पासवर्ड',
+        login: 'लॉगिन करें',
+        forgot: 'पासवर्ड भूल गए?',
+        back: '← वापस',
+        enterEmail: 'पहले अपना ईमेल पता दर्ज करें।',
+        sending: 'Recovery Email भेजा जा रहा है...',
+        sent: 'Password Recovery Email भेज दिया गया है। अपना Gmail जाँचें।',
+        wait: 'कृपया प्रतीक्षा करें...'
+      }
+    };
 
-  if (!email) {
-    message.textContent = 'Please enter your email address first.';
-    emailInput.focus();
-    return;
-  }
+    let currentLanguage =
+      localStorage.getItem('nini-dashboard-language') || 'en';
 
-  message.textContent = 'Sending recovery email...';
+    function t(key) {
+      return translations[currentLanguage][key] || translations.en[key];
+    }
 
-  try {
-    await sendPasswordRecovery(email);
-    message.textContent = 'Password recovery email sent. Please check your Gmail.';
-  } catch (error) {
-    message.textContent = error.message;
-  }
-});
+    function applyLanguage() {
+      document.documentElement.lang = currentLanguage;
+      document.getElementById('subtitle').textContent = t('subtitle');
+      document.getElementById('emailLabel').textContent = t('email');
+      document.getElementById('passwordLabel').textContent = t('password');
+      document.getElementById('loginButton').textContent = t('login');
+      forgotLink.textContent = t('forgot');
+      document.getElementById('backButton').textContent = t('back');
+    }
+
+    languageSelector.value = currentLanguage;
+    applyLanguage();
+
+    languageSelector.addEventListener('change', () => {
+      currentLanguage = languageSelector.value;
+      localStorage.setItem('nini-dashboard-language', currentLanguage);
+      applyLanguage();
+      message.textContent = '';
+    });
+
+    document.getElementById('backButton').addEventListener('click', () => {
+      if (
+        document.referrer &&
+        new URL(document.referrer).origin === window.location.origin
+      ) {
+        window.history.back();
+      } else {
+        window.location.href = './index.html';
+      }
+    });
+
+    forgotLink.addEventListener('click', async (event) => {
+      event.preventDefault();
+
+      const email = emailInput.value.trim();
+
+      if (!email) {
+        message.textContent = t('enterEmail');
+        emailInput.focus();
+        return;
+      }
+
+      message.textContent = t('sending');
+
+      try {
+        await sendPasswordRecovery(email);
+        message.textContent = t('sent');
+      } catch (error) {
+        message.textContent = error.message;
+      }
+    });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      message.textContent = 'Please wait...';
+      message.textContent = t('wait');
 
       try {
         const result = await signIn(
-          document.getElementById('email').value,
-          document.getElementById('password').value
+          emailInput.value,
+          passwordInput.value
         );
 
         const role = result.profile.role;
+
         window.location.href = role === 'owner'
           ? './owner-dashboard.html'
           : './partner-dashboard.html';
@@ -123,5 +291,6 @@ forgotLink.addEventListener('click', async (event) => {
       }
     });
   </script>
+
 </body>
 </html>
