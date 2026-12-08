@@ -18,6 +18,8 @@ let currentSession = null;
 let currentLanguage = localStorage.getItem('nini-dashboard-language') || 'en';
 let galleryElement = null;
 let uploadButton = null;
+let profilePreview = null;
+let removePhotoButton = null;
 
 const translations = {
   en: {
@@ -33,6 +35,10 @@ const translations = {
     bioPlaceholder: 'Write something about yourself...',
     photo: 'Profile Photo',
     saveProfile: 'Save Profile',
+    removePhoto: 'Remove Profile Photo',
+    removingPhoto: 'Removing...',
+    photoRemoved: 'Profile photo removed successfully!',
+    noPhoto: 'No profile photo to remove.',
     savingProfile: 'Saving...',
     profileSuccess: 'Profile updated successfully!',
     profileError: 'Could not update profile.',
@@ -47,6 +53,7 @@ const translations = {
     empty: 'No memories have been uploaded yet.',
     delete: 'Delete',
     confirmDelete: 'Are you sure you want to delete this memory?',
+    confirmRemovePhoto: 'Are you sure you want to remove your profile photo?',
     chooseFile: 'Please select a photo or video first.',
     uploadingStatus: 'Uploading, please wait...',
     uploadSuccess: 'Upload successful!',
@@ -56,7 +63,8 @@ const translations = {
     loadError: 'Dashboard could not load. Please login again.',
     logoutError: 'Logout failed. Please try again.',
     uploadError: 'Upload failed.',
-    deleteError: 'Delete failed.'
+    deleteError: 'Delete failed.',
+    removePhotoError: 'Could not remove profile photo.'
   },
 
   ne: {
@@ -72,6 +80,10 @@ const translations = {
     bioPlaceholder: 'आफ्नो बारेमा केही लेख्नुहोस्...',
     photo: 'प्रोफाइल फोटो',
     saveProfile: 'प्रोफाइल सुरक्षित गर्नुहोस्',
+    removePhoto: 'प्रोफाइल फोटो हटाउनुहोस्',
+    removingPhoto: 'हटाउँदैछ...',
+    photoRemoved: 'प्रोफाइल फोटो सफलतापूर्वक हटाइयो!',
+    noPhoto: 'हटाउनका लागि कुनै प्रोफाइल फोटो छैन।',
     savingProfile: 'सुरक्षित हुँदैछ...',
     profileSuccess: 'प्रोफाइल सफलतापूर्वक परिवर्तन भयो!',
     profileError: 'प्रोफाइल परिवर्तन गर्न सकिएन।',
@@ -86,6 +98,7 @@ const translations = {
     empty: 'अहिलेसम्म कुनै Memory अपलोड भएको छैन।',
     delete: 'हटाउनुहोस्',
     confirmDelete: 'के तपाईं यो Memory हटाउन चाहनुहुन्छ?',
+    confirmRemovePhoto: 'के तपाईं आफ्नो प्रोफाइल फोटो हटाउन चाहनुहुन्छ?',
     chooseFile: 'पहिले फोटो वा भिडियो छान्नुहोस्।',
     uploadingStatus: 'अपलोड हुँदैछ, कृपया पर्खनुहोस्...',
     uploadSuccess: 'अपलोड सफल भयो!',
@@ -95,7 +108,8 @@ const translations = {
     loadError: 'Dashboard खोल्न सकिएन। फेरि Login गर्नुहोस्।',
     logoutError: 'Logout हुन सकेन। फेरि प्रयास गर्नुहोस्।',
     uploadError: 'अपलोड असफल भयो।',
-    deleteError: 'हटाउन असफल भयो।'
+    deleteError: 'हटाउन असफल भयो।',
+    removePhotoError: 'प्रोफाइल फोटो हटाउन सकिएन।'
   },
 
   hi: {
@@ -111,6 +125,10 @@ const translations = {
     bioPlaceholder: 'अपने बारे में कुछ लिखें...',
     photo: 'प्रोफ़ाइल फोटो',
     saveProfile: 'प्रोफ़ाइल सुरक्षित करें',
+    removePhoto: 'प्रोफ़ाइल फोटो हटाएँ',
+    removingPhoto: 'हटाया जा रहा है...',
+    photoRemoved: 'प्रोफ़ाइल फोटो सफलतापूर्वक हटा दी गई!',
+    noPhoto: 'हटाने के लिए कोई प्रोफ़ाइल फोटो नहीं है।',
     savingProfile: 'सुरक्षित हो रहा है...',
     profileSuccess: 'प्रोफ़ाइल सफलतापूर्वक अपडेट हुई!',
     profileError: 'प्रोफ़ाइल अपडेट नहीं हो सकी।',
@@ -125,6 +143,7 @@ const translations = {
     empty: 'अभी तक कोई Memory अपलोड नहीं हुई है।',
     delete: 'हटाएँ',
     confirmDelete: 'क्या आप इस Memory को हटाना चाहते हैं?',
+    confirmRemovePhoto: 'क्या आप अपनी प्रोफ़ाइल फोटो हटाना चाहते हैं?',
     chooseFile: 'पहले फोटो या वीडियो चुनें।',
     uploadingStatus: 'अपलोड हो रहा है, कृपया प्रतीक्षा करें...',
     uploadSuccess: 'अपलोड सफल हुआ!',
@@ -134,7 +153,8 @@ const translations = {
     loadError: 'Dashboard नहीं खुल सका। कृपया फिर Login करें।',
     logoutError: 'Logout नहीं हो सका। फिर प्रयास करें।',
     uploadError: 'अपलोड असफल हुआ।',
-    deleteError: 'हटाना असफल हुआ।'
+    deleteError: 'हटाना असफल हुआ।',
+    removePhotoError: 'प्रोफ़ाइल फोटो नहीं हटाई जा सकी।'
   }
 };
 
@@ -194,6 +214,12 @@ style.textContent = `
     color: #090909;
     cursor: pointer;
     font-weight: 600;
+  }
+
+  .profile-form .remove-photo-button {
+    background: transparent;
+    color: #d9bd80;
+    border: 1px solid #c6a96b;
   }
 
   .profile-form button:disabled,
@@ -285,6 +311,10 @@ function applyLanguage() {
   const saveProfileButton = document.getElementById('saveProfile');
   if (saveProfileButton) saveProfileButton.textContent = t('saveProfile');
 
+  if (removePhotoButton) {
+    removePhotoButton.textContent = t('removePhoto');
+  }
+
   if (uploadButton) uploadButton.textContent = t('upload');
 
   const uploadHeading = document.getElementById('uploadHeading');
@@ -307,6 +337,21 @@ function applyLanguage() {
   if (galleryElement) renderGallery(galleryElement);
 }
 
+function getProfilePhotoPath(publicUrl) {
+  if (!publicUrl) return null;
+
+  const marker = '/storage/v1/object/public/profile-photos/';
+  const position = publicUrl.indexOf(marker);
+
+  if (position === -1) {
+    throw new Error('Profile photo path could not be identified.');
+  }
+
+  return decodeURIComponent(
+    publicUrl.substring(position + marker.length).split('?')[0]
+  );
+}
+
 async function createProfileSection() {
   const main = document.querySelector('main');
 
@@ -317,12 +362,15 @@ async function createProfileSection() {
 
   const form = createElement('form', undefined, 'profile-form');
 
-  const preview = document.createElement('img');
-  preview.className = 'profile-preview';
-  preview.alt = 'Profile Photo';
+  profilePreview = document.createElement('img');
+  profilePreview.className = 'profile-preview';
+  profilePreview.alt = 'Profile Photo';
 
   if (currentSession.profile.avatar_url) {
-    preview.src = currentSession.profile.avatar_url;
+    profilePreview.src = currentSession.profile.avatar_url;
+    profilePreview.style.display = 'block';
+  } else {
+    profilePreview.style.display = 'none';
   }
 
   const nameLabel = createElement('label', t('name'));
@@ -370,12 +418,21 @@ async function createProfileSection() {
       return;
     }
 
-    preview.src = URL.createObjectURL(file);
+    profilePreview.src = URL.createObjectURL(file);
+    profilePreview.style.display = 'block';
   });
 
   const saveButton = createElement('button', t('saveProfile'));
   saveButton.id = 'saveProfile';
   saveButton.type = 'submit';
+
+  removePhotoButton = createElement(
+    'button',
+    t('removePhoto'),
+    'remove-photo-button'
+  );
+  removePhotoButton.type = 'button';
+  removePhotoButton.disabled = !currentSession.profile.avatar_url;
 
   form.append(
     nameLabel,
@@ -384,10 +441,11 @@ async function createProfileSection() {
     bioInput,
     photoLabel,
     photoInput,
-    saveButton
+    saveButton,
+    removePhotoButton
   );
 
-  section.append(heading, preview, form);
+  section.append(heading, profilePreview, form);
   main.insertBefore(section, logoutButton);
 
   form.addEventListener('submit', async (event) => {
@@ -414,6 +472,7 @@ async function createProfileSection() {
     }
 
     saveButton.disabled = true;
+    removePhotoButton.disabled = true;
     saveButton.textContent = t('savingProfile');
     status.textContent = t('savingProfile');
 
@@ -457,8 +516,16 @@ async function createProfileSection() {
       currentSession.profile = updatedProfile;
       welcome.textContent = `Welcome, ${updatedProfile.display_name}`;
 
-      preview.src = updatedProfile.avatar_url || '';
+      if (updatedProfile.avatar_url) {
+        profilePreview.src = updatedProfile.avatar_url;
+        profilePreview.style.display = 'block';
+      } else {
+        profilePreview.removeAttribute('src');
+        profilePreview.style.display = 'none';
+      }
+
       photoInput.value = '';
+      removePhotoButton.disabled = !updatedProfile.avatar_url;
 
       status.textContent = t('profileSuccess');
 
@@ -467,7 +534,60 @@ async function createProfileSection() {
       status.textContent = error.message || t('profileError');
     } finally {
       saveButton.disabled = false;
+      removePhotoButton.disabled = !currentSession.profile.avatar_url;
       saveButton.textContent = t('saveProfile');
+    }
+  });
+
+  removePhotoButton.addEventListener('click', async () => {
+    if (!currentSession.profile.avatar_url) {
+      status.textContent = t('noPhoto');
+      return;
+    }
+
+    if (!confirm(t('confirmRemovePhoto'))) return;
+
+    removePhotoButton.disabled = true;
+    saveButton.disabled = true;
+    removePhotoButton.textContent = t('removingPhoto');
+    status.textContent = t('removingPhoto');
+
+    try {
+      const oldPhotoUrl = currentSession.profile.avatar_url;
+      const oldPhotoPath = getProfilePhotoPath(oldPhotoUrl);
+
+      const { data: updatedProfile, error } = await supabase
+        .from('profiles')
+        .update({ avatar_url: null })
+        .eq('id', currentSession.user.id)
+        .select('id, role, display_name, bio, avatar_url')
+        .single();
+
+      if (error) throw error;
+
+      currentSession.profile = updatedProfile;
+
+      profilePreview.removeAttribute('src');
+      profilePreview.style.display = 'none';
+      photoInput.value = '';
+
+      const { error: removeError } = await supabase.storage
+        .from('profile-photos')
+        .remove([oldPhotoPath]);
+
+      if (removeError) {
+        console.error('Old profile photo cleanup error:', removeError);
+      }
+
+      status.textContent = t('photoRemoved');
+
+    } catch (error) {
+      console.error('Remove profile photo error:', error);
+      status.textContent = error.message || t('removePhotoError');
+    } finally {
+      saveButton.disabled = false;
+      removePhotoButton.disabled = !currentSession.profile.avatar_url;
+      removePhotoButton.textContent = t('removePhoto');
     }
   });
 }
