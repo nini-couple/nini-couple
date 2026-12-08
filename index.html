@@ -237,16 +237,35 @@
       font-size:28px;
     }
 
+    .profile-photo {
+      width:120px;
+      height:120px;
+      object-fit:cover;
+      border-radius:50%;
+      border:2px solid var(--gold);
+      margin:0 auto 20px;
+      display:none;
+    }
+
     .profile h3 {
       font-family:'Cormorant Garamond',serif;
       font-size:30px;
       color:var(--light-gold);
+      overflow-wrap:anywhere;
     }
 
     .profile p {
       color:var(--muted);
       font-size:13px;
       margin-top:8px;
+    }
+
+    .profile-bio {
+      color:var(--muted);
+      font-size:13px;
+      margin-top:12px;
+      white-space:pre-wrap;
+      overflow-wrap:anywhere;
     }
 
     .anniversary {
@@ -299,7 +318,6 @@
       margin-top:20px;
     }
 
-    /* Anniversary Timeline */
     .timeline {
       max-width:750px;
       margin:55px auto 10px;
@@ -356,12 +374,6 @@
       color:var(--muted);
       font-size:13px;
       margin-top:5px;
-    }
-
-    @media(max-width:760px) {
-      .timeline {
-        margin-top:40px;
-      }
     }
 
     .feature-grid {
@@ -509,6 +521,8 @@
       .counter-box { min-width:78px; padding:15px 9px; }
 
       .counter-box strong { font-size:30px; }
+
+      .timeline { margin-top:40px; }
     }
   </style>
 </head>
@@ -567,17 +581,27 @@
       </div>
 
       <div class="about-grid">
+
         <div class="profile">
-          <div class="profile-icon"><i class="fa-solid fa-user"></i></div>
-          <h3>Nishchal Timalsina</h3>
+          <div class="profile-icon" id="ownerIcon">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <img class="profile-photo" id="ownerPhoto" alt="Owner Profile Photo">
+          <h3 id="ownerName">Nishchal Timalsina</h3>
           <p>Owner · NiNi Couple</p>
+          <div class="profile-bio" id="ownerBio"></div>
         </div>
 
         <div class="profile">
-          <div class="profile-icon"><i class="fa-solid fa-heart"></i></div>
-          <h3>Nirjala Sapkota</h3>
+          <div class="profile-icon" id="partnerIcon">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <img class="profile-photo" id="partnerPhoto" alt="Partner Profile Photo">
+          <h3 id="partnerName">Nirjala Sapkota</h3>
           <p>Partner · NiNi Couple</p>
+          <div class="profile-bio" id="partnerBio"></div>
         </div>
+
       </div>
 
       <div style="text-align:center;margin-top:30px">
@@ -788,6 +812,65 @@
 
   updateAnniversary();
   setInterval(updateAnniversary, 60000);
+</script>
+
+<script type="module">
+  import { supabase } from './supabase.js';
+
+  async function loadPublicProfiles() {
+    try {
+      const { data, error } = await supabase
+        .from('public_profiles')
+        .select('role, display_name, bio, avatar_url');
+
+      if (error) throw error;
+
+      data.forEach(profile => {
+        const isOwner = profile.role === 'owner';
+
+        const name = document.getElementById(
+          isOwner ? 'ownerName' : 'partnerName'
+        );
+
+        const bio = document.getElementById(
+          isOwner ? 'ownerBio' : 'partnerBio'
+        );
+
+        const photo = document.getElementById(
+          isOwner ? 'ownerPhoto' : 'partnerPhoto'
+        );
+
+        const icon = document.getElementById(
+          isOwner ? 'ownerIcon' : 'partnerIcon'
+        );
+
+        if (profile.display_name) {
+          name.textContent = profile.display_name;
+        }
+
+        bio.textContent = profile.bio || '';
+
+        if (profile.avatar_url) {
+          photo.onload = () => {
+            photo.style.display = 'block';
+            icon.style.display = 'none';
+          };
+
+          photo.onerror = () => {
+            photo.style.display = 'none';
+            icon.style.display = 'grid';
+          };
+
+          photo.src = profile.avatar_url;
+        }
+      });
+
+    } catch (error) {
+      console.error('Profile loading error:', error);
+    }
+  }
+
+  loadPublicProfiles();
 </script>
 
 </body>
