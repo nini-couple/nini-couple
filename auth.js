@@ -14,7 +14,6 @@ export async function signIn(email, password) {
 
   const user = data.user;
 
-  // Get the user's assigned role from the database
   const { data: profile, error: profileError } = await supabase
     .from('profiles')
     .select('id, role, display_name')
@@ -30,10 +29,32 @@ export async function signIn(email, password) {
     throw new Error('यो Account लाई Website Access अनुमति छैन।');
   }
 
-  return {
-    user,
-    profile
-  };
+  return { user, profile };
+}
+
+// Send Password Recovery Email
+export async function sendPasswordRecovery(email) {
+  const { error } = await supabase.auth.resetPasswordForEmail(
+    email.trim(),
+    {
+      redirectTo: 'https://nini-couple.pages.dev/reset-password.html'
+    }
+  );
+
+  if (error) {
+    throw error;
+  }
+}
+
+// Update Password
+export async function updatePassword(password) {
+  const { error } = await supabase.auth.updateUser({
+    password
+  });
+
+  if (error) {
+    throw error;
+  }
 }
 
 // Logout
@@ -45,7 +66,7 @@ export async function signOut() {
   }
 }
 
-// Check current login
+// Check Current Login
 export async function getCurrentProfile() {
   const { data: { user } } = await supabase.auth.getUser();
 
@@ -63,8 +84,5 @@ export async function getCurrentProfile() {
     return null;
   }
 
-  return {
-    user,
-    profile
-  };
+  return { user, profile };
 }
