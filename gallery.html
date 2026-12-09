@@ -5,175 +5,302 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090909">
-  <title>NiNi Couple | Memories Gallery</title>
+  <meta name="description" content="NiNi Couple — Our beautiful photo and video memories.">
+  <title>NiNi Couple | Memories</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
-      padding: 20px;
+      min-height: 100vh;
       background: #090909;
-      color: #f5f0e6;
-      font-family: Arial, sans-serif;
+      color: #f5f0e7;
+      font-family: 'DM Sans', sans-serif;
     }
 
-    header {
-      max-width: 1100px;
-      margin: 15px auto 35px;
-      text-align: center;
+    button, select {
+      font: inherit;
     }
 
     .topbar {
-      max-width: 1100px;
-      margin: 0 auto 25px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 18px 6%;
+      border-bottom: 1px solid rgba(212,175,55,.2);
+      background: #0c0c0c;
     }
 
-    .back-btn, select {
-      background: #171717;
-      color: #e8c878;
-      border: 1px solid #b99a55;
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 14px;
+    .brand {
+      color: #d6b66b;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .back-btn {
+      padding: 9px 16px;
+      border: 1px solid #b99a50;
+      border-radius: 30px;
+      color: #e8d6a5;
+      background: transparent;
       cursor: pointer;
-      text-decoration: none;
     }
 
-    h1 {
-      color: #e8c878;
-      font-family: Georgia, serif;
-      font-size: clamp(28px, 5vw, 42px);
-      margin-bottom: 8px;
-    }
-
-    header p { color: #c5bda9; }
-
-    header a {
-      color: #e8c878;
-      text-decoration: none;
-    }
-
-    .gallery {
-      max-width: 1100px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
+    .language {
+      padding: 9px 12px;
+      border: 1px solid rgba(212,175,55,.5);
+      border-radius: 25px;
+      color: #e8d6a5;
       background: #151515;
-      padding: 13px;
-      border: 1px solid #6f5a30;
-      border-radius: 12px;
-      overflow: hidden;
+      outline: none;
     }
 
-    .card img {
-      width: 100%;
-      height: 250px;
-      object-fit: cover;
-      border-radius: 8px;
-      cursor: zoom-in;
-      display: block;
+    .language option {
+      background: #151515;
+      color: white;
     }
 
-    .card video {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      height: auto;
-      object-fit: contain;
-      background: #000;
-      border-radius: 8px;
-      cursor: pointer;
-      display: block;
-    }
-
-    .card h3 {
-      color: #e8c878;
-      overflow-wrap: anywhere;
-    }
-
-    .card p {
-      color: #d0c8b8;
-      overflow-wrap: anywhere;
-      line-height: 1.6;
-    }
-
-    #message {
+    .hero {
       text-align: center;
-      margin: 30px 0;
-      color: #d0c8b8;
+      padding: 65px 20px 35px;
     }
 
-    /* Media Viewer */
+    .hero h1 {
+      margin: 0 0 10px;
+      color: #e3c77e;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 7vw, 58px);
+      font-weight: 600;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #bdb5a5;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .gold-line {
+      width: 75px;
+      height: 2px;
+      margin: 22px auto 0;
+      background: linear-gradient(90deg, transparent, #d6b66b, transparent);
+    }
+
+    .gallery-container {
+      width: min(1150px, 90%);
+      margin: 25px auto 80px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .memory-card {
+      overflow: hidden;
+      border: 1px solid rgba(212,175,55,.25);
+      border-radius: 13px;
+      background: #121212;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-4px);
+      border-color: #c9a957;
+    }
+
+    .media-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #080808;
+      cursor: pointer;
+    }
+
+    .media-wrap img,
+    .media-wrap video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-label {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 6px 11px;
+      border-radius: 20px;
+      color: white;
+      background: rgba(0,0,0,.75);
+      font-size: 12px;
+    }
+
+    .memory-info {
+      padding: 16px;
+    }
+
+    .memory-info h3 {
+      margin: 0 0 7px;
+      color: #e4c879;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+      font-weight: 600;
+    }
+
+    .memory-info p {
+      margin: 0;
+      color: #b8b1a4;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .date {
+      display: block;
+      margin-top: 12px;
+      color: #8e8779;
+      font-size: 11px;
+    }
+
+    .message {
+      padding: 60px 20px;
+      text-align: center;
+      color: #c6b994;
+      font-size: 15px;
+    }
+
+    .message.error {
+      color: #e5a0a0;
+    }
+
+    .footer {
+      padding: 25px 15px;
+      border-top: 1px solid rgba(212,175,55,.15);
+      color: #777064;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    /* Media viewer */
     .viewer {
       display: none;
       position: fixed;
+      z-index: 1000;
       inset: 0;
-      z-index: 9999;
-      background: rgba(0,0,0,.96);
       align-items: center;
       justify-content: center;
-      padding: 55px 15px 20px;
+      padding: 20px;
+      background: rgba(0,0,0,.95);
     }
 
-    .viewer.open { display: flex; }
+    .viewer.active {
+      display: flex;
+    }
 
-    .viewer img,
-    .viewer video {
+    .viewer-content {
+      position: relative;
+      width: min(100%, 950px);
+      max-height: 90vh;
+      text-align: center;
+    }
+
+    .viewer-content img,
+    .viewer-content video {
       max-width: 100%;
-      max-height: 85vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
+      max-height: 78vh;
       border-radius: 8px;
+      object-fit: contain;
     }
 
-    .viewer video {
-      width: min(100%, 1000px);
-      background: #000;
+    .viewer-caption {
+      margin-top: 12px;
+      color: #e4c879;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
     }
 
     .close-viewer {
       position: absolute;
-      top: 12px;
-      right: 18px;
-      border: 1px solid #b99a55;
-      background: #171717;
-      color: #e8c878;
+      top: -42px;
+      right: 0;
+      width: 36px;
+      height: 36px;
+      border: 1px solid #c9a957;
       border-radius: 50%;
-      width: 42px;
-      height: 42px;
-      font-size: 25px;
+      color: white;
+      background: #171717;
+      font-size: 22px;
       cursor: pointer;
     }
 
     @media (max-width: 600px) {
-      body { padding: 14px; }
+      .topbar {
+        padding: 14px 4%;
+      }
 
-      .gallery {
+      .brand {
+        font-size: 22px;
+      }
+
+      .top-actions {
+        gap: 6px;
+      }
+
+      .back-btn,
+      .language {
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .gallery-container {
+        width: 92%;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .memory-info {
+        padding: 11px;
+      }
+
+      .memory-info h3 {
+        font-size: 19px;
+      }
+
+      .memory-info p {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .gallery-grid {
         grid-template-columns: 1fr;
-      }
-
-      .card img { height: 230px; }
-
-      .viewer {
-        padding: 55px 8px 15px;
-      }
-
-      .viewer img,
-      .viewer video {
-        max-height: 80vh;
       }
     }
   </style>
@@ -181,116 +308,191 @@
 
 <body>
 
-  <div class="topbar">
-    <button class="back-btn" id="backBtn">← Back</button>
+  <header class="topbar">
+    <div class="brand">NiNi Couple ♡</div>
 
-    <select id="languageSelect" aria-label="Choose language">
-      <option value="en">🇬🇧 English</option>
-      <option value="ne">🇳🇵 नेपाली</option>
-      <option value="hi">🇮🇳 हिन्दी</option>
-    </select>
-  </div>
+    <div class="top-actions">
+      <button class="back-btn" id="backButton">← Back</button>
 
-  <header>
-    <h1>NiNi Couple ♡</h1>
-    <p id="subtitle">Our Beautiful Memories</p>
-    <a href="./login.html" id="loginLink">Owner & Partner Login</a>
+      <select class="language" id="languageSelect" aria-label="Select language">
+        <option value="en">English</option>
+        <option value="ne">नेपाली</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+    </div>
   </header>
 
-  <p id="message">Loading memories...</p>
+  <section class="hero">
+    <h1 id="pageHeading">Our Beautiful Memories</h1>
+    <p id="pageSubtitle">Every picture tells a story, every video holds a moment.</p>
+    <div class="gold-line"></div>
+  </section>
 
-  <main class="gallery" id="gallery"></main>
+  <main class="gallery-container">
+    <div class="gallery-grid" id="galleryGrid"></div>
+    <div class="message" id="galleryMessage">Loading memories...</div>
+  </main>
 
-  <div class="viewer" id="viewer">
-    <button class="close-viewer" id="closeViewer" aria-label="Close">×</button>
-    <div id="viewerContent"></div>
+  <footer class="footer">
+    © 2026 NiNi Couple ♡ Forever Together
+  </footer>
+
+  <!-- Full-screen media viewer -->
+  <div class="viewer" id="mediaViewer">
+    <div class="viewer-content">
+      <button class="close-viewer" id="closeViewer" aria-label="Close">×</button>
+      <div id="viewerMedia"></div>
+      <div class="viewer-caption" id="viewerCaption"></div>
+    </div>
   </div>
 
   <script type="module">
     import { getMemories } from './media.js';
 
-    const gallery = document.getElementById('gallery');
-    const message = document.getElementById('message');
-    const viewer = document.getElementById('viewer');
-    const viewerContent = document.getElementById('viewerContent');
+    const params = new URLSearchParams(window.location.search);
+    const requestedType = params.get('type');
+
+    const galleryType =
+      requestedType === 'photo' || requestedType === 'video'
+        ? requestedType
+        : 'all';
 
     const translations = {
       en: {
-        subtitle: 'Our Beautiful Memories',
-        login: 'Owner & Partner Login',
+        allTitle: 'Our Beautiful Memories',
+        photoTitle: 'Photo Gallery',
+        videoTitle: 'Video Memories',
+        allSubtitle: 'Every picture tells a story, every video holds a moment.',
+        photoSubtitle: 'Our beautiful moments captured in photographs.',
+        videoSubtitle: 'Our special moments saved in videos.',
         loading: 'Loading memories...',
-        empty: 'No memories uploaded yet.',
-        error: 'Could not load gallery. Please try again later.',
+        noAll: 'No memories uploaded yet.',
+        noPhoto: 'No photos uploaded yet.',
+        noVideo: 'No videos uploaded yet.',
+        error: 'Unable to load memories. Please try again later.',
         back: '← Back'
       },
       ne: {
-        subtitle: 'हाम्रा सुन्दर सम्झनाहरू',
-        login: 'Owner र Partner Login',
-        loading: 'सम्झनाहरू Load हुँदैछन्...',
-        empty: 'अहिलेसम्म कुनै Memory Upload भएको छैन।',
-        error: 'Gallery खोल्न सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।',
+        allTitle: 'हाम्रा सुन्दर सम्झनाहरू',
+        photoTitle: 'फोटो ग्यालरी',
+        videoTitle: 'भिडियो सम्झनाहरू',
+        allSubtitle: 'हरेक फोटोमा एउटा कथा, हरेक भिडियोमा एउटा पल।',
+        photoSubtitle: 'हाम्रा सुन्दर पलहरू फोटोमा कैद गरिएका छन्।',
+        videoSubtitle: 'हाम्रा विशेष पलहरू भिडियोमा सुरक्षित छन्।',
+        loading: 'सम्झनाहरू लोड हुँदैछन्...',
+        noAll: 'अहिलेसम्म कुनै सम्झना अपलोड गरिएको छैन।',
+        noPhoto: 'अहिलेसम्म कुनै फोटो अपलोड गरिएको छैन।',
+        noVideo: 'अहिलेसम्म कुनै भिडियो अपलोड गरिएको छैन।',
+        error: 'सम्झनाहरू लोड गर्न सकिएन। पछि फेरि प्रयास गर्नुहोस्।',
         back: '← पछाडि'
       },
       hi: {
-        subtitle: 'हमारी खूबसूरत यादें',
-        login: 'Owner और Partner Login',
-        loading: 'यादें Load हो रही हैं...',
-        empty: 'अभी तक कोई Memory Upload नहीं हुई है।',
-        error: 'Gallery नहीं खुल सकी। कृपया बाद में फिर कोशिश करें।',
+        allTitle: 'हमारी खूबसूरत यादें',
+        photoTitle: 'फोटो गैलरी',
+        videoTitle: 'वीडियो यादें',
+        allSubtitle: 'हर तस्वीर एक कहानी कहती है, हर वीडियो एक पल संजोता है।',
+        photoSubtitle: 'हमारे खूबसूरत पल तस्वीरों में कैद हैं।',
+        videoSubtitle: 'हमारे खास पल वीडियो में सुरक्षित हैं।',
+        loading: 'यादें लोड हो रही हैं...',
+        noAll: 'अभी तक कोई याद अपलोड नहीं की गई है।',
+        noPhoto: 'अभी तक कोई फोटो अपलोड नहीं की गई है।',
+        noVideo: 'अभी तक कोई वीडियो अपलोड नहीं किया गया है।',
+        error: 'यादें लोड नहीं हो सकीं। कृपया बाद में फिर प्रयास करें।',
         back: '← वापस'
       }
     };
 
-    function applyLanguage(language) {
-      const t = translations[language] || translations.en;
+    let currentLanguage = localStorage.getItem('nini-language') || 'en';
 
-      document.documentElement.lang = language;
-      document.getElementById('subtitle').textContent = t.subtitle;
-      document.getElementById('loginLink').textContent = t.login;
-      document.getElementById('backBtn').textContent = t.back;
+    if (!translations[currentLanguage]) {
+      currentLanguage = 'en';
+    }
+
+    const grid = document.getElementById('galleryGrid');
+    const message = document.getElementById('galleryMessage');
+    const viewer = document.getElementById('mediaViewer');
+    const viewerMedia = document.getElementById('viewerMedia');
+    const viewerCaption = document.getElementById('viewerCaption');
+
+    function updatePageLanguage() {
+      const t = translations[currentLanguage];
+
+      document.documentElement.lang = currentLanguage;
+
+      document.getElementById('pageHeading').textContent =
+        galleryType === 'photo'
+          ? t.photoTitle
+          : galleryType === 'video'
+            ? t.videoTitle
+            : t.allTitle;
+
+      document.getElementById('pageSubtitle').textContent =
+        galleryType === 'photo'
+          ? t.photoSubtitle
+          : galleryType === 'video'
+            ? t.videoSubtitle
+            : t.allSubtitle;
+
+      document.getElementById('backButton').textContent = t.back;
 
       if (message.dataset.state === 'loading') {
         message.textContent = t.loading;
       } else if (message.dataset.state === 'empty') {
-        message.textContent = t.empty;
+        message.textContent =
+          galleryType === 'photo'
+            ? t.noPhoto
+            : galleryType === 'video'
+              ? t.noVideo
+              : t.noAll;
       } else if (message.dataset.state === 'error') {
         message.textContent = t.error;
       }
     }
 
-    document.getElementById('languageSelect').addEventListener('change', (event) => {
-      applyLanguage(event.target.value);
-    });
+    function showMessage(state) {
+      const t = translations[currentLanguage];
 
-    document.getElementById('backBtn').addEventListener('click', () => {
-      if (window.history.length > 1) {
-        window.history.back();
+      message.dataset.state = state;
+      message.style.display = 'block';
+      message.classList.toggle('error', state === 'error');
+
+      if (state === 'loading') {
+        message.textContent = t.loading;
+      } else if (state === 'empty') {
+        message.textContent =
+          galleryType === 'photo'
+            ? t.noPhoto
+            : galleryType === 'video'
+              ? t.noVideo
+              : t.noAll;
+      } else if (state === 'error') {
+        message.textContent = t.error;
+      }
+    }
+
+    function openViewer(memory) {
+      viewerMedia.innerHTML = '';
+
+      if (memory.media_type === 'video') {
+        const video = document.createElement('video');
+        video.src = memory.media_url;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        viewerMedia.appendChild(video);
       } else {
-        window.location.href = './index.html';
-      }
-    });
-
-    function openViewer(media) {
-      viewerContent.replaceChildren();
-
-      const largeMedia = document.createElement(media.tagName.toLowerCase());
-
-      largeMedia.src = media.src;
-      largeMedia.alt = media.alt || '';
-
-      if (media.tagName === 'VIDEO') {
-        largeMedia.controls = true;
-        largeMedia.autoplay = true;
-        largeMedia.playsInline = true;
+        const img = document.createElement('img');
+        img.src = memory.media_url;
+        img.alt = memory.title || 'NiNi Couple memory';
+        viewerMedia.appendChild(img);
       }
 
-      viewerContent.appendChild(largeMedia);
-      viewer.classList.add('open');
-      document.body.style.overflow = 'hidden';
+      viewerCaption.textContent = memory.title || '';
+      viewer.classList.add('active');
     }
 
     function closeViewer() {
-      const video = viewerContent.querySelector('video');
+      const video = viewerMedia.querySelector('video');
 
       if (video) {
         video.pause();
@@ -298,76 +500,150 @@
         video.load();
       }
 
-      viewer.classList.remove('open');
-      viewerContent.replaceChildren();
-      document.body.style.overflow = '';
+      viewer.classList.remove('active');
+      viewerMedia.innerHTML = '';
+      viewerCaption.textContent = '';
     }
 
-    document.getElementById('closeViewer').addEventListener('click', closeViewer);
+    function createMemoryCard(memory) {
+      const card = document.createElement('article');
+      card.className = 'memory-card';
 
-    viewer.addEventListener('click', (event) => {
-      if (event.target === viewer) closeViewer();
-    });
+      const mediaWrap = document.createElement('div');
+      mediaWrap.className = 'media-wrap';
 
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeViewer();
-    });
+      if (memory.media_type === 'video') {
+        const video = document.createElement('video');
+        video.src = memory.media_url;
+        video.preload = 'metadata';
+        video.muted = true;
+        video.playsInline = true;
+
+        const label = document.createElement('span');
+        label.className = 'video-label';
+        label.textContent = '▶ Video';
+
+        mediaWrap.appendChild(video);
+        mediaWrap.appendChild(label);
+      } else {
+        const img = document.createElement('img');
+        img.src = memory.media_url;
+        img.alt = memory.title || 'NiNi Couple photo';
+        img.loading = 'lazy';
+        mediaWrap.appendChild(img);
+      }
+
+      mediaWrap.addEventListener('click', () => openViewer(memory));
+
+      const info = document.createElement('div');
+      info.className = 'memory-info';
+
+      const title = document.createElement('h3');
+      title.textContent = memory.title || 'Beautiful Memory';
+
+      const description = document.createElement('p');
+      description.textContent = memory.description || '';
+
+      info.appendChild(title);
+
+      if (memory.description) {
+        info.appendChild(description);
+      }
+
+      if (memory.created_at) {
+        const date = document.createElement('span');
+        date.className = 'date';
+
+        const parsedDate = new Date(memory.created_at);
+
+        if (!Number.isNaN(parsedDate.getTime())) {
+          date.textContent = parsedDate.toLocaleDateString();
+        }
+
+        info.appendChild(date);
+      }
+
+      card.appendChild(mediaWrap);
+      card.appendChild(info);
+
+      return card;
+    }
 
     async function loadGallery() {
+      showMessage('loading');
+
       try {
         const memories = await getMemories();
 
-        gallery.replaceChildren();
+        const filteredMemories = memories.filter(memory => {
+          if (galleryType === 'photo') {
+            return memory.media_type !== 'video';
+          }
 
-        if (!memories.length) {
-          message.dataset.state = 'empty';
-          applyLanguage(document.getElementById('languageSelect').value);
+          if (galleryType === 'video') {
+            return memory.media_type === 'video';
+          }
+
+          return true;
+        });
+
+        grid.innerHTML = '';
+
+        if (!filteredMemories || filteredMemories.length === 0) {
+          showMessage('empty');
           return;
         }
 
-        for (const memory of memories) {
-          const card = document.createElement('article');
-          card.className = 'card';
+        filteredMemories.forEach(memory => {
+          if (!memory.media_url) return;
+          grid.appendChild(createMemoryCard(memory));
+        });
 
-          const title = document.createElement('h3');
-          title.textContent = memory.title;
-
-          const description = document.createElement('p');
-          description.textContent = memory.description || '';
-
-          let media;
-
-          if (memory.media_type === 'video') {
-            media = document.createElement('video');
-            media.muted = true;
-            media.playsInline = true;
-            media.preload = 'metadata';
-            media.controls = false;
-          } else {
-            media = document.createElement('img');
-            media.alt = memory.title;
-            media.loading = 'lazy';
-          }
-
-          media.src = memory.media_url;
-
-          media.addEventListener('click', () => openViewer(media));
-
-          card.append(title, media, description);
-          gallery.appendChild(card);
+        if (grid.children.length === 0) {
+          showMessage('empty');
+        } else {
+          message.style.display = 'none';
+          message.dataset.state = 'loaded';
         }
 
-        message.textContent = '';
-        message.dataset.state = 'loaded';
-
       } catch (error) {
-        message.dataset.state = 'error';
-        applyLanguage(document.getElementById('languageSelect').value);
+        console.error('Gallery loading error:', error);
+        grid.innerHTML = '';
+        showMessage('error');
       }
     }
 
-    message.dataset.state = 'loading';
-    applyLanguage('en');
+    document.getElementById('languageSelect').value = currentLanguage;
+
+    document.getElementById('languageSelect').addEventListener('change', event => {
+      currentLanguage = event.target.value;
+      localStorage.setItem('nini-language', currentLanguage);
+      updatePageLanguage();
+    });
+
+    document.getElementById('backButton').addEventListener('click', () => {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = './index.html';
+      }
+    });
+
+    document.getElementById('closeViewer').addEventListener('click', closeViewer);
+
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) {
+        closeViewer();
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        closeViewer();
+      }
+    });
+
+    updatePageLanguage();
     loadGallery();
   </script>
 
