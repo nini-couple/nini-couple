@@ -2,504 +2,299 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="The love story of NiNi Couple — from a school-time crush to a lifetime together.">
-<title>Our Love Story | NiNi Couple</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-:root{
---black:#090909;
---midnight:#111111;
---gold:#d6b66c;
---light-gold:#f0d99c;
---white:#f7f4ed;
---muted:#aaa49a;
---border:rgba(214,182,108,.25);
-}
-
-body{
-background:var(--black);
-color:var(--white);
-font-family:'DM Sans',sans-serif;
-line-height:1.8;
-}
-
-a{color:inherit;text-decoration:none}
-
-.top-controls{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-padding:15px 7%;
-background:#090909;
-border-bottom:1px solid var(--border);
-}
-
-.back-btn{
-border:1px solid var(--gold);
-color:var(--gold);
-padding:8px 15px;
-border-radius:25px;
-font-size:12px;
-background:transparent;
-cursor:pointer;
-}
-
-.back-btn:hover{
-background:var(--gold);
-color:#090909;
-}
-
-.language-select{
-background:#151515;
-color:var(--gold);
-border:1px solid var(--border);
-border-radius:8px;
-padding:9px 12px;
-font-family:inherit;
-font-size:12px;
-outline:none;
-}
-
-.nav{
-width:100%;
-padding:18px 7%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-border-bottom:1px solid var(--border);
-background:rgba(9,9,9,.96);
-}
-
-.logo{
-color:var(--gold);
-font-family:'Cormorant Garamond',serif;
-font-size:30px;
-font-weight:700;
-letter-spacing:2px;
-}
-
-.nav-links{
-display:flex;
-gap:25px;
-font-size:13px;
-color:var(--muted);
-}
-
-.nav-links a:hover{color:var(--gold)}
-
-.hero{
-text-align:center;
-padding:100px 20px 75px;
-background:
-radial-gradient(ellipse at top,rgba(214,182,108,.13),transparent 65%),
-var(--black);
-}
-
-.eyebrow{
-color:var(--gold);
-letter-spacing:5px;
-text-transform:uppercase;
-font-size:11px;
-margin-bottom:20px;
-}
-
-h1{
-font-family:'Cormorant Garamond',serif;
-font-size:clamp(42px,8vw,76px);
-font-weight:500;
-line-height:1.1;
-color:var(--white);
-}
-
-.subtitle{
-color:var(--muted);
-margin-top:20px;
-font-size:15px;
-}
-
-.gold-line{
-width:75px;
-height:1px;
-background:var(--gold);
-margin:30px auto;
-}
-
-.story{
-max-width:900px;
-margin:auto;
-padding:20px 25px 100px;
-}
-
-.intro{
-text-align:center;
-color:var(--muted);
-font-size:16px;
-margin:0 auto 55px;
-max-width:720px;
-}
-
-.chapter{
-position:relative;
-padding:30px 35px;
-margin-bottom:25px;
-background:linear-gradient(145deg,#151515,#0d0d0d);
-border:1px solid var(--border);
-border-radius:12px;
-box-shadow:0 12px 35px rgba(0,0,0,.2);
-}
-
-.chapter-date{
-color:var(--gold);
-font-size:11px;
-letter-spacing:3px;
-text-transform:uppercase;
-margin-bottom:10px;
-}
-
-.chapter h2{
-color:var(--light-gold);
-font-family:'Cormorant Garamond',serif;
-font-size:30px;
-font-weight:600;
-margin-bottom:15px;
-}
-
-.chapter p{
-color:#c5c0b7;
-font-size:14px;
-margin-bottom:13px;
-}
-
-.chapter p:last-child{margin-bottom:0}
-
-.highlight{color:var(--gold)}
-
-.ending{
-text-align:center;
-padding:65px 25px;
-border:1px solid var(--border);
-border-radius:12px;
-background:radial-gradient(ellipse at center,rgba(214,182,108,.10),transparent 75%);
-margin-top:45px;
-}
-
-.ending h2{
-font-family:'Cormorant Garamond',serif;
-color:var(--gold);
-font-size:38px;
-margin-bottom:15px;
-}
-
-.ending p{color:var(--muted);font-size:15px}
-
-.heart{
-color:var(--gold);
-font-size:28px;
-margin-top:20px;
-}
-
-footer{
-text-align:center;
-padding:28px 15px;
-border-top:1px solid var(--border);
-color:#77716a;
-font-size:12px;
-}
-
-@media(max-width:600px){
-.top-controls{padding:12px 5%}
-.nav{
-padding:15px 5%;
-flex-direction:column;
-gap:12px;
-}
-.nav-links{
-gap:15px;
-flex-wrap:wrap;
-justify-content:center;
-font-size:11px;
-}
-.hero{padding:75px 18px 55px}
-.story{padding:10px 15px 70px}
-.chapter{padding:23px 20px}
-.chapter h2{font-size:26px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="The love story of NiNi Couple — Nishchal and Nirjala.">
+  <title>Our Love Story | NiNi Couple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--black:#090909;--midnight:#111;--gold:#d6b66c;--light-gold:#f0d99c;--white:#f7f4ed;--muted:#aaa49a;--border:rgba(214,182,108,.25)}
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;line-height:1.85}
+    a{color:inherit;text-decoration:none}
+    .top-controls{max-width:1150px;margin:auto;padding:20px 24px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .back-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:30px;padding:10px 19px;color:var(--light-gold);background:rgba(214,182,108,.06);font-size:14px;cursor:pointer;transition:.3s}
+    .back-btn:hover{background:var(--gold);color:var(--black)}
+    .language-select{background:var(--midnight);color:var(--light-gold);border:1px solid var(--border);border-radius:25px;padding:10px 15px;outline:none;font-family:inherit;font-size:14px;cursor:pointer}
+    nav{max-width:1150px;margin:auto;padding:21px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+    .logo{font-family:'Cormorant Garamond',serif;color:var(--light-gold);font-size:29px;font-weight:700;letter-spacing:1px}
+    .nav-links{display:flex;align-items:center;gap:25px;font-size:14px;color:var(--muted)}
+    .nav-links a:hover,.nav-links a.active{color:var(--light-gold)}
+    .hero{text-align:center;padding:88px 20px 68px;background:radial-gradient(ellipse at top,rgba(214,182,108,.12),transparent 65%),var(--black)}
+    .eyebrow{color:var(--gold);font-size:14px;letter-spacing:4px;text-transform:uppercase;margin-bottom:16px}
+    h1{font-family:'Cormorant Garamond',serif;font-size:clamp(46px,8vw,82px);line-height:1.1;color:var(--light-gold);font-weight:600}
+    .hero-subtitle{color:var(--muted);margin-top:17px;font-size:16px;letter-spacing:.5px}
+    .gold-line{width:75px;height:2px;background:var(--gold);margin:29px auto 0}
+    .story-container{width:min(900px,calc(100% - 36px));margin:auto;padding-bottom:85px}
+    .intro{text-align:center;padding:34px 20px 52px;color:#d4cec1;font-family:'Cormorant Garamond',serif;font-size:27px;line-height:1.75}
+    .chapter{position:relative;background:linear-gradient(145deg,#151515,#0d0d0d);border:1px solid var(--border);border-radius:15px;padding:32px 34px;margin-bottom:26px;transition:.3s}
+    .chapter:hover{border-color:rgba(214,182,108,.55);transform:translateY(-2px)}
+    .chapter-number{color:var(--gold);font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;text-align:center}
+    .chapter h2{font-family:'Cormorant Garamond',serif;font-size:35px;color:var(--light-gold);font-weight:600;margin-bottom:17px;line-height:1.3;text-align:center}
+    .chapter p{color:#c9c3b8;font-size:16px;line-height:2.05;margin-bottom:15px;white-space:pre-line}
+    .chapter p:last-child{margin-bottom:0}
+    .date-highlight{color:var(--light-gold);font-weight:600}
+    .ending{text-align:center;padding:52px 27px;margin-top:38px;border:1px solid var(--border);border-radius:18px;background:radial-gradient(ellipse at center,rgba(214,182,108,.1),transparent 75%)}
+    .ending h2{font-family:'Cormorant Garamond',serif;font-size:40px;color:var(--light-gold);margin-bottom:22px}
+    .ending p{color:#d4cec1;font-size:16px;line-height:2.05;margin-bottom:14px}
+    .forever{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:31px;margin-top:25px}
+    .written-by{color:#aaa49a;font-size:13px;letter-spacing:1.5px;margin-top:18px}
+    footer{text-align:center;padding:27px 15px;color:#777168;border-top:1px solid var(--border);font-size:14px}
+    footer span{color:var(--gold)}
+    @media(max-width:600px){
+      .top-controls{padding:15px 15px 0}
+      nav{padding:18px 15px;flex-direction:column;gap:13px}
+      .logo{font-size:27px}
+      .nav-links{gap:15px;flex-wrap:wrap;justify-content:center;font-size:13px}
+      .hero{padding:68px 15px 48px}
+      .eyebrow{font-size:12px;letter-spacing:3px}
+      .hero-subtitle{font-size:14px}
+      .intro{font-size:23px;padding:27px 8px 38px}
+      .chapter{padding:25px 20px;border-radius:12px}
+      .chapter-number{font-size:11px}
+      .chapter h2{font-size:30px}
+      .chapter p{font-size:15px;line-height:2}
+      .ending{padding:38px 19px}
+      .ending h2{font-size:34px}
+      .ending p{font-size:15px}
+    }
+  </style>
 </head>
-
 <body>
+  <div class="top-controls">
+    <button class="back-btn" onclick="goBack()"><span data-i18n="back">← Back</span></button>
+    <select class="language-select" id="languageSelect" aria-label="Select language">
+      <option value="en">English</option>
+      <option value="ne">नेपाली</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+  </div>
 
-<div class="top-controls">
-<button class="back-btn" onclick="goBack()" data-i18n="back">← Back</button>
+  <nav>
+    <a href="index.html" class="logo">NiNi ᥫ᭡ Couple</a>
+    <div class="nav-links">
+      <a href="index.html" data-i18n="home">Home</a>
+      <a href="about.html" data-i18n="about">About</a>
+      <a href="gallery.html" data-i18n="gallery">Gallery</a>
+      <a href="love-story.html" class="active" data-i18n="loveStory">Love Story</a>
+    </div>
+  </nav>
 
-<select class="language-select" id="languageSelect" onchange="changeLanguage(this.value)" aria-label="Select language">
-<option value="en">English</option>
-<option value="ne">नेपाली</option>
-<option value="hi">हिन्दी</option>
-</select>
-</div>
+  <header class="hero">
+    <div class="eyebrow">NISHCHAL ❣️ NIRJALA</div>
+    <h1 data-i18n="title">Our Love Story ❤️</h1>
+    <p class="hero-subtitle" data-i18n="subtitle">From a little school-time crush to a lifetime together.</p>
+    <div class="gold-line"></div>
+  </header>
 
-<nav class="nav">
-<a href="index.html" class="logo">NiNi ᥫ᭡ Couple</a>
-<div class="nav-links">
-<a href="index.html" data-i18n="home">Home</a>
-<a href="about.html" data-i18n="about">About Us</a>
-<a href="gallery.html" data-i18n="gallery">Gallery</a>
-<a href="love-story.html" data-i18n="loveStory">Love Story</a>
-</div>
-</nav>
+  <main class="story-container">
+    <div class="intro" data-i18n="intro">Some stories begin with a simple glance. Ours began in a classroom, continued through years of distance, and became a promise to spend a lifetime together.</div>
 
-<header class="hero">
-<div class="eyebrow">Nishchal & Nirjala</div>
-<h1 data-i18n="mainTitle">Our Love Story ❤️</h1>
-<div class="gold-line"></div>
-<p class="subtitle" data-i18n="subtitle">From a simple coincidence to a lifetime of togetherness.</p>
-</header>
+    <section class="chapter">
+      <div class="chapter-number" data-i18n="ch1num">Chapter 01 · The Beginning</div>
+      <h2 data-i18n="ch1title">A Small Beginning in Grade Five</h2>
+      <div data-i18n="ch1body">
+        <p>Our story began when we were studying in Grade Five at Shree Geeta Basic School. She was a teacher's daughter, and I was the son of a farmer. We were classmates, but at that young age, I never imagined that one day she would become such an important part of my life.</p>
+        <p>There were many girls in our class, but to me, she was the most beautiful. I secretly liked her, but I was too shy and afraid to get close to her. I kept my feelings to myself. Later, after we became a couple and shared our feelings, she told me that she had liked me since our school days too. I was surprised to discover that the feelings I had kept inside my heart were not one-sided.</p>
+        <p>She used to live in Bhorleni at her Thulo Daddy-Mummy's and parents' home. After our Grade Five final examinations, before the results were announced, she returned to her village. We went our separate ways, but that little memory stayed in my heart.</p>
+      </div>
+    </section>
 
-<main class="story">
+    <section class="chapter">
+      <div class="chapter-number" data-i18n="ch2num">Chapter 02 · Seven Years Apart</div>
+      <h2 data-i18n="ch2title">Years Passed, But the Memory Remained</h2>
+      <div data-i18n="ch2body">
+        <p>As time passed, I continued my studies and eventually reached Grade Ten. Life moved forward, but somewhere in my heart, I still remembered her.</p>
+        <p>After taking my SEE examination, I received a phone as a gift from my family. While using social media, one day I came across her Facebook account named Nirjala Sapkota, and I sent her a friend request. It took around three to four months, but eventually, she accepted it.</p>
+        <p>After nearly seven years since our school days, a new chapter of our story was about to begin.</p>
+      </div>
+    </section>
 
-<p class="intro" data-i18n="intro">
-Every love story has its own beginning. Ours began with a simple school-time connection, continued through years of distance, and slowly became a journey of love, patience, and togetherness.
-</p>
+    <section class="chapter">
+      <div class="chapter-number" data-i18n="ch3num">Chapter 03 · The First Conversation</div>
+      <h2 data-i18n="ch3title">A Facebook Story That Changed Everything</h2>
+      <div data-i18n="ch3body">
+        <p>On <span class="date-highlight">26 Mangsir 2080, Tuesday</span>, at around 8:00 PM, while we were online asking each other how we were and talking about student life, I noticed her Facebook story. It was a picture of herself with the caption “MAYA.” That little story became the reason our path towards love began.</p>
+        <p>Our conversation slowly turned towards love. We asked each other whether either of us had a boyfriend or girlfriend. Both of us said no.</p>
+        <p>Then she asked me, “I love you. Do you love me?” I replied, “Yes, I also really love you.” Those simple words became the beginning of our relationship.</p>
+        <p>After that, our conversations became more meaningful. We started talking about our families, our lives, and our dreams for the future. Since it was our first day of talking, we chatted until around two or three in the morning. Our conversations continued to grow, and our love slowly became deeper.</p>
+      </div>
+    </section>
 
-<section class="chapter">
-<div class="chapter-date" data-i18n="date1">The Beginning · Grade 5</div>
-<h2 data-i18n="title1">A Small Attraction at School</h2>
-<p data-i18n="p1a">We first met in Grade 5 at Shree Geeta Basic School. She was a teacher's daughter, and I was a farmer's son. During those school days, I silently admired her, but I never had the courage to express my feelings.</p>
-<p data-i18n="p1b">After we later became a couple, she told me that she had liked me too during our school days. It was surprising to know that the feeling I had kept silently was not one-sided.</p>
-<p data-i18n="p1c">She lived in Bhorleni, while I lived with my family. After our Grade 5 final examinations, she returned to her village before the results were published. She continued her studies in her village, and I continued mine in my own place. We stayed apart as I continued my education up to Grade 11.</p>
-</section>
+    <section class="chapter">
+      <div class="chapter-number" data-i18n="ch4num">Chapter 04 · The First Meeting</div>
+      <h2 data-i18n="ch4title">Our First Meeting Since Grade Five</h2>
+      <div data-i18n="ch4body">
+        <p>After around a year of talking and growing closer, we finally planned to meet. On <span class="date-highlight">22 Mangsir 2082</span>, we met for the first time at Bajrabarahi Temple.</p>
+        <p>Seeing the person I had once admired from a distance sitting right in front of me made those moments feel very special. We talked about love, waiting, pain, our experiences, and even the attempts others had made to break our relationship. While visiting and worshipping at the temple, three to four hours passed without us even realizing it. After our meeting, I went to my sister's house, and she returned to her mother's house.</p>
+        <p>That first meeting became one of the most unforgettable memories of our relationship.</p>
+      </div>
+    </section>
 
-<section class="chapter">
-<div class="chapter-date" data-i18n="date2">After SEE · A New Connection</div>
-<h2 data-i18n="title2">Finding Each Other Again</h2>
-<p data-i18n="p2a">After my SEE examination, I got a phone and started using social media. One day, I found her Facebook account, Nirjala Sapkota, and sent her a friend request.</p>
-<p data-i18n="p2b">After three or four months, she accepted my request. On December 12, 2023, after seven long years, we finally started chatting on Facebook.</p>
-<p data-i18n="p2c">At one point, I saw her photo with the caption "Maya". We started talking about love and asked each other whether there was someone special in our lives. Then she asked me, "I love you. Do you love me?" I replied yes.</p>
-<p data-i18n="p2d">From that moment, our conversations became more meaningful. We talked about our families and our lives, sometimes until two or three in the morning. We started talking more frequently, and our love slowly grew.</p>
-</section>
+    <section class="chapter">
+      <div class="chapter-number" data-i18n="ch5num">Chapter 05 · Distance and Togetherness</div>
+      <h2 data-i18n="ch5title">Finding Time for Each Other</h2>
+      <div data-i18n="ch5body">
+        <p>Later, I moved to Kathmandu. I started studying at Metropolitan College in Koteshwor and also began a part-time job. She was also living with her parents in Chapagaun and studying at Janabhawana Campus.</p>
+        <p>I was in Koteshwor, and she was in Chapagaun. Even though we were busy with our own responsibilities, we tried to make time for each other. Because of the problems we faced and how much we missed each other, we managed to meet around four to five times.</p>
+        <p>Every meeting brought us closer. Distance and responsibilities were not always easy, but our love kept us connected.</p>
+      </div>
+    </section>
 
-<section class="chapter">
-<div class="chapter-date" data-i18n="date3">Nearly Two Years Later · First Meeting</div>
-<h2 data-i18n="title3">Finally Meeting in Person</h2>
-<p data-i18n="p3a">After nearly two years of talking and growing closer, we planned to meet in person. Our first meeting took place at Bajrabarahi Temple on December 8, 2025.</p>
-<p data-i18n="p3b">We spent around one to two hours together. After that, I went to my elder sister's house, and she returned to her mother's house. That meeting became a special memory in our journey.</p>
-</section>
+    <section class="chapter">
+      <div class="chapter-number" data-i18n="ch6num">Chapter 06 · April 9 — Her Birthday</div>
+      <h2 data-i18n="ch6title">A Birthday Surprise and Meeting Her Family at Thuladurlung</h2>
+      <div data-i18n="ch6body">
+        <p>To make her birthday special and unforgettable, I decided to surprise her with a small cake and a few gifts within my budget. I made the decision to go to her village, Thuladurlung, to surprise her. But I also had a fear in my heart because, until then, I had not met her father and family. I had met her mother earlier when she and her mother had come to Bhorleni, but my first meeting with her father and family was still pending.</p>
+        <p>Carrying both nervousness and excitement, I finally reached her home and gave her the birthday surprise.</p>
+        <p>The fear I had slowly began to disappear. Her father had gone out for work that day, and her mother had also gone towards the village. So the difficult situation I had first imagined did not happen. At night, we all cut the cake together and celebrated her birthday. I also talked with her maternal uncles and other family members. Her special day passed happily. The next morning, I was preparing to return, but everyone in the family asked me not to leave. Accepting their request, I stayed there. That day, I finally met her father too. I told him about our relationship, our plans for the future, and other things. He listened to us and gave us necessary suggestions. That meeting was very special and important to me.</p>
+        <p>The following day, I returned to continue my studies and work. By that time, she had already stopped attending her bachelor's classes and had started staying at home.</p>
+      </div>
+    </section>
 
-<section class="chapter">
-<div class="chapter-date" data-i18n="date4">A New Chapter · Kathmandu</div>
-<h2 data-i18n="title4">Distance Could Not Keep Us Apart</h2>
-<p data-i18n="p4a">Later, I moved to Kathmandu to study at Metropolitan College in Koteshwor. Nirjala lived in Chapagaun Basti, while I lived in Koteshwor. Even though we were not living together, we managed to meet around three or four times.</p>
-<p data-i18n="p4b">Every meeting became a beautiful memory, and every moment together made our relationship stronger.</p>
-</section>
+    <section class="chapter">
+      <div class="chapter-number" data-i18n="ch7num">Chapter 07 · A Life-Changing Decision</div>
+      <h2 data-i18n="ch7title">Choosing Our Future Together</h2>
+      <div data-i18n="ch7body">
+        <p>Because of the problems she was facing and for the sake of our future, we decided to stop her studies midway and get married. A dream she had about our future also became one of the thoughts that inspired this decision.</p>
+        <p>After around one to two months of thinking and planning, we finally decided to begin a new chapter of life together.</p>
+      </div>
+    </section>
 
-<section class="chapter">
-<div class="chapter-date" data-i18n="date5">April 9 · Her Birthday</div>
-<h2 data-i18n="title5">A Birthday Surprise and a Family Meeting</h2>
-<p data-i18n="p5a">On Nirjala's birthday, April 9, I planned a surprise for her with a cake and gifts at her village, Thuladurlung.</p>
-<p data-i18n="p5b">I was nervous because I had not met her father and mother together before. I had met her mother previously in Bhorleni. However, on that day, her father was away for work, and her mother had also gone to another village.</p>
-<p data-i18n="p5c">We celebrated with cake and spent time with her family, maternal uncles, and relatives. They asked me to stay for another day. The next day, I finally met her father and explained our relationship and my intentions for the future. He listened to me and gave me advice.</p>
-<p data-i18n="p5d">After that, I returned to my studies and work. At that time, she had stopped attending her bachelor's classes and was staying at home.</p>
-</section>
+    <section class="chapter">
+      <div class="chapter-number" data-i18n="ch8num">Chapter 08 · A New Beginning</div>
+      <h2 data-i18n="ch8title">The Day We Started Our New Life</h2>
+      <div data-i18n="ch8body">
+        <p>On <span class="date-highlight">25 Baisakh 2083 · May 8, 2026</span>, she left her family, home, and village with me. It was a big step and the beginning of a completely new chapter in our lives.</p>
+        <p>We knew that the road ahead would bring new responsibilities and challenges, but we chose to face them together.</p>
+        <p>Six days later, on <span class="date-highlight">31 Baisakh 2083 · May 14, 2026</span>, we got married. The person I once secretly admired in Grade Five had now become my life partner.</p>
+      </div>
+    </section>
 
-<section class="chapter">
-<div class="chapter-date" data-i18n="date6">A Decision for Our Future</div>
-<h2 data-i18n="title6">Choosing a Life Together</h2>
-<p data-i18n="p6a">Later, she returned to Chapagaun because she wanted to continue her studies. We shared everything openly with each other.</p>
-<p data-i18n="p6b">Eventually, we both made a major decision to leave our studies midway and get married. One day, a dream she had inspired us to think seriously about marriage and our future.</p>
-<p data-i18n="p6c">After two or three months of thinking, we decided to leave home together and begin a new chapter of our lives.</p>
-</section>
+    <section class="ending">
+      <h2 data-i18n="endtitle">And Our Story Continues... ❤️</h2>
+      <div data-i18n="endbody">
+        <p>From a little crush in Grade Five to seven years of distance, from Facebook conversations to love, from waiting and meetings to struggles, ups and downs, and finally marriage — this is our journey.</p>
+        <p>There was a time when I could only look at her from a distance and secretly love her. Today, I feel blessed to be her life partner.</p>
+        <p>Our story has not ended. This is only the beginning of our life together.</p>
+        <p>From that little meeting in Grade Five to a lifetime of togetherness — this is not the end of our story; it is the beginning of a new chapter.</p>
+      </div>
+      <div class="forever">To be continued... ❤️</div>
+      <div class="forever">NiNi ᥫ᭡ Couple</div>
+      <div class="written-by">Written by Nishchal</div>
+    </section>
+  </main>
 
-<section class="chapter">
-<div class="chapter-date" data-i18n="date7">May 8, 2026 · A New Beginning</div>
-<h2 data-i18n="title7">The Day We Started Our New Journey</h2>
-<p data-i18n="p7a">On May 8, 2026, she left her family, home, and village to go with me and begin a new chapter of our lives.</p>
-<p data-i18n="p7b">It was a big decision and the beginning of a new journey for both of us.</p>
-</section>
+  <footer><span>NiNi ᥫ᭡ Couple</span> · <span data-i18n="footer">Made with love, forever and always.</span> ❤️</footer>
 
-<section class="chapter">
-<div class="chapter-date" data-i18n="date8">May 14, 2026 · Forever Together</div>
-<h2 data-i18n="title8">Our Wedding Day ❤️</h2>
-<p data-i18n="p8a">On May 14, 2026, we got married. The journey that had started with a small attraction in Grade 5, continued through seven years of distance, social media conversations, love, waiting, meetings, struggles, and ups and downs, finally brought us together in marriage.</p>
-</section>
+  <script>
+    function goBack() {
+      if (document.referrer && new URL(document.referrer).origin === window.location.origin) {
+        window.history.back();
+      } else {
+        window.location.href = 'index.html';
+      }
+    }
 
-<section class="ending">
-<h2 data-i18n="endingTitle">This Is Just the Beginning</h2>
-<p data-i18n="endingText">This is not the end of our story. It is the beginning of a beautiful new chapter.</p>
-<p class="heart" data-i18n="endingLast">To be continued... ❤️</p>
-</section>
+    const translations = {
+      en: {
+        back:'← Back',home:'Home',about:'About',gallery:'Gallery',loveStory:'Love Story',
+        title:'Our Love Story ❤️',subtitle:'From a little school-time crush to a lifetime together.',
+        intro:'Some stories begin with a simple glance. Ours began in a classroom, continued through years of distance, and became a promise to spend a lifetime together.',
+        ch1num:'Chapter 01 · The Beginning',ch1title:'A Small Beginning in Grade Five',
+        ch1body:`<p>Our story began when we were studying in Grade Five at Shree Geeta Basic School. She was a teacher's daughter, and I was the son of a farmer. We were classmates, but at that young age, I never imagined that one day she would become such an important part of my life.</p><p>There were many girls in our class, but to me, she was the most beautiful. I secretly liked her, but I was too shy and afraid to get close to her. I kept my feelings to myself. Later, after we became a couple and shared our feelings, she told me that she had liked me since our school days too. I was surprised to discover that the feelings I had kept inside my heart were not one-sided.</p><p>She used to live in Bhorleni at her Thulo Daddy-Mummy's and parents' home. After our Grade Five final examinations, before the results were announced, she returned to her village. We went our separate ways, but that little memory stayed in my heart.</p>`,
+        ch2num:'Chapter 02 · Seven Years Apart',ch2title:'Years Passed, But the Memory Remained',
+        ch2body:`<p>As time passed, I continued my studies and eventually reached Grade Ten. Life moved forward, but somewhere in my heart, I still remembered her.</p><p>After taking my SEE examination, I received a phone as a gift from my family. While using social media, one day I came across her Facebook account named Nirjala Sapkota, and I sent her a friend request. It took around three to four months, but eventually, she accepted it.</p><p>After nearly seven years since our school days, a new chapter of our story was about to begin.</p>`,
+        ch3num:'Chapter 03 · The First Conversation',ch3title:'A Facebook Story That Changed Everything',
+        ch3body:`<p>On <span class="date-highlight">26 Mangsir 2080, Tuesday</span>, at around 8:00 PM, while we were online asking each other how we were and talking about student life, I noticed her Facebook story. It was a picture of herself with the caption “MAYA.” That little story became the reason our path towards love began.</p><p>Our conversation slowly turned towards love. We asked each other whether either of us had a boyfriend or girlfriend. Both of us said no.</p><p>Then she asked me, “I love you. Do you love me?” I replied, “Yes, I also really love you.” Those simple words became the beginning of our relationship.</p><p>After that, our conversations became more meaningful. We started talking about our families, our lives, and our dreams for the future. Since it was our first day of talking, we chatted until around two or three in the morning. Our conversations continued to grow, and our love slowly became deeper.</p>`,
+        ch4num:'Chapter 04 · The First Meeting',ch4title:'Our First Meeting Since Grade Five',
+        ch4body:`<p>After around a year of talking and growing closer, we finally planned to meet. On <span class="date-highlight">22 Mangsir 2082</span>, we met for the first time at Bajrabarahi Temple.</p><p>Seeing the person I had once admired from a distance sitting right in front of me made those moments feel very special. We talked about love, waiting, pain, our experiences, and even the attempts others had made to break our relationship. While visiting and worshipping at the temple, three to four hours passed without us even realizing it. After our meeting, I went to my sister's house, and she returned to her mother's house.</p><p>That first meeting became one of the most unforgettable memories of our relationship.</p>`,
+        ch5num:'Chapter 05 · Distance and Togetherness',ch5title:'Finding Time for Each Other',
+        ch5body:`<p>Later, I moved to Kathmandu. I started studying at Metropolitan College in Koteshwor and also began a part-time job. She was also living with her parents in Chapagaun and studying at Janabhawana Campus.</p><p>I was in Koteshwor, and she was in Chapagaun. Even though we were busy with our own responsibilities, we tried to make time for each other. Because of the problems we faced and how much we missed each other, we managed to meet around four to five times.</p><p>Every meeting brought us closer. Distance and responsibilities were not always easy, but our love kept us connected.</p>`,
+        ch6num:'Chapter 06 · April 9 — Her Birthday',ch6title:'A Birthday Surprise and Meeting Her Family at Thuladurlung',
+        ch6body:`<p>To make her birthday special and unforgettable, I decided to surprise her with a small cake and a few gifts within my budget. I made the decision to go to her village, Thuladurlung, to surprise her. But I also had a fear in my heart because, until then, I had not met her father and family. I had met her mother earlier when she and her mother had come to Bhorleni, but my first meeting with her father and family was still pending.</p><p>Carrying both nervousness and excitement, I finally reached her home and gave her the birthday surprise.</p><p>The fear I had slowly began to disappear. Her father had gone out for work that day, and her mother had also gone towards the village. So the difficult situation I had first imagined did not happen. At night, we all cut the cake together and celebrated her birthday. I also talked with her maternal uncles and other family members. Her special day passed happily. The next morning, I was preparing to return, but everyone in the family asked me not to leave. Accepting their request, I stayed there. That day, I finally met her father too. I told him about our relationship, our plans for the future, and other things. He listened to us and gave us necessary suggestions. That meeting was very special and important to me.</p><p>The following day, I returned to continue my studies and work. By that time, she had already stopped attending her bachelor's classes and had started staying at home.</p>`,
+        ch7num:'Chapter 07 · A Life-Changing Decision',ch7title:'Choosing Our Future Together',
+        ch7body:`<p>Because of the problems she was facing and for the sake of our future, we decided to stop her studies midway and get married. A dream she had about our future also became one of the thoughts that inspired this decision.</p><p>After around one to two months of thinking and planning, we finally decided to begin a new chapter of life together.</p>`,
+        ch8num:'Chapter 08 · A New Beginning',ch8title:'The Day We Started Our New Life',
+        ch8body:`<p>On <span class="date-highlight">25 Baisakh 2083 · May 8, 2026</span>, she left her family, home, and village with me. It was a big step and the beginning of a completely new chapter in our lives.</p><p>We knew that the road ahead would bring new responsibilities and challenges, but we chose to face them together.</p><p>Six days later, on <span class="date-highlight">31 Baisakh 2083 · May 14, 2026</span>, we got married. The person I once secretly admired in Grade Five had now become my life partner.</p>`,
+        endtitle:'And Our Story Continues... ❤️',
+        endbody:`<p>From a little crush in Grade Five to seven years of distance, from Facebook conversations to love, from waiting and meetings to struggles, ups and downs, and finally marriage — this is our journey.</p><p>There was a time when I could only look at her from a distance and secretly love her. Today, I feel blessed to be her life partner.</p><p>Our story has not ended. This is only the beginning of our life together.</p><p>From that little meeting in Grade Five to a lifetime of togetherness — this is not the end of our story; it is the beginning of a new chapter.</p>`,
+        footer:'Made with love, forever and always.'
+      },
+      ne: {
+        back:'← पछाडि',home:'गृहपृष्ठ',about:'हाम्रो बारेमा',gallery:'ग्यालरी',loveStory:'प्रेम कथा',
+        title:'हाम्रो प्रेम कथा ❤️',subtitle:'विद्यालयको सानो आकर्षणदेखि जीवनभरको साथसम्म।',
+        intro:'कसैको कहानी एउटा सानो नजरबाट सुरु हुन्छ। हाम्रो कहानी कक्षाकोठाबाट सुरु भयो, वर्षौँको दूरी पार गर्‍यो र अन्ततः जीवनभर सँगै रहने वाचामा परिणत भयो।',
+        ch1num:'अध्याय ०१ · सुरुवात',ch1title:'कक्षा ५ बाट सुरु भएको सानो कहानी',
+        ch1body:`<p>हाम्रो कहानी श्री गीता आधारभूत विद्यालयमा कक्षा ५ मा पढ्दादेखि सुरु भएको हो। उनी शिक्षकको छोरी थिइन् भने म किसानको छोरा थिएँ। हामी एउटै कक्षामा पढ्थ्यौँ, तर त्यो सानै उमेरमा उनी एक दिन मेरो जीवनको यति महत्त्वपूर्ण हिस्सा बन्छिन् भन्ने मैले कहिल्यै सोचेको थिइनँ।</p><p>हाम्रो कक्षामा धेरै केटीहरू थिए, तर मेरो नजरमा उनी नै सबैभन्दा राम्री थिइन्। म उनलाई मनमनै मन पराउँथेँ, तर उनीसँग नजिक हुन निकै लाज र डर लाग्थ्यो। त्यसैले आफ्ना भावनाहरू मनमै राख्थेँ। पछि हामी जोडी बनेपछि एकअर्कालाई आफ्ना भावना सुनायौँ। उनले पनि विद्यालय पढ्दाकै समयमा मलाई मन पराएको बताइन्। मैले मनमै राखेको भावना एकतर्फी थिएन भन्ने थाहा पाउँदा निकै अचम्म लाग्यो।</p><p>उनी भोर्लेनीमा ठूलो ड्याडीममी र आमाबाबुको घरमा बस्थिन्। कक्षा ५ को अन्तिम परीक्षा दिएपछि, नतिजा आउनुअघि नै उनी आफ्नो गाउँ फर्किइन्। त्यसपछि हाम्रो बाटो अलग भयो, तर उनको त्यो सानो सम्झना मेरो मनमा रहिरह्यो।</p>`,
+        ch2num:'अध्याय ०२ · सात वर्षको दूरी',ch2title:'वर्षहरू बिते, तर सम्झना हराएन',
+        ch2body:`<p>समय बित्दै गयो। मैले आफ्नो पढाइलाई निरन्तरता दिँदै कक्षा १० सम्म पुगेँ। जीवन अगाडि बढिरहेको थियो, तर मेरो मनको कुनै कुनामा उनको सम्झना अझै बाँकी थियो।</p><p>SEE परीक्षा दिएपछि मैले परिवारबाट एउटा फोन उपहार पाएको थिएँ। सामाजिक सञ्जाल चलाउने क्रममा एक दिन मैले उनको Nirjala Sapkota नामको फेसबुक अकाउन्ट भेट्टाएँ र फ्रेन्ड रिक्वेस्ट पठाएँ। करिब तीनदेखि चार महिनापछि उनले मेरो रिक्वेस्ट स्वीकार गरिन्।</p><p>विद्यालयका दिन बितेको झन्डै सात वर्षपछि हाम्रो कहानीको नयाँ अध्याय सुरु हुन लागेको थियो।</p>`,
+        ch3num:'अध्याय ०३ · पहिलो कुराकानी',ch3title:'सबै कुरा बदलिदिने फेसबुक स्टोरी',
+        ch3body:`<p><span class="date-highlight">२०८० मंसिर २६ गते, मंगलबार</span> राति त्यस्तै ८:०० बजेको समयमा अनलाइनमा सन्चो-बिसन्चो र Student Life का कुरा एकअर्कालाई सोध्ने क्रममा मैले उनको फेसबुक स्टोरी देखेँ। त्यसमा आफ्नै तस्वीरसँगै “MAYA” क्याप्सन लेखिएको स्टोरी अपलोड थियो। त्यही सानो स्टोरीले प्रेमको बाटो खोल्ने कारण बन्यो।</p><p>बिस्तारै हाम्रो कुराकानी प्रेमका विषयतिर मोडियो। हामीले एकअर्कालाई प्रेमी वा प्रेमिका छ कि छैन भनेर सोध्यौँ। दुवैले छैनौँ भन्यौँ।</p><p>त्यसपछि उनले मलाई सोधिन्, “I love you. Do you love me?” मैले जवाफ दिएँ, “Yes, I also really love you.” ती साना शब्दहरू नै हाम्रो सम्बन्धको सुरुवात बने।</p><p>त्यसपछि हाम्रा कुराकानी अझ अर्थपूर्ण बन्न थाले। हामी परिवार, जीवन र भविष्यका सपनाहरूका बारेमा कुरा गर्न थाल्यौँ। पहिलो दिन भएकै कारण राति २–३ बजेसम्म कुरा भयो। यसरी नै हाम्रो कुराकानी बढ्दै गयो र प्रेम पनि बिस्तारै गहिरिँदै गयो।</p>`,
+        ch4num:'अध्याय ०४ · पहिलो भेट',ch4title:'अन्ततः कक्षा ५ पछिको पहिलो भेट',
+        ch4body:`<p>करिब एक वर्षसम्म कुराकानी गर्दै र एकअर्कासँग नजिकिँदै गएपछि हामीले भेट्ने योजना बनायौँ। <span class="date-highlight">२०८२ साल मंसिर २२ गते</span> हामी पहिलोपटक बज्रबाराही मन्दिरमा भेट्यौँ।</p><p>पहिले टाढाबाट मन पराएको मान्छे आफ्नै अगाडि बसेको देख्दा ती पलहरू निकै विशेष लागेको थियो। भेटमा प्रेम, प्रतीक्षा, पीडा, भोगाइ, अरूले सम्बन्ध बिछेद गराउन लागेको कुरा र मन्दिरमा दर्शन गर्दागर्दै ३–४ घण्टा समय बितेको थाहै पाएनौँ। भेटपछि म दिदीको घर गएँ भने उनी आमाको घर फर्किइन्।</p><p>त्यो पहिलो भेट हाम्रो सम्बन्धको सबैभन्दा अविस्मरणीय सम्झनामध्ये एक बन्यो।</p>`,
+        ch5num:'अध्याय ०५ · दूरी र साथ',ch5title:'एकअर्काका लागि समय निकाल्दै',
+        ch5body:`<p>पछि म काठमाडौं आएँ। कोटेश्वरस्थित मेट्रोपोलिटन कलेजमा पढ्न थालेँ र पार्टटाइम काम पनि सुरु गरेँ। उनी पनि चापागाउँमा आमाबाबुकोमा बसेर जनभावना क्याम्पसमा पढ्थिन्।</p><p>म कोटेश्वरमा थिएँ भने उनी चापागाउँमा। आ–आफ्ना जिम्मेवारी र व्यस्तताका बाबजुद पनि हामी एकअर्काका लागि समय निकाल्ने प्रयास गर्थ्यौँ। एकअर्काको समस्या र यादले गर्दा हामी करिब ४–५ पटक भेट्न पनि सफल भयौँ।</p><p>हरेक भेटले हामीलाई अझ नजिक बनाउँथ्यो। दूरी र जिम्मेवारी सधैँ सजिला थिएनन्, तर हाम्रो मायाले हामीलाई जोडिराख्यो।</p>`,
+        ch6num:'अध्याय ०६ · April 9 — उनको जन्मदिन',ch6title:'ठूलादुर्लुङमा जन्मदिनको सरप्राइज र परिवारसँग भेट',
+        ch6body:`<p>उनको जन्मदिनलाई विशेष र अविस्मरणीय बनाउन मैले एउटा सानो सरप्राइज केक र बजेटअनुसारका केही उपहारहरू लिएर उनलाई सरप्राइज दिन म उनको गाउँ ठूलादुर्लुङ जाने निर्णय गरी निस्किएँ। तर मनमा एउटा डर पनि थियो, किनकि मैले त्यतिबेलासम्म उनको परिवार र ड्याडीसँग भेटेको थिइनँ। मम्मीसँग भने पहिले उनी र मम्मीसँगै भोर्लेनी आउँदा भेट भएको थियो। तर ड्याडी र परिवारसँगको पहिलो भेट हुन बाँकी नै थियो।</p><p>डर र उत्साह दुवै बोकेर म अन्ततः उनको घर पुगेँ र उनलाई जन्मदिनको सरप्राइज दिएँ।</p><p>मलाई जुन कुराको डर लागेको थियो, त्यो डर पनि बिस्तारै हट्दै गयो। किनकि त्यस दिन उनको ड्याडी आफ्नो कामले घरबाहिर जानुभएको रहेछ भने मम्मी पनि गाउँतिर जानुभएको रहेछ। त्यसैले सुरुमा मैले सोचेको जस्तो अप्ठ्यारो परिस्थिति आएन। राति हामी सबैजना मिलेर केक काट्यौँ र उनको जन्मदिन मनायौँ। मामाहरू तथा परिवारका अन्य सदस्यहरूसँग पनि कुराकानी भयो। यसरी उनको जन्मदिनको त्यो विशेष दिन रमाइलोसँग बित्यो। भोलिपल्ट बिहान म फर्किने तयारीमा थिएँ। तर त्यस दिन परिवारका सबैजनाले मलाई नजान आग्रह गर्नुभयो। उहाँहरूको आग्रहलाई स्वीकार गर्दै म त्यहीँ बसेँ। त्यही दिन अन्ततः उनको ड्याडीसँग पनि मेरो भेट भयो। हामीबीच रहेको सम्बन्ध, हाम्रो भविष्यको योजना र अन्य कुराहरू उहाँलाई सुनाएँ। उहाँले पनि हाम्रा कुराहरू सुन्नुभयो र आवश्यक सुझावहरू दिनुभयो। त्यो भेट मेरा लागि निकै विशेष र महत्त्वपूर्ण रह्यो।</p><p>भोलिपल्ट फेरि म आफ्नो पढाइ र कामलाई निरन्तरता दिन फर्किएँ। त्यतिबेलासम्म उनी भने आफ्नो ब्याचलर पढाइको कक्षा छोडेर घरमै बस्न थालिसकेकी थिइन्।</p>`,
+        ch7num:'अध्याय ०७ · जीवन बदल्ने निर्णय',ch7title:'सँगै भविष्य रोज्ने निर्णय',
+        ch7body:`<p>उनलाई परेको समस्या र पछिको भविष्यका लागि उनको पढाइ बीचमै रोकेर विवाह गर्ने निर्णय गर्‍यौँ। हाम्रो भविष्यका बारेमा देखेको एउटा सपनाले पनि यो निर्णय लिन प्रेरित गर्ने सोचहरूमा भूमिका खेलेको थियो।</p><p>करिब १–२ महिनासम्म सोचविचार र योजना बनाएपछि अन्ततः हामीले सँगै जीवनको नयाँ अध्याय सुरु गर्ने निर्णय गर्‍यौँ।</p>`,
+        ch8num:'अध्याय ०८ · नयाँ सुरुवात',ch8title:'हाम्रो नयाँ जीवन सुरु भएको दिन',
+        ch8body:`<p><span class="date-highlight">२०८३ वैशाख २५ गते · May 8, 2026</span> उनी आफ्नो परिवार, घर र गाउँ छोडेर मसँग निस्किइन्। त्यो हाम्रो जीवनको एउटा ठूलो कदम र बिल्कुलै नयाँ अध्यायको सुरुवात थियो।</p><p>हामीलाई थाहा थियो, अगाडिको बाटोमा नयाँ जिम्मेवारी र चुनौतीहरू आउनेछन्। तर हामीले ती सबै कुरा सँगै सामना गर्ने निर्णय गर्‍यौँ।</p><p>त्यसको छ दिनपछि, <span class="date-highlight">२०८३ वैशाख ३१ गते · May 14, 2026</span> हामीले विवाह गर्‍यौँ। कक्षा ५ मा मैले मनमनै मन पराएको व्यक्ति आज मेरो जीवनसाथी बनेकी थिइन्।</p>`,
+        endtitle:'यो त केवल सुरुवात हो कथा अझै जारी छ..!✨️💞',
+        endbody:`<p>कक्षा ५ को सानो आकर्षणदेखि सात वर्षको दूरीसम्म, फेसबुकको कुराकानीदेखि मायासम्म, पर्खाइ र भेटघाटदेखि संघर्ष, उतारचढाव र अन्ततः विवाहसम्म — यही हो हाम्रो यात्रा।</p><p>कुनै समय उनलाई टाढाबाट हेरेर मनमनै माया गर्ने म आज उनकै जीवनसाथी बन्न पाएको छु। यो मेरो लागि निकै खुसी र भाग्यको कुरा हो।</p><p>हाम्रो कथा अझै सकिएको छैन। यो त केवल हाम्रो सँगैको जीवनको सुरुवात हो।</p><p>कक्षा ५ को त्यो सानो भेटदेखि जीवनभरको साथसम्म... यो हाम्रो कथाको अन्त्य होइन, नयाँ अध्यायको सुरुवात हो।</p>`,
+        footer:'मायाले बनाएको, सधैँका लागि।'
+      },
+      hi: {
+        back:'← वापस',home:'होम',about:'हमारे बारे में',gallery:'गैलरी',loveStory:'प्रेम कथा',
+        title:'हमारी प्रेम कहानी ❤️',subtitle:'स्कूल के छोटे से आकर्षण से जीवनभर के साथ तक।',
+        intro:'कुछ कहानियाँ एक छोटी-सी नज़र से शुरू होती हैं। हमारी कहानी कक्षा से शुरू हुई, वर्षों की दूरी से गुज़री और आखिरकार जीवनभर साथ रहने के वादे में बदल गई।',
+        ch1num:'अध्याय ०१ · शुरुआत',ch1title:'कक्षा पाँच से शुरू हुई एक छोटी कहानी',
+        ch1body:`<p>हमारी कहानी श्री गीता बेसिक स्कूल में कक्षा पाँच में पढ़ते समय शुरू हुई। वह एक शिक्षक की बेटी थीं और मैं एक किसान का बेटा था। हम एक ही कक्षा में पढ़ते थे, लेकिन उस छोटी उम्र में मैंने कभी नहीं सोचा था कि एक दिन वह मेरी ज़िंदगी का इतना अहम हिस्सा बन जाएँगी।</p><p>हमारी कक्षा में कई लड़कियाँ थीं, लेकिन मेरी नज़रों में वही सबसे खूबसूरत थीं। मैं उन्हें मन ही मन पसंद करता था, लेकिन उनके करीब जाने में बहुत झिझक और डर लगता था। इसलिए अपनी भावनाएँ अपने दिल में ही रखता था। बाद में जब हम एक जोड़ा बने और एक-दूसरे से अपनी भावनाएँ साझा कीं, तो उन्होंने भी बताया कि वह मुझे स्कूल के दिनों से ही पसंद करती थीं। यह जानकर मुझे बहुत आश्चर्य हुआ कि मेरे दिल में छिपी भावनाएँ एकतरफ़ा नहीं थीं।</p><p>वह भोर्लेनी में अपने ठूलो डैडी-मम्मी और माता-पिता के घर में रहती थीं। कक्षा पाँच की अंतिम परीक्षा के बाद, परिणाम आने से पहले ही वह अपने गाँव लौट गईं। इसके बाद हमारे रास्ते अलग हो गए, लेकिन उनकी वह छोटी-सी याद मेरे दिल में बनी रही।</p>`,
+        ch2num:'अध्याय ०२ · सात साल की दूरी',ch2title:'साल बीत गए, लेकिन याद नहीं मिटी',
+        ch2body:`<p>समय बीतता गया। मैंने अपनी पढ़ाई जारी रखी और आखिरकार कक्षा दस तक पहुँचा। ज़िंदगी आगे बढ़ती रही, लेकिन मेरे दिल के किसी कोने में उनकी याद अब भी थी।</p><p>SEE की परीक्षा देने के बाद मुझे परिवार की ओर से उपहार में एक फोन मिला था। सोशल मीडिया चलाते समय एक दिन मुझे Nirjala Sapkota नाम से उनका फेसबुक अकाउंट मिला और मैंने उन्हें फ्रेंड रिक्वेस्ट भेजी। लगभग तीन से चार महीने बाद उन्होंने मेरी रिक्वेस्ट स्वीकार कर ली।</p><p>स्कूल के दिनों के लगभग सात साल बाद हमारी कहानी का एक नया अध्याय शुरू होने वाला था।</p>`,
+        ch3num:'अध्याय ०३ · पहली बातचीत',ch3title:'एक फेसबुक स्टोरी जिसने सब बदल दिया',
+        ch3body:`<p><span class="date-highlight">26 मंसिर 2080, मंगलवार</span> की रात लगभग 8:00 बजे, जब हम ऑनलाइन एक-दूसरे का हालचाल पूछ रहे थे और स्टूडेंट लाइफ के बारे में बात कर रहे थे, तब मैंने उनकी फेसबुक स्टोरी देखी। उसमें उनकी अपनी तस्वीर के साथ “MAYA” कैप्शन लिखा हुआ था। उसी छोटी-सी स्टोरी ने प्यार की राह शुरू करने का कारण बनाया।</p><p>धीरे-धीरे हमारी बातचीत प्यार की ओर बढ़ने लगी। हमने एक-दूसरे से पूछा कि क्या किसी का बॉयफ्रेंड या गर्लफ्रेंड है। हम दोनों ने कहा कि नहीं।</p><p>फिर उन्होंने मुझसे पूछा, “I love you. Do you love me?” मैंने जवाब दिया, “Yes, I also really love you.” यही छोटे-से शब्द हमारे रिश्ते की शुरुआत बने।</p><p>इसके बाद हमारी बातचीत और अर्थपूर्ण होने लगी। हम अपने परिवार, ज़िंदगी और भविष्य के सपनों के बारे में बातें करने लगे। पहली बार बात हो रही थी, इसलिए हम रात के दो-तीन बजे तक बातें करते रहे। इसी तरह हमारी बातचीत बढ़ती गई और हमारा प्यार भी धीरे-धीरे गहरा होता गया।</p>`,
+        ch4num:'अध्याय ०४ · पहली मुलाकात',ch4title:'कक्षा पाँच के बाद हमारी पहली मुलाकात',
+        ch4body:`<p>लगभग एक साल तक बातचीत करने और एक-दूसरे के करीब आने के बाद हमने मिलने की योजना बनाई। <span class="date-highlight">22 मंसिर 2082</span> को हम पहली बार बज्रबाराही मंदिर में मिले।</p><p>जिस इंसान को मैंने कभी दूर से पसंद किया था, उसे अपने सामने बैठे देखना बहुत खास लगा। मुलाकात में हमने प्यार, इंतज़ार, दर्द, अपने अनुभवों और उन लोगों की कोशिशों के बारे में बात की जिन्होंने हमारा रिश्ता तोड़ने की कोशिश की थी। मंदिर में दर्शन करते-करते तीन-चार घंटे कैसे बीत गए, हमें पता ही नहीं चला। मुलाकात के बाद मैं अपनी बड़ी बहन के घर गया और वह अपनी माँ के घर लौट गईं।</p><p>वह पहली मुलाकात हमारे रिश्ते की सबसे यादगार यादों में से एक बन गई।</p>`,
+        ch5num:'अध्याय ०५ · दूरी और साथ',ch5title:'एक-दूसरे के लिए समय निकालना',
+        ch5body:`<p>बाद में मैं काठमांडू आ गया। मैंने कोटेश्वर के मेट्रोपोलिटन कॉलेज में पढ़ाई शुरू की और पार्ट-टाइम काम भी करने लगा। वह भी चापागाउँ में अपने माता-पिता के साथ रहकर जनभावना कैंपस में पढ़ती थीं।</p><p>मैं कोटेश्वर में था और वह चापागाउँ में। अपनी-अपनी ज़िम्मेदारियों और व्यस्तताओं के बावजूद हम एक-दूसरे के लिए समय निकालने की कोशिश करते थे। एक-दूसरे की परेशानियों और याद की वजह से हम लगभग चार-पाँच बार मिल पाए।</p><p>हर मुलाकात हमें और करीब लाती थी। दूरी और ज़िम्मेदारियाँ हमेशा आसान नहीं थीं, लेकिन हमारा प्यार हमें जोड़े रखता था।</p>`,
+        ch6num:'अध्याय ०६ · 9 अप्रैल — उनका जन्मदिन',ch6title:'ठूलादुर्लुङ में जन्मदिन का सरप्राइज़ और परिवार से मुलाकात',
+        ch6body:`<p>उनका जन्मदिन खास और यादगार बनाने के लिए मैंने एक छोटा सरप्राइज़ केक और अपने बजट के अनुसार कुछ उपहार लेकर उन्हें सरप्राइज़ देने के लिए उनके गाँव ठूलादुर्लुङ जाने का फैसला किया। लेकिन मेरे मन में डर भी था, क्योंकि तब तक मैं उनके पिता और परिवार से नहीं मिला था। उनकी माँ से पहले मुलाकात हुई थी, जब वह और उनकी माँ साथ में भोर्लेनी आई थीं। लेकिन उनके पिता और परिवार से पहली मुलाकात अभी बाकी थी।</p><p>डर और उत्साह दोनों लेकर मैं आखिरकार उनके घर पहुँचा और उन्हें जन्मदिन का सरप्राइज़ दिया।</p><p>जिस बात का मुझे डर था, वह डर धीरे-धीरे दूर होने लगा। उस दिन उनके पिता काम से घर के बाहर गए हुए थे और उनकी माँ भी गाँव की ओर गई हुई थीं। इसलिए शुरुआत में जिस कठिन परिस्थिति की मैंने कल्पना की थी, वैसा कुछ नहीं हुआ। रात में हम सबने मिलकर केक काटा और उनका जन्मदिन मनाया। उनके मामा और परिवार के अन्य सदस्यों से भी बातचीत हुई। इस तरह उनका खास दिन खुशी से बीता। अगली सुबह मैं लौटने की तैयारी कर रहा था, लेकिन परिवार के सभी लोगों ने मुझसे न जाने का आग्रह किया। उनका आग्रह मानकर मैं वहीं रुक गया। उसी दिन आखिरकार उनके पिता से भी मेरी मुलाकात हुई। मैंने उन्हें हमारे रिश्ते, भविष्य की योजनाओं और दूसरी बातों के बारे में बताया। उन्होंने हमारी बातें सुनीं और ज़रूरी सुझाव दिए। वह मुलाकात मेरे लिए बहुत खास और महत्वपूर्ण रही।</p><p>अगले दिन मैं अपनी पढ़ाई और काम जारी रखने के लिए वापस लौट आया। तब तक उन्होंने बैचलर की कक्षाओं में जाना छोड़ दिया था और घर पर रहने लगी थीं।</p>`,
+        ch7num:'अध्याय ०७ · ज़िंदगी बदलने वाला फैसला',ch7title:'एक साथ अपना भविष्य चुनना',
+        ch7body:`<p>उन्हें हो रही परेशानियों और हमारे आने वाले भविष्य को ध्यान में रखते हुए हमने उनकी पढ़ाई बीच में रोककर शादी करने का फैसला किया। हमारे भविष्य के बारे में उन्होंने जो एक सपना देखा था, उसने भी इस फैसले को प्रेरित करने वाले विचारों में भूमिका निभाई।</p><p>लगभग एक-दो महीने सोचने और योजना बनाने के बाद हमने आखिरकार साथ मिलकर जीवन का नया अध्याय शुरू करने का फैसला किया।</p>`,
+        ch8num:'अध्याय ०८ · नई शुरुआत',ch8title:'वह दिन जब हमने नया जीवन शुरू किया',
+        ch8body:`<p><span class="date-highlight">25 बैशाख 2083 · 8 मई 2026</span> को वह अपना परिवार, घर और गाँव छोड़कर मेरे साथ निकल पड़ीं। यह हमारी ज़िंदगी का एक बड़ा कदम और बिल्कुल नए अध्याय की शुरुआत थी।</p><p>हमें पता था कि आगे के रास्ते में नई ज़िम्मेदारियाँ और चुनौतियाँ आएँगी, लेकिन हमने उनका सामना साथ मिलकर करने का फैसला किया।</p><p>छह दिन बाद, <span class="date-highlight">31 बैशाख 2083 · 14 मई 2026</span> को हमारी शादी हुई। जिस इंसान को मैंने कभी कक्षा पाँच में मन ही मन पसंद किया था, वह अब मेरी जीवनसंगिनी बन गई थीं।</p>`,
+        endtitle:'यह तो बस शुरुआत है, कथा अभी जारी है..!✨️💞',
+        endbody:`<p>कक्षा पाँच के छोटे से आकर्षण से लेकर सात साल की दूरी तक, फेसबुक की बातचीत से प्यार तक, इंतज़ार और मुलाकातों से संघर्ष, उतार-चढ़ाव और आखिरकार शादी तक — यही हमारा सफर है।</p><p>एक समय था जब मैं उन्हें दूर से देखकर मन ही मन प्यार करता था। आज मैं उनका जीवनसाथी बन पाया हूँ, यह मेरे लिए सौभाग्य की बात है।</p><p>हमारी कथा अभी खत्म नहीं हुई है। यह तो बस हमारे साथ के जीवन की शुरुआत है।</p><p>कक्षा पाँच की उस छोटी-सी मुलाकात से लेकर जीवनभर के साथ तक... यह हमारी कथा का अंत नहीं, बल्कि एक नए अध्याय की शुरुआत है।</p>`,
+        footer:'प्यार से बनाया गया, हमेशा के लिए।'
+      }
+    };
 
-</main>
+    const originalContent = {};
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+      originalContent[element.dataset.i18n] = element.innerHTML;
+    });
 
-<footer data-i18n="footer">© 2026 NiNi Couple. Made with love ❤️</footer>
+    function changeLanguage(language) {
+      const selected = translations[language] || translations.en;
+      document.documentElement.lang = language;
+      document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.dataset.i18n;
+        if (selected[key] !== undefined) element.innerHTML = selected[key];
+        else if (originalContent[key] !== undefined) element.innerHTML = originalContent[key];
+      });
+      localStorage.setItem('nini-love-story-language', language);
+      document.getElementById('languageSelect').value = language;
+    }
 
-<script>
-function goBack(){
-  if(document.referrer && document.referrer.startsWith(window.location.origin)){
-    window.history.back();
-  }else{
-    window.location.href="index.html";
-  }
-}
-
-const translations={
-en:{
-back:"← Back",home:"Home",about:"About Us",gallery:"Gallery",loveStory:"Love Story",
-mainTitle:"Our Love Story ❤️",
-subtitle:"From a simple coincidence to a lifetime of togetherness.",
-intro:"Every love story has its own beginning. Ours began with a simple school-time connection, continued through years of distance, and slowly became a journey of love, patience, and togetherness.",
-date1:"The Beginning · Grade 5",title1:"A Small Attraction at School",
-p1a:"We first met in Grade 5 at Shree Geeta Basic School. She was a teacher's daughter, and I was a farmer's son. During those school days, I silently admired her, but I never had the courage to express my feelings.",
-p1b:"After we later became a couple, she told me that she had liked me too during our school days. It was surprising to know that the feeling I had kept silently was not one-sided.",
-p1c:"She lived in Bhorleni, while I lived with my family. After our Grade 5 final examinations, she returned to her village before the results were published. She continued her studies in her village, and I continued mine in my own place. We stayed apart as I continued my education up to Grade 11.",
-date2:"After SEE · A New Connection",title2:"Finding Each Other Again",
-p2a:"After my SEE examination, I got a phone and started using social media. One day, I found her Facebook account, Nirjala Sapkota, and sent her a friend request.",
-p2b:"After three or four months, she accepted my request. On December 12, 2023, after seven long years, we finally started chatting on Facebook.",
-p2c:"At one point, I saw her photo with the caption \"Maya\". We started talking about love and asked each other whether there was someone special in our lives. Then she asked me, \"I love you. Do you love me?\" I replied yes.",
-p2d:"From that moment, our conversations became more meaningful. We talked about our families and our lives, sometimes until two or three in the morning. We started talking more frequently, and our love slowly grew.",
-date3:"Nearly Two Years Later · First Meeting",title3:"Finally Meeting in Person",
-p3a:"After nearly two years of talking and growing closer, we planned to meet in person. Our first meeting took place at Bajrabarahi Temple on December 8, 2025.",
-p3b:"We spent around one to two hours together. After that, I went to my elder sister's house, and she returned to her mother's house. That meeting became a special memory in our journey.",
-date4:"A New Chapter · Kathmandu",title4:"Distance Could Not Keep Us Apart",
-p4a:"Later, I moved to Kathmandu to study at Metropolitan College in Koteshwor. Nirjala lived in Chapagaun Basti, while I lived in Koteshwor. Even though we were not living together, we managed to meet around three or four times.",
-p4b:"Every meeting became a beautiful memory, and every moment together made our relationship stronger.",
-date5:"April 9 · Her Birthday",title5:"A Birthday Surprise and a Family Meeting",
-p5a:"On Nirjala's birthday, April 9, I planned a surprise for her with a cake and gifts at her village, Thuladurlung.",
-p5b:"I was nervous because I had not met her father and mother together before. I had met her mother previously in Bhorleni. However, on that day, her father was away for work, and her mother had also gone to another village.",
-p5c:"We celebrated with cake and spent time with her family, maternal uncles, and relatives. They asked me to stay for another day. The next day, I finally met her father and explained our relationship and my intentions for the future. He listened to me and gave me advice.",
-p5d:"After that, I returned to my studies and work. At that time, she had stopped attending her bachelor's classes and was staying at home.",
-date6:"A Decision for Our Future",title6:"Choosing a Life Together",
-p6a:"Later, she returned to Chapagaun because she wanted to continue her studies. We shared everything openly with each other.",
-p6b:"Eventually, we both made a major decision to leave our studies midway and get married. One day, a dream she had inspired us to think seriously about marriage and our future.",
-p6c:"After two or three months of thinking, we decided to leave home together and begin a new chapter of our lives.",
-date7:"May 8, 2026 · A New Beginning",title7:"The Day We Started Our New Journey",
-p7a:"On May 8, 2026, she left her family, home, and village to go with me and begin a new chapter of our lives.",
-p7b:"It was a big decision and the beginning of a new journey for both of us.",
-date8:"May 14, 2026 · Forever Together",title8:"Our Wedding Day ❤️",
-p8a:"On May 14, 2026, we got married. The journey that had started with a small attraction in Grade 5, continued through seven years of distance, social media conversations, love, waiting, meetings, struggles, and ups and downs, finally brought us together in marriage.",
-endingTitle:"This Is Just the Beginning",
-endingText:"This is not the end of our story. It is the beginning of a beautiful new chapter.",
-endingLast:"To be continued... ❤️",
-footer:"© 2026 NiNi Couple. Made with love ❤️"
-},
-
-ne:{
-back:"← पछाडि",home:"गृहपृष्ठ",about:"हाम्रो बारेमा",gallery:"फोटो ग्यालरी",loveStory:"प्रेम कथा",
-mainTitle:"हाम्रो प्रेम कथा ❤️",
-subtitle:"एउटा सामान्य संयोगबाट जीवनभरको साथसम्म।",
-intro:"हरेक प्रेम कथाको आफ्नै सुरुवात हुन्छ। हाम्रो कथा विद्यालयको समयको एउटा सानो आकर्षणबाट सुरु भयो, दूरीका वर्षहरू पार गर्दै बिस्तारै प्रेम, धैर्य र साथको यात्रामा परिणत भयो।",
-date1:"सुरुवात · कक्षा ५",title1:"विद्यालयमा भएको सानो आकर्षण",
-p1a:"हामी पहिलो पटक श्री गीता आधारभूत विद्यालयमा कक्षा ५ मा भेटिएका थियौँ। उनी शिक्षककी छोरी थिइन् र म किसानको छोरा थिएँ। विद्यालयका ती दिनहरूमा म उनलाई मनमनै मन पराउँथेँ, तर आफ्नो भावना व्यक्त गर्ने आँट कहिल्यै आएन।",
-p1b:"पछि हामी जोडी बनेपछि उनले पनि विद्यालय पढ्दाकै समयमा मलाई मन पराएको बताइन्। मैले मनमै राखेको भावना एकतर्फी थिएन भन्ने थाहा पाउँदा निकै अचम्म लाग्यो।",
-p1c:"उनी भोरलेनीमा बस्थिन् भने म आफ्नो परिवारसँग बस्थेँ। कक्षा ५ को अन्तिम परीक्षा दिएपछि नतिजा आउनुअघि नै उनी आफ्नो गाउँ फर्किइन्। उनले गाउँमै पढाइलाई निरन्तरता दिइन् र मैले आफ्नै ठाउँमा पढेँ। म कक्षा ११ सम्म पढ्दै गर्दा हामी अलग-अलग रह्यौँ।",
-date2:"SEE पछि · नयाँ सम्बन्ध",title2:"फेरि एकअर्कालाई भेट्टाउनु",
-p2a:"SEE परीक्षा दिएपछि मैले एउटा फोन पाएँ र सामाजिक सञ्जाल चलाउन थालेँ। एक दिन मैले उनको Facebook account Nirjala Sapkota भेट्टाएँ र friend request पठाएँ।",
-p2b:"तीन वा चार महिनापछि उनले मेरो request स्वीकार गरिन्। लामो सात वर्षपछि, December 12, 2023 मा हामीले Facebook मा कुराकानी सुरु गर्‍यौँ।",
-p2c:"एक पटक मैले उनको फोटोमा \"Maya\" लेखिएको caption देखेँ। हामी प्रेमका कुरा गर्न थाल्यौँ र एकअर्काको जीवनमा कोही विशेष व्यक्ति छ कि छैन भनेर सोध्यौँ। त्यसपछि उनले मलाई सोधिन्, \"I love you. Do you love me?\" मैले हुन्छ भनेँ।",
-p2d:"त्यस क्षणदेखि हाम्रा कुराकानी अझ अर्थपूर्ण बन्न थाले। हामी परिवार र आफ्नो जीवनका कुरा गर्थ्यौँ, कहिलेकाहीँ राति दुई वा तीन बजेसम्म। हाम्रो कुराकानी बढ्दै गयो र प्रेम पनि बिस्तारै गहिरिँदै गयो।",
-date3:"लगभग दुई वर्षपछि · पहिलो भेट",title3:"अन्ततः प्रत्यक्ष भेट",
-p3a:"लगभग दुई वर्षसम्म कुराकानी गर्दै र नजिकिँदै गएपछि हामीले प्रत्यक्ष भेट्ने योजना बनायौँ। हाम्रो पहिलो भेट December 8, 2025 मा बज्रबाराही मन्दिरमा भएको थियो।",
-p3b:"हामीले करिब एकदेखि दुई घण्टा सँगै बितायौँ। त्यसपछि म दिदीको घर गएँ र उनी आमाको घर फर्किइन्। त्यो भेट हाम्रो यात्राको एउटा विशेष सम्झना बन्यो।",
-date4:"नयाँ अध्याय · काठमाडौं",title4:"दूरीले हामीलाई अलग राख्न सकेन",
-p4a:"पछि म कोटेश्वरस्थित Metropolitan College मा पढ्न काठमाडौं आएँ। निरजला छापगाउँ बस्तीमा बस्थिन् भने म कोटेश्वरमा बस्थेँ। सँगै नबसे पनि हामीले करिब तीन वा चार पटक भेट्न सफल भयौँ।",
-p4b:"हरेक भेट सुन्दर सम्झना बन्यो र सँगै बिताएको हरेक क्षणले हाम्रो सम्बन्धलाई अझ बलियो बनायो।",
-date5:"April 9 · उनको जन्मदिन",title5:"जन्मदिनको सरप्राइज र परिवारसँग भेट",
-p5a:"निरजलाको जन्मदिन April 9 मा उनको गाउँ थुलादुर्लुङमा केक र उपहारसहित सरप्राइज दिने योजना बनाएँ।",
-p5b:"उनका बुबा र आमालाई एकैपटक भेटेको थिइनँ, त्यसैले म केही डराएको थिएँ। यसअघि भोरलेनीमा उनकी आमालाई भेटेको थिएँ। तर त्यस दिन उनका बुबा कामको सिलसिलामा बाहिर हुनुहुन्थ्यो र आमा पनि अर्को गाउँ जानुभएको थियो।",
-p5c:"हामीले केक काटेर उनको परिवार, मामा र आफन्तहरूसँग समय बितायौँ। उहाँहरूले मलाई अर्को एक दिन बस्न भन्नुभयो। भोलिपल्ट मैले उनका बुबालाई भेटेर हाम्रो सम्बन्ध र भविष्यप्रतिको आफ्नो उद्देश्य बताएँ। उहाँले मेरो कुरा सुन्नुभयो र सल्लाह दिनुभयो।",
-p5d:"त्यसपछि म आफ्नो पढाइ र काममा फर्किएँ। त्यतिबेला उनले स्नातक तहका कक्षामा जान छोडेकी थिइन् र घरमै बसिरहेकी थिइन्।",
-date6:"हाम्रो भविष्यका लागि निर्णय",title6:"सँगै जीवन बिताउने निर्णय",
-p6a:"पछि पढाइलाई निरन्तरता दिन उनी फेरि छापगाउँ फर्किइन्। हामीले एकअर्कासँग सबै कुरा खुलेर बाँड्न थाल्यौँ।",
-p6b:"अन्ततः हामी दुवैले पढाइ बीचमै छोडेर विवाह गर्ने ठूलो निर्णय गर्‍यौँ। एक दिन उनले देखेको सपनाले हामीलाई विवाह र भविष्यबारे गम्भीर रूपमा सोच्न प्रेरित गर्‍यो।",
-p6c:"दुई वा तीन महिनासम्म सोचविचार गरेपछि हामीले सँगै घर छोडेर जीवनको नयाँ अध्याय सुरु गर्ने निर्णय गर्‍यौँ।",
-date7:"May 8, 2026 · नयाँ सुरुवात",title7:"हाम्रो नयाँ यात्रा सुरु भएको दिन",
-p7a:"May 8, 2026 मा उनी आफ्नो परिवार, घर र गाउँ छोडेर मसँग नयाँ जीवनको अध्याय सुरु गर्न आएकी थिइन्।",
-p7b:"यो हामी दुवैका लागि ठूलो निर्णय र नयाँ यात्राको सुरुवात थियो।",
-date8:"May 14, 2026 · सधैँका लागि सँगै",title8:"हाम्रो विवाहको दिन ❤️",
-p8a:"May 14, 2026 मा हाम्रो विवाह भयो। कक्षा ५ को सानो आकर्षणबाट सुरु भएको, सात वर्षको दूरी, सामाजिक सञ्जालका कुराकानी, प्रेम, प्रतीक्षा, भेटघाट, संघर्ष र उतारचढाव पार गरेको यात्राले अन्ततः हामीलाई विवाहको बन्धनमा बाँध्यो।",
-endingTitle:"यो त केवल सुरुवात हो",
-endingText:"यो हाम्रो कथाको अन्त्य होइन। यो एउटा सुन्दर नयाँ अध्यायको सुरुवात हो।",
-endingLast:"क्रमशः जारी रहनेछ... ❤️",
-footer:"© 2026 NiNi Couple. मायाका साथ बनाइएको ❤️"
-},
-
-hi:{
-back:"← वापस",home:"होम",about:"हमारे बारे में",gallery:"फोटो गैलरी",loveStory:"प्रेम कहानी",
-mainTitle:"हमारी प्रेम कहानी ❤️",
-subtitle:"एक साधारण संयोग से जीवनभर के साथ तक।",
-intro:"हर प्रेम कहानी की अपनी शुरुआत होती है। हमारी कहानी स्कूल के दिनों के एक छोटे से जुड़ाव से शुरू हुई, दूरी के वर्षों से गुज़री और धीरे-धीरे प्यार, धैर्य और साथ के सफर में बदल गई।",
-date1:"शुरुआत · कक्षा 5",title1:"स्कूल में एक छोटा सा आकर्षण",
-p1a:"हम पहली बार श्री गीता बेसिक स्कूल में कक्षा 5 में मिले थे। वह एक शिक्षक की बेटी थीं और मैं एक किसान का बेटा था। स्कूल के उन दिनों में मैं उन्हें चुपचाप पसंद करता था, लेकिन अपनी भावनाएँ व्यक्त करने की हिम्मत कभी नहीं हुई।",
-p1b:"बाद में जब हम एक जोड़ा बने, तो उन्होंने बताया कि स्कूल के दिनों में वह भी मुझे पसंद करती थीं। यह जानकर आश्चर्य हुआ कि जो भावना मैंने चुपचाप अपने मन में रखी थी, वह एकतरफा नहीं थी।",
-p1c:"वह भोरलेनी में रहती थीं और मैं अपने परिवार के साथ रहता था। कक्षा 5 की अंतिम परीक्षा के बाद, परिणाम आने से पहले ही वह अपने गाँव लौट गईं। उन्होंने अपने गाँव में पढ़ाई जारी रखी और मैंने अपने स्थान पर। जब तक मैंने कक्षा 11 तक पढ़ाई की, हम अलग-अलग रहे।",
-date2:"SEE के बाद · एक नया जुड़ाव",title2:"फिर से एक-दूसरे को पाना",
-p2a:"SEE परीक्षा के बाद मुझे एक फोन मिला और मैंने सोशल मीडिया इस्तेमाल करना शुरू किया। एक दिन मुझे उनका Facebook अकाउंट Nirjala Sapkota मिला और मैंने उन्हें फ्रेंड रिक्वेस्ट भेजी।",
-p2b:"तीन या चार महीने बाद उन्होंने मेरी रिक्वेस्ट स्वीकार कर ली। लंबे सात साल बाद, December 12, 2023 को हमने Facebook पर बातचीत शुरू की।",
-p2c:"एक बार मैंने उनकी तस्वीर पर \"Maya\" कैप्शन देखा। हम प्यार के बारे में बात करने लगे और एक-दूसरे से पूछा कि क्या हमारी जिंदगी में कोई खास है। फिर उन्होंने मुझसे पूछा, \"I love you. Do you love me?\" मैंने हाँ कहा।",
-p2d:"उस पल से हमारी बातचीत और भी खास हो गई। हम अपने परिवार और जिंदगी के बारे में बातें करते थे, कभी-कभी रात के दो या तीन बजे तक। हमारी बातचीत बढ़ती गई और हमारा प्यार धीरे-धीरे गहरा होता गया।",
-date3:"लगभग दो साल बाद · पहली मुलाकात",title3:"आखिरकार आमने-सामने मुलाकात",
-p3a:"लगभग दो साल तक बातें करने और करीब आने के बाद हमने आमने-सामने मिलने की योजना बनाई। हमारी पहली मुलाकात December 8, 2025 को बज्रबाराही मंदिर में हुई।",
-p3b:"हमने लगभग एक से दो घंटे साथ बिताए। उसके बाद मैं अपनी बड़ी बहन के घर गया और वह अपनी माँ के घर लौट गईं। वह मुलाकात हमारी यात्रा की एक खास याद बन गई।",
-date4:"एक नया अध्याय · काठमांडू",title4:"दूरी हमें अलग नहीं रख सकी",
-p4a:"बाद में मैं कोटेश्वर के Metropolitan College में पढ़ने के लिए काठमांडू चला आया। निरजला छापागाउँ बस्ती में रहती थीं और मैं कोटेश्वर में रहता था। साथ न रहने के बावजूद हम लगभग तीन या चार बार मिल पाए।",
-p4b:"हर मुलाकात एक खूबसूरत याद बन गई और साथ बिताए हर पल ने हमारे रिश्ते को और मजबूत बनाया।",
-date5:"April 9 · उनका जन्मदिन",title5:"जन्मदिन का सरप्राइज और परिवार से मुलाकात",
-p5a:"निरजला के जन्मदिन April 9 पर मैंने उनके गाँव थुलादुर्लुंग में केक और उपहारों के साथ सरप्राइज देने की योजना बनाई।",
-p5b:"मैं थोड़ा घबराया हुआ था क्योंकि मैं पहले उनके पिता और माता से एक साथ नहीं मिला था। इससे पहले भोरलेनी में उनकी माँ से मुलाकात हुई थी। लेकिन उस दिन उनके पिता काम के सिलसिले में बाहर थे और उनकी माँ भी दूसरे गाँव गई हुई थीं।",
-p5c:"हमने केक काटा और उनके परिवार, मामा तथा रिश्तेदारों के साथ समय बिताया। उन्होंने मुझे एक और दिन रुकने को कहा। अगले दिन मैंने आखिरकार उनके पिता से मुलाकात की और अपने रिश्ते तथा भविष्य के इरादों के बारे में बताया। उन्होंने मेरी बात सुनी और मुझे सलाह दी।",
-p5d:"उसके बाद मैं अपनी पढ़ाई और काम पर लौट आया। उस समय उन्होंने स्नातक की कक्षाओं में जाना बंद कर दिया था और घर पर रह रही थीं।",
-date6:"हमारे भविष्य के लिए एक फैसला",title6:"एक साथ जीवन चुनना",
-p6a:"बाद में अपनी पढ़ाई जारी रखने के लिए वह फिर छापागाउँ लौट आईं। हम एक-दूसरे से हर बात खुलकर साझा करने लगे।",
-p6b:"आखिरकार हम दोनों ने पढ़ाई बीच में छोड़कर शादी करने का बड़ा फैसला किया। एक दिन उनके देखे हुए सपने ने हमें शादी और अपने भविष्य के बारे में गंभीरता से सोचने के लिए प्रेरित किया।",
-p6c:"दो या तीन महीने सोचने के बाद हमने साथ में घर छोड़कर अपने जीवन का एक नया अध्याय शुरू करने का फैसला किया।",
-date7:"May 8, 2026 · एक नई शुरुआत",title7:"जिस दिन हमने अपना नया सफर शुरू किया",
-p7a:"May 8, 2026 को वह अपने परिवार, घर और गाँव को छोड़कर मेरे साथ हमारे जीवन का नया अध्याय शुरू करने आईं।",
-p7b:"यह हम दोनों के लिए एक बड़ा फैसला और एक नए सफर की शुरुआत थी।",
-date8:"May 14, 2026 · हमेशा के लिए साथ",title8:"हमारी शादी का दिन ❤️",
-p8a:"May 14, 2026 को हमारी शादी हुई। कक्षा 5 के छोटे से आकर्षण से शुरू हुआ सफर, सात साल की दूरी, सोशल मीडिया पर बातचीत, प्यार, इंतज़ार, मुलाकातों, संघर्ष और उतार-चढ़ाव से गुजरकर आखिरकार हमें शादी के बंधन में ले आया।",
-endingTitle:"यह तो बस शुरुआत है",
-endingText:"यह हमारी कहानी का अंत नहीं है। यह एक खूबसूरत नए अध्याय की शुरुआत है।",
-endingLast:"आगे जारी रहेगा... ❤️",
-footer:"© 2026 NiNi Couple. प्यार से बनाया गया ❤️"
-}
-};
-
-function changeLanguage(language){
-const words=translations[language]||translations.en;
-
-document.documentElement.lang=language;
-
-document.querySelectorAll("[data-i18n]").forEach(element=>{
-const key=element.getAttribute("data-i18n");
-if(words[key]!==undefined){
-element.textContent=words[key];
-}
-});
-
-try{
-localStorage.setItem("nini-love-story-language",language);
-}catch(error){}
-}
-
-document.addEventListener("DOMContentLoaded",()=>{
-let savedLanguage="en";
-try{
-savedLanguage=localStorage.getItem("nini-love-story-language")||"en";
-}catch(error){}
-document.getElementById("languageSelect").value=savedLanguage;
-changeLanguage(savedLanguage);
-});
-</script>
-
+    const savedLanguage = localStorage.getItem('nini-love-story-language') || 'en';
+    document.getElementById('languageSelect').addEventListener('change', function(){changeLanguage(this.value)});
+    changeLanguage(savedLanguage);
+  </script>
 </body>
 </html>
