@@ -4,7 +4,9 @@ import { getCurrentProfile, signOut } from './auth.js';
 import {
   uploadMemory,
   getMemories,
-  deleteMemory
+  deleteMemory,
+  updateMemory,
+  getPrivateMemoryReactionTotals
 } from './media.js';
 
 const welcome = document.getElementById('welcome');
@@ -52,6 +54,8 @@ const translations = {
     galleryLoading: 'Gallery Loading...',
     empty: 'No memories have been uploaded yet.',
     delete: 'Delete',
+    edit: 'Edit',
+    share: 'Share',
     confirmDelete: 'Are you sure you want to delete this memory?',
     confirmRemovePhoto: 'Are you sure you want to remove your profile photo?',
     chooseFile: 'Please select a photo or video first.',
@@ -64,7 +68,17 @@ const translations = {
     logoutError: 'Logout failed. Please try again.',
     uploadError: 'Upload failed.',
     deleteError: 'Delete failed.',
-    removePhotoError: 'Could not remove profile photo.'
+    removePhotoError: 'Could not remove profile photo.',
+    editTitle: 'Edit memory title:',
+    editDescription: 'Edit memory description:',
+    editSuccess: 'Memory updated successfully!',
+    editError: 'Could not update memory.',
+    shareError: 'Could not share this memory.',
+    copied: 'Memory link copied!',
+    reactions: 'Private Reactions',
+    noReactions: 'No reactions yet.',
+    saving: 'Saving...',
+    cancel: 'Cancel'
   },
 
   ne: {
@@ -97,6 +111,8 @@ const translations = {
     galleryLoading: 'Gallery खुल्दैछ...',
     empty: 'अहिलेसम्म कुनै Memory अपलोड भएको छैन।',
     delete: 'हटाउनुहोस्',
+    edit: 'सम्पादन',
+    share: 'सेयर',
     confirmDelete: 'के तपाईं यो Memory हटाउन चाहनुहुन्छ?',
     confirmRemovePhoto: 'के तपाईं आफ्नो प्रोफाइल फोटो हटाउन चाहनुहुन्छ?',
     chooseFile: 'पहिले फोटो वा भिडियो छान्नुहोस्।',
@@ -109,7 +125,17 @@ const translations = {
     logoutError: 'Logout हुन सकेन। फेरि प्रयास गर्नुहोस्।',
     uploadError: 'अपलोड असफल भयो।',
     deleteError: 'हटाउन असफल भयो।',
-    removePhotoError: 'प्रोफाइल फोटो हटाउन सकिएन।'
+    removePhotoError: 'प्रोफाइल फोटो हटाउन सकिएन।',
+    editTitle: 'Memory को शीर्षक परिवर्तन गर्नुहोस्:',
+    editDescription: 'Memory को विवरण परिवर्तन गर्नुहोस्:',
+    editSuccess: 'Memory सफलतापूर्वक परिवर्तन भयो!',
+    editError: 'Memory परिवर्तन गर्न सकिएन।',
+    shareError: 'Memory सेयर गर्न सकिएन।',
+    copied: 'Memory Link Copy भयो!',
+    reactions: 'निजी Reactions',
+    noReactions: 'अहिलेसम्म कुनै Reaction छैन।',
+    saving: 'सुरक्षित हुँदैछ...',
+    cancel: 'रद्द गर्नुहोस्'
   },
 
   hi: {
@@ -142,6 +168,8 @@ const translations = {
     galleryLoading: 'Gallery खुल रही है...',
     empty: 'अभी तक कोई Memory अपलोड नहीं हुई है।',
     delete: 'हटाएँ',
+    edit: 'बदलें',
+    share: 'शेयर',
     confirmDelete: 'क्या आप इस Memory को हटाना चाहते हैं?',
     confirmRemovePhoto: 'क्या आप अपनी प्रोफ़ाइल फोटो हटाना चाहते हैं?',
     chooseFile: 'पहले फोटो या वीडियो चुनें।',
@@ -154,7 +182,17 @@ const translations = {
     logoutError: 'Logout नहीं हो सका। फिर प्रयास करें।',
     uploadError: 'अपलोड असफल हुआ।',
     deleteError: 'हटाना असफल हुआ।',
-    removePhotoError: 'प्रोफ़ाइल फोटो नहीं हटाई जा सकी।'
+    removePhotoError: 'प्रोफ़ाइल फोटो नहीं हटाई जा सकी।',
+    editTitle: 'Memory का शीर्षक बदलें:',
+    editDescription: 'Memory का विवरण बदलें:',
+    editSuccess: 'Memory सफलतापूर्वक अपडेट हुई!',
+    editError: 'Memory अपडेट नहीं हो सकी।',
+    shareError: 'Memory शेयर नहीं हो सकी।',
+    copied: 'Memory Link Copy हो गया!',
+    reactions: 'निजी Reactions',
+    noReactions: 'अभी तक कोई Reaction नहीं है।',
+    saving: 'सुरक्षित हो रहा है...',
+    cancel: 'रद्द करें'
   }
 };
 
@@ -205,8 +243,7 @@ style.textContent = `
   }
 
   .profile-form button,
-  .upload-form button,
-  .delete-media {
+  .upload-form button {
     padding: 12px;
     border: 1px solid #c6a96b;
     border-radius: 8px;
@@ -224,7 +261,7 @@ style.textContent = `
 
   .profile-form button:disabled,
   .upload-form button:disabled,
-  .delete-media:disabled {
+  .media-actions button:disabled {
     opacity: .6;
     cursor: not-allowed;
   }
@@ -269,6 +306,67 @@ style.textContent = `
   .media-card p {
     color: #ddd4c4;
     overflow-wrap: anywhere;
+  }
+
+  .media-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  .media-actions button {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 6px;
+    border: 1px solid #c6a96b;
+    border-radius: 8px;
+    background: transparent;
+    color: #d9bd80;
+    cursor: pointer;
+    font-size: 18px;
+  }
+
+  .media-actions button:hover {
+    background: #c6a96b22;
+  }
+
+  .media-actions .delete-icon {
+    color: #e6a1a1;
+    border-color: #a95d5d;
+  }
+
+  .private-reactions {
+    margin-top: 14px;
+    padding: 12px;
+    border: 1px solid #b99a5b55;
+    border-radius: 9px;
+    background: #101010;
+  }
+
+  .private-reactions h4 {
+    margin: 0 0 10px;
+    color: #d9bd80;
+    font-size: 14px;
+  }
+
+  .reaction-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .reaction-count {
+    padding: 6px 9px;
+    border: 1px solid #b99a5b55;
+    border-radius: 20px;
+    color: #f5f0e6;
+    font-size: 13px;
+  }
+
+  .no-reaction {
+    color: #aaa49a;
+    font-size: 13px;
   }
 `;
 
@@ -354,7 +452,6 @@ function getProfilePhotoPath(publicUrl) {
 
 async function createProfileSection() {
   const main = document.querySelector('main');
-
   const section = createElement('section', undefined, 'profile-section');
 
   const heading = createElement('h2', t('profile'));
@@ -406,7 +503,6 @@ async function createProfileSection() {
 
   photoInput.addEventListener('change', () => {
     const file = photoInput.files[0];
-
     if (!file) return;
 
     if (
@@ -526,7 +622,6 @@ async function createProfileSection() {
 
       photoInput.value = '';
       removePhotoButton.disabled = !updatedProfile.avatar_url;
-
       status.textContent = t('profileSuccess');
 
     } catch (error) {
@@ -594,7 +689,6 @@ async function createProfileSection() {
 
 function createUploadSection() {
   const main = document.querySelector('main');
-
   const section = createElement('section', undefined, 'media-section');
 
   const uploadHeading = createElement('h2', t('uploadTitle'));
@@ -646,7 +740,6 @@ function createUploadSection() {
 
     try {
       await uploadMemory(file.files[0], title.value, description.value);
-
       form.reset();
       status.textContent = t('uploadSuccess');
       await renderGallery(gallery);
@@ -663,12 +756,98 @@ function createUploadSection() {
   renderGallery(gallery);
 }
 
+// Share media link using the phone's share menu
+async function shareMemory(memory) {
+  const shareData = {
+    title: memory.title || 'NiNi Couple Memory',
+    text: memory.description || memory.title || 'NiNi Couple Memory',
+    url: memory.media_url
+  };
+
+  if (navigator.share) {
+    await navigator.share(shareData);
+    return;
+  }
+
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(memory.media_url);
+    status.textContent = t('copied');
+    return;
+  }
+
+  const temporaryInput = document.createElement('textarea');
+  temporaryInput.value = memory.media_url;
+  document.body.appendChild(temporaryInput);
+  temporaryInput.select();
+
+  const copied = document.execCommand('copy');
+  temporaryInput.remove();
+
+  if (!copied) throw new Error(t('shareError'));
+
+  status.textContent = t('copied');
+}
+
+function createReactionPanel(memory, totals) {
+  const panel = createElement('section', undefined, 'private-reactions');
+  const heading = createElement('h4', t('reactions'));
+  const counts = createElement('div', undefined, 'reaction-counts');
+
+  const icons = {
+    love: '❤️',
+    like: '👍',
+    care: '🥰',
+    adore: '😍',
+    kiss: '😘'
+  };
+
+  const labels = {
+    love: 'Love',
+    like: 'Like',
+    care: 'Care',
+    adore: 'Adore',
+    kiss: 'Kiss'
+  };
+
+  const memoryTotals = totals.filter(
+    (item) => item.memory_id === memory.id
+  );
+
+  if (!memoryTotals.length) {
+    counts.appendChild(
+      createElement('span', t('noReactions'), 'no-reaction')
+    );
+  } else {
+    for (const item of memoryTotals) {
+      const icon = icons[item.reaction_type];
+      const label = labels[item.reaction_type];
+
+      if (!icon || !label) continue;
+
+      counts.appendChild(
+        createElement(
+          'span',
+          `${icon} ${label}: ${Number(item.total)}`,
+          'reaction-count'
+        )
+      );
+    }
+  }
+
+  panel.append(heading, counts);
+  return panel;
+}
+
 async function renderGallery(gallery) {
   gallery.replaceChildren();
   gallery.appendChild(createElement('p', t('galleryLoading')));
 
   try {
-    const memories = await getMemories();
+    const [memories, reactionTotals] = await Promise.all([
+      getMemories(),
+      getPrivateMemoryReactionTotals()
+    ]);
+
     gallery.replaceChildren();
 
     if (!memories.length) {
@@ -687,6 +866,12 @@ async function renderGallery(gallery) {
         media = document.createElement('video');
         media.controls = true;
         media.preload = 'metadata';
+
+        media.addEventListener('play', () => {
+          document.querySelectorAll('.media-card video').forEach((video) => {
+            if (video !== media) video.pause();
+          });
+        });
       } else {
         media = document.createElement('img');
         media.alt = memory.title;
@@ -695,8 +880,77 @@ async function renderGallery(gallery) {
 
       media.src = memory.media_url;
 
-      const deleteButton = createElement('button', t('delete'), 'delete-media');
+      const actions = createElement('div', undefined, 'media-actions');
+
+      const editButton = createElement('button', '✏️');
+      editButton.type = 'button';
+      editButton.title = t('edit');
+      editButton.setAttribute('aria-label', t('edit'));
+
+      editButton.addEventListener('click', async () => {
+        const newTitle = prompt(t('editTitle'), memory.title || '');
+        if (newTitle === null) return;
+
+        if (!newTitle.trim()) {
+          status.textContent = t('editError');
+          return;
+        }
+
+        const newDescription = prompt(
+          t('editDescription'),
+          memory.description || ''
+        );
+
+        if (newDescription === null) return;
+
+        editButton.disabled = true;
+        status.textContent = t('saving');
+
+        try {
+          await updateMemory(
+            memory.id,
+            newTitle.trim(),
+            newDescription
+          );
+
+          status.textContent = t('editSuccess');
+          await renderGallery(gallery);
+
+        } catch (error) {
+          console.error('Edit memory error:', error);
+          status.textContent = error.message || t('editError');
+          editButton.disabled = false;
+        }
+      });
+
+      const shareButton = createElement('button', '↗');
+      shareButton.type = 'button';
+      shareButton.title = t('share');
+      shareButton.setAttribute('aria-label', t('share'));
+
+      shareButton.addEventListener('click', async () => {
+        shareButton.disabled = true;
+
+        try {
+          await shareMemory(memory);
+        } catch (error) {
+          if (error.name !== 'AbortError') {
+            console.error('Share memory error:', error);
+            status.textContent = error.message || t('shareError');
+          }
+        } finally {
+          shareButton.disabled = false;
+        }
+      });
+
+      const deleteButton = createElement(
+        'button',
+        '🗑️',
+        'delete-icon'
+      );
       deleteButton.type = 'button';
+      deleteButton.title = t('delete');
+      deleteButton.setAttribute('aria-label', t('delete'));
 
       deleteButton.addEventListener('click', async () => {
         if (!confirm(t('confirmDelete'))) return;
@@ -709,16 +963,32 @@ async function renderGallery(gallery) {
           await renderGallery(gallery);
 
         } catch (error) {
+          console.error('Delete memory error:', error);
           status.textContent = error.message || t('deleteError');
           deleteButton.disabled = false;
         }
       });
 
-      card.append(heading, media, description, deleteButton);
+      actions.append(editButton, shareButton, deleteButton);
+
+      const reactionPanel = createReactionPanel(
+        memory,
+        reactionTotals
+      );
+
+      card.append(
+        heading,
+        media,
+        description,
+        actions,
+        reactionPanel
+      );
+
       gallery.appendChild(card);
     }
 
   } catch (error) {
+    console.error('Gallery loading error:', error);
     gallery.replaceChildren();
     gallery.appendChild(createElement('p', t('galleryError')));
     status.textContent = error.message || t('galleryError');
