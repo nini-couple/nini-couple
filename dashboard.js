@@ -22,6 +22,10 @@ let galleryElement = null;
 let uploadButton = null;
 let profilePreview = null;
 let removePhotoButton = null;
+let viewer = null;
+let viewerContent = null;
+let viewerCaption = null;
+let editModal = null;
 
 const translations = {
   en: {
@@ -69,8 +73,8 @@ const translations = {
     uploadError: 'Upload failed.',
     deleteError: 'Delete failed.',
     removePhotoError: 'Could not remove profile photo.',
-    editTitle: 'Edit memory title:',
-    editDescription: 'Edit memory description:',
+    editTitle: 'Edit Memory',
+    editDescription: 'Description',
     editSuccess: 'Memory updated successfully!',
     editError: 'Could not update memory.',
     shareError: 'Could not share this memory.',
@@ -78,7 +82,14 @@ const translations = {
     reactions: 'Private Reactions',
     noReactions: 'No reactions yet.',
     saving: 'Saving...',
-    cancel: 'Cancel'
+    cancel: 'Cancel',
+    save: 'Save Changes',
+    replaceMedia: 'Replace Photo / Video (Optional)',
+    currentMedia: 'Current media will remain if no new file is selected.',
+    invalidMedia: 'Please select a valid photo or video.',
+    photoLimit: 'Photo size must be under 50 MB.',
+    videoLimit: 'Video size must be under 100 MB.',
+    video: 'VIDEO'
   },
 
   ne: {
@@ -126,8 +137,8 @@ const translations = {
     uploadError: 'अपलोड असफल भयो।',
     deleteError: 'हटाउन असफल भयो।',
     removePhotoError: 'प्रोफाइल फोटो हटाउन सकिएन।',
-    editTitle: 'Memory को शीर्षक परिवर्तन गर्नुहोस्:',
-    editDescription: 'Memory को विवरण परिवर्तन गर्नुहोस्:',
+    editTitle: 'Memory सम्पादन गर्नुहोस्',
+    editDescription: 'विवरण',
     editSuccess: 'Memory सफलतापूर्वक परिवर्तन भयो!',
     editError: 'Memory परिवर्तन गर्न सकिएन।',
     shareError: 'Memory सेयर गर्न सकिएन।',
@@ -135,7 +146,14 @@ const translations = {
     reactions: 'निजी Reactions',
     noReactions: 'अहिलेसम्म कुनै Reaction छैन।',
     saving: 'सुरक्षित हुँदैछ...',
-    cancel: 'रद्द गर्नुहोस्'
+    cancel: 'रद्द गर्नुहोस्',
+    save: 'परिवर्तन सुरक्षित गर्नुहोस्',
+    replaceMedia: 'फोटो / भिडियो परिवर्तन गर्नुहोस् (ऐच्छिक)',
+    currentMedia: 'नयाँ फाइल नछानेमा पुरानै मिडिया रहनेछ।',
+    invalidMedia: 'सही फोटो वा भिडियो छान्नुहोस्।',
+    photoLimit: 'Photo को Size 50MB भन्दा कम हुनुपर्छ।',
+    videoLimit: 'Video को Size 100MB भन्दा कम हुनुपर्छ।',
+    video: 'भिडियो'
   },
 
   hi: {
@@ -183,8 +201,8 @@ const translations = {
     uploadError: 'अपलोड असफल हुआ।',
     deleteError: 'हटाना असफल हुआ।',
     removePhotoError: 'प्रोफ़ाइल फोटो नहीं हटाई जा सकी।',
-    editTitle: 'Memory का शीर्षक बदलें:',
-    editDescription: 'Memory का विवरण बदलें:',
+    editTitle: 'Memory बदलें',
+    editDescription: 'विवरण',
     editSuccess: 'Memory सफलतापूर्वक अपडेट हुई!',
     editError: 'Memory अपडेट नहीं हो सकी।',
     shareError: 'Memory शेयर नहीं हो सकी।',
@@ -192,7 +210,14 @@ const translations = {
     reactions: 'निजी Reactions',
     noReactions: 'अभी तक कोई Reaction नहीं है।',
     saving: 'सुरक्षित हो रहा है...',
-    cancel: 'रद्द करें'
+    cancel: 'रद्द करें',
+    save: 'परिवर्तन सुरक्षित करें',
+    replaceMedia: 'फोटो / वीडियो बदलें (वैकल्पिक)',
+    currentMedia: 'नई फाइल न चुनने पर पुराना मीडिया रहेगा।',
+    invalidMedia: 'सही फोटो या वीडियो चुनें।',
+    photoLimit: 'Photo का Size 50MB से कम होना चाहिए।',
+    videoLimit: 'Video का Size 100MB से कम होना चाहिए।',
+    video: 'वीडियो'
   }
 };
 
@@ -235,15 +260,18 @@ style.textContent = `
     color: #f5f0e6;
     font-family: inherit;
     font-size: 15px;
+    box-sizing: border-box;
   }
 
-  .profile-form label {
+  .profile-form label,
+  .edit-form label {
     color: #d9bd80;
     font-weight: 600;
   }
 
   .profile-form button,
-  .upload-form button {
+  .upload-form button,
+  .edit-form button {
     padding: 12px;
     border: 1px solid #c6a96b;
     border-radius: 8px;
@@ -261,7 +289,8 @@ style.textContent = `
 
   .profile-form button:disabled,
   .upload-form button:disabled,
-  .media-actions button:disabled {
+  .media-actions button:disabled,
+  .edit-form button:disabled {
     opacity: .6;
     cursor: not-allowed;
   }
@@ -287,15 +316,7 @@ style.textContent = `
     border-radius: 12px;
     background: #171717;
     overflow: hidden;
-  }
-
-  .media-card img,
-  .media-card video {
-    width: 100%;
-    max-height: 280px;
-    object-fit: contain;
-    background: #050505;
-    border-radius: 8px;
+    min-width: 0;
   }
 
   .media-card h3 {
@@ -308,6 +329,39 @@ style.textContent = `
     overflow-wrap: anywhere;
   }
 
+  .dashboard-media-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #050505;
+    cursor: pointer;
+  }
+
+  .dashboard-media-wrap img,
+  .dashboard-media-wrap video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    background: #050505;
+  }
+
+  .dashboard-video-label {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #090909dd;
+    color: #f0dca8;
+    font-size: 12px;
+    letter-spacing: 1px;
+    pointer-events: none;
+  }
+
   .media-actions {
     display: flex;
     gap: 10px;
@@ -318,17 +372,33 @@ style.textContent = `
   .media-actions button {
     flex: 1;
     min-width: 0;
-    padding: 10px 6px;
+    min-height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 9px;
     border: 1px solid #c6a96b;
     border-radius: 8px;
     background: transparent;
     color: #d9bd80;
     cursor: pointer;
-    font-size: 18px;
+    transition: background .2s ease, transform .2s ease;
   }
 
   .media-actions button:hover {
     background: #c6a96b22;
+    transform: translateY(-1px);
+  }
+
+  .media-actions button svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .media-actions .delete-icon {
@@ -368,6 +438,156 @@ style.textContent = `
     color: #aaa49a;
     font-size: 13px;
   }
+
+  .dashboard-viewer,
+  .dashboard-edit-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: #000e;
+    box-sizing: border-box;
+  }
+
+  .dashboard-viewer.active,
+  .dashboard-edit-modal.active {
+    display: flex;
+  }
+
+  .dashboard-viewer-inner {
+    position: relative;
+    width: min(100%, 1000px);
+    max-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .dashboard-viewer-content {
+    width: 100%;
+    max-height: 82vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .dashboard-viewer-content img,
+  .dashboard-viewer-content video {
+    display: block;
+    max-width: 100%;
+    max-height: 82vh;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #050505;
+  }
+
+  .dashboard-viewer-caption {
+    color: #f0dca8;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .dashboard-viewer-close {
+    position: absolute;
+    top: -12px;
+    right: 0;
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #c6a96b;
+    border-radius: 50%;
+    background: #111;
+    color: #f0dca8;
+    font-size: 26px;
+    cursor: pointer;
+  }
+
+  .dashboard-edit-box {
+    width: min(100%, 520px);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 22px;
+    border: 1px solid #c6a96b88;
+    border-radius: 14px;
+    background: #141414;
+    box-sizing: border-box;
+  }
+
+  .dashboard-edit-box h2 {
+    margin-top: 0;
+    color: #d9bd80;
+  }
+
+  .edit-form {
+    display: grid;
+    gap: 12px;
+  }
+
+  .edit-form input,
+  .edit-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b99a5b77;
+    border-radius: 8px;
+    background: #090909;
+    color: #f5f0e6;
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+  }
+
+  .edit-help {
+    margin: 0;
+    color: #aaa49a;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .edit-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .edit-actions button {
+    flex: 1;
+  }
+
+  .edit-actions .edit-cancel {
+    color: #d9bd80;
+    background: transparent;
+  }
+
+  body.dashboard-modal-open {
+    overflow: hidden;
+  }
+
+  @media (max-width: 480px) {
+    .media-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .media-card {
+      padding: 8px;
+    }
+
+    .media-actions {
+      gap: 6px;
+    }
+
+    .media-actions button {
+      min-height: 40px;
+    }
+
+    .dashboard-edit-box {
+      padding: 17px;
+    }
+  }
 `;
 
 document.head.appendChild(style);
@@ -390,36 +610,34 @@ function applyLanguage() {
   const role = currentSession?.profile?.role || 'owner';
 
   document.documentElement.lang = currentLanguage;
-  dashboardTitle.textContent = `NiNi Couple — ${t(role)}`;
-  backButton.textContent = t('back');
-  logoutButton.textContent = t('logout');
 
-  const profileHeading = document.getElementById('profileHeading');
-  if (profileHeading) profileHeading.textContent = t('profile');
+  if (dashboardTitle) {
+    dashboardTitle.textContent = `NiNi Couple — ${t(role)}`;
+  }
 
-  const nameLabel = document.getElementById('nameLabel');
-  if (nameLabel) nameLabel.textContent = t('name');
+  if (backButton) backButton.textContent = t('back');
+  if (logoutButton) logoutButton.textContent = t('logout');
 
-  const bioLabel = document.getElementById('bioLabel');
-  if (bioLabel) bioLabel.textContent = t('bio');
+  const labels = {
+    profileHeading: 'profile',
+    nameLabel: 'name',
+    bioLabel: 'bio',
+    photoLabel: 'photo',
+    saveProfile: 'saveProfile',
+    uploadHeading: 'uploadTitle',
+    galleryHeading: 'memories'
+  };
 
-  const photoLabel = document.getElementById('photoLabel');
-  if (photoLabel) photoLabel.textContent = t('photo');
-
-  const saveProfileButton = document.getElementById('saveProfile');
-  if (saveProfileButton) saveProfileButton.textContent = t('saveProfile');
+  for (const [id, key] of Object.entries(labels)) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = t(key);
+  }
 
   if (removePhotoButton) {
     removePhotoButton.textContent = t('removePhoto');
   }
 
   if (uploadButton) uploadButton.textContent = t('upload');
-
-  const uploadHeading = document.getElementById('uploadHeading');
-  if (uploadHeading) uploadHeading.textContent = t('uploadTitle');
-
-  const galleryHeading = document.getElementById('galleryHeading');
-  if (galleryHeading) galleryHeading.textContent = t('memories');
 
   const titleInput = document.getElementById('memoryTitle');
   if (titleInput) titleInput.placeholder = t('titlePlaceholder');
@@ -448,6 +666,382 @@ function getProfilePhotoPath(publicUrl) {
   return decodeURIComponent(
     publicUrl.substring(position + marker.length).split('?')[0]
   );
+}
+
+function createIconButton(type, label, className = '') {
+  const button = createElement(
+    'button',
+    undefined,
+    className
+  );
+
+  button.type = 'button';
+  button.title = label;
+  button.setAttribute('aria-label', label);
+
+  const icons = {
+    edit: `
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 20h9"/>
+        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+      </svg>
+    `,
+    share: `
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="18" cy="5" r="3"/>
+        <circle cx="6" cy="12" r="3"/>
+        <circle cx="18" cy="19" r="3"/>
+        <path d="m8.7 10.7 6.6-4.4"/>
+        <path d="m8.7 13.3 6.6 4.4"/>
+      </svg>
+    `,
+    delete: `
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 6h18"/>
+        <path d="M8 6V4h8v2"/>
+        <path d="m19 6-1 14H6L5 6"/>
+        <path d="M10 11v5"/>
+        <path d="M14 11v5"/>
+      </svg>
+    `
+  };
+
+  button.innerHTML = icons[type];
+  return button;
+}
+
+// Full-screen media viewer
+function createViewer() {
+  if (viewer) return;
+
+  viewer = createElement('div', undefined, 'dashboard-viewer');
+  viewerContent = createElement(
+    'div',
+    undefined,
+    'dashboard-viewer-content'
+  );
+
+  const inner = createElement(
+    'div',
+    undefined,
+    'dashboard-viewer-inner'
+  );
+
+  const closeButton = createElement(
+    'button',
+    '×',
+    'dashboard-viewer-close'
+  );
+
+  closeButton.type = 'button';
+  closeButton.setAttribute('aria-label', 'Close viewer');
+
+  viewerCaption = createElement(
+    'div',
+    undefined,
+    'dashboard-viewer-caption'
+  );
+
+  closeButton.addEventListener('click', closeViewer);
+
+  viewer.addEventListener('click', (event) => {
+    if (event.target === viewer) closeViewer();
+  });
+
+  inner.append(closeButton, viewerContent, viewerCaption);
+  viewer.appendChild(inner);
+  document.body.appendChild(viewer);
+}
+
+function openViewer(memory) {
+  createViewer();
+  closeViewer();
+
+  if (memory.media_type === 'video') {
+    const video = document.createElement('video');
+
+    video.src = memory.media_url;
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+
+    viewerContent.appendChild(video);
+
+    const playAttempt = video.play();
+    if (playAttempt?.catch) {
+      playAttempt.catch(() => {
+        // Mobile browsers may require the user to press Play.
+      });
+    }
+  } else {
+    const image = document.createElement('img');
+
+    image.src = memory.media_url;
+    image.alt = memory.title || 'NiNi Couple Memory';
+
+    viewerContent.appendChild(image);
+  }
+
+  viewerCaption.textContent = memory.title || '';
+  viewer.classList.add('active');
+  document.body.classList.add('dashboard-modal-open');
+}
+
+function closeViewer() {
+  if (!viewer) return;
+
+  const video = viewerContent?.querySelector('video');
+
+  if (video) {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
+
+  viewerContent.replaceChildren();
+  viewerCaption.textContent = '';
+  viewer.classList.remove('active');
+
+  if (!editModal?.classList.contains('active')) {
+    document.body.classList.remove('dashboard-modal-open');
+  }
+}
+
+// Edit window
+function closeEditModal() {
+  if (!editModal) return;
+
+  editModal.classList.remove('active');
+
+  if (!viewer?.classList.contains('active')) {
+    document.body.classList.remove('dashboard-modal-open');
+  }
+
+  editModal.replaceChildren();
+}
+
+function validateReplacementFile(file) {
+  if (!file) return null;
+
+  const isPhoto = file.type.startsWith('image/');
+  const isVideo = file.type.startsWith('video/');
+
+  if (!isPhoto && !isVideo) {
+    throw new Error(t('invalidMedia'));
+  }
+
+  if (isPhoto && file.size > 50 * 1024 * 1024) {
+    throw new Error(t('photoLimit'));
+  }
+
+  if (isVideo && file.size > 100 * 1024 * 1024) {
+    throw new Error(t('videoLimit'));
+  }
+
+  return {
+    mediaType: isPhoto ? 'photo' : 'video',
+    bucket: isPhoto ? 'couple-photos' : 'couple-videos'
+  };
+}
+
+function safeFileName(fileName) {
+  return fileName.replace(/[^a-zA-Z0-9._-]/g, '_');
+}
+
+async function replaceMemoryFile(memory, file, title, description) {
+  const details = validateReplacementFile(file);
+
+  if (!details) {
+    await updateMemory(memory.id, title, description);
+    return;
+  }
+
+  const oldBucket = memory.media_type === 'video'
+    ? 'couple-videos'
+    : 'couple-photos';
+
+  const oldPath = memory.file_path;
+
+  const newPath =
+    `${crypto.randomUUID()}-${safeFileName(file.name)}`;
+
+  const { error: uploadError } = await supabase.storage
+    .from(details.bucket)
+    .upload(newPath, file, {
+      cacheControl: '3600',
+      upsert: false
+    });
+
+  if (uploadError) throw uploadError;
+
+  const { error: updateError } = await supabase
+    .from('memories')
+    .update({
+      title,
+      description: description.trim() || null,
+      media_type: details.mediaType,
+      file_path: newPath
+    })
+    .eq('id', memory.id);
+
+  if (updateError) {
+    const { error: rollbackError } = await supabase.storage
+      .from(details.bucket)
+      .remove([newPath]);
+
+    if (rollbackError) {
+      console.error('New media cleanup error:', rollbackError);
+    }
+
+    throw updateError;
+  }
+
+  // The database now points to the new file.
+  // Remove the old file only after the update succeeds.
+  const { error: cleanupError } = await supabase.storage
+    .from(oldBucket)
+    .remove([oldPath]);
+
+  if (cleanupError) {
+    console.error('Old media cleanup error:', cleanupError);
+  }
+}
+
+function openEditModal(memory, gallery) {
+  closeViewer();
+  closeEditModal();
+
+  editModal = createElement(
+    'div',
+    undefined,
+    'dashboard-edit-modal'
+  );
+
+  const box = createElement(
+    'div',
+    undefined,
+    'dashboard-edit-box'
+  );
+
+  const heading = createElement('h2', t('editTitle'));
+
+  const form = createElement('form', undefined, 'edit-form');
+
+  const titleLabel = createElement('label', t('titlePlaceholder'));
+  const titleInput = document.createElement('input');
+
+  titleInput.type = 'text';
+  titleInput.value = memory.title || '';
+  titleInput.required = true;
+  titleInput.maxLength = 200;
+
+  const descriptionLabel = createElement(
+    'label',
+    t('editDescription')
+  );
+
+  const descriptionInput = document.createElement('textarea');
+  descriptionInput.rows = 4;
+  descriptionInput.maxLength = 2000;
+  descriptionInput.value = memory.description || '';
+
+  const fileLabel = createElement('label', t('replaceMedia'));
+  const fileInput = document.createElement('input');
+
+  fileInput.type = 'file';
+  fileInput.accept = 'image/*,video/*';
+
+  const help = createElement('p', t('currentMedia'), 'edit-help');
+
+  const actions = createElement('div', undefined, 'edit-actions');
+
+  const cancelButton = createElement(
+    'button',
+    t('cancel'),
+    'edit-cancel'
+  );
+
+  cancelButton.type = 'button';
+
+  const saveButton = createElement('button', t('save'));
+  saveButton.type = 'submit';
+
+  actions.append(cancelButton, saveButton);
+
+  form.append(
+    titleLabel,
+    titleInput,
+    descriptionLabel,
+    descriptionInput,
+    fileLabel,
+    fileInput,
+    help,
+    actions
+  );
+
+  box.append(heading, form);
+  editModal.appendChild(box);
+
+  editModal.addEventListener('click', (event) => {
+    if (event.target === editModal) closeEditModal();
+  });
+
+  cancelButton.addEventListener('click', closeEditModal);
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const newTitle = titleInput.value.trim();
+    const newDescription = descriptionInput.value;
+    const newFile = fileInput.files[0] || null;
+
+    if (!newTitle) {
+      status.textContent = t('editError');
+      return;
+    }
+
+    try {
+      if (newFile) validateReplacementFile(newFile);
+
+      saveButton.disabled = true;
+      cancelButton.disabled = true;
+      fileInput.disabled = true;
+      titleInput.disabled = true;
+      descriptionInput.disabled = true;
+
+      saveButton.textContent = t('saving');
+      status.textContent = t('saving');
+
+      await replaceMemoryFile(
+        memory,
+        newFile,
+        newTitle,
+        newDescription
+      );
+
+      closeEditModal();
+
+      status.textContent = t('editSuccess');
+      await renderGallery(gallery);
+
+    } catch (error) {
+      console.error('Edit memory error:', error);
+      status.textContent = error.message || t('editError');
+
+      saveButton.disabled = false;
+      cancelButton.disabled = false;
+      fileInput.disabled = false;
+      titleInput.disabled = false;
+      descriptionInput.disabled = false;
+
+      saveButton.textContent = t('save');
+    }
+  });
+
+  document.body.appendChild(editModal);
+  editModal.classList.add('active');
+  document.body.classList.add('dashboard-modal-open');
 }
 
 async function createProfileSection() {
@@ -527,6 +1121,7 @@ async function createProfileSection() {
     t('removePhoto'),
     'remove-photo-button'
   );
+
   removePhotoButton.type = 'button';
   removePhotoButton.disabled = !currentSession.profile.avatar_url;
 
@@ -627,6 +1222,7 @@ async function createProfileSection() {
     } catch (error) {
       console.error('Profile update error:', error);
       status.textContent = error.message || t('profileError');
+
     } finally {
       saveButton.disabled = false;
       removePhotoButton.disabled = !currentSession.profile.avatar_url;
@@ -679,6 +1275,7 @@ async function createProfileSection() {
     } catch (error) {
       console.error('Remove profile photo error:', error);
       status.textContent = error.message || t('removePhotoError');
+
     } finally {
       saveButton.disabled = false;
       removePhotoButton.disabled = !currentSession.profile.avatar_url;
@@ -740,8 +1337,10 @@ function createUploadSection() {
 
     try {
       await uploadMemory(file.files[0], title.value, description.value);
+
       form.reset();
       status.textContent = t('uploadSuccess');
+
       await renderGallery(gallery);
 
     } catch (error) {
@@ -752,8 +1351,6 @@ function createUploadSection() {
       uploadButton.textContent = t('upload');
     }
   });
-
-  renderGallery(gallery);
 }
 
 // Share media link using the phone's share menu
@@ -860,97 +1457,75 @@ async function renderGallery(gallery) {
       const heading = createElement('h3', memory.title);
       const description = createElement('p', memory.description || '');
 
+      const mediaWrap = createElement(
+        'div',
+        undefined,
+        'dashboard-media-wrap'
+      );
+
       let media;
 
       if (memory.media_type === 'video') {
         media = document.createElement('video');
-        media.controls = true;
         media.preload = 'metadata';
+        media.muted = true;
+        media.playsInline = true;
+        media.controls = false;
 
-        media.addEventListener('play', () => {
-          document.querySelectorAll('.media-card video').forEach((video) => {
-            if (video !== media) video.pause();
-          });
-        });
+        const videoLabel = createElement(
+          'span',
+          `▶ ${t('video')}`,
+          'dashboard-video-label'
+        );
+
+        mediaWrap.append(media, videoLabel);
+
       } else {
         media = document.createElement('img');
-        media.alt = memory.title;
+        media.alt = memory.title || 'NiNi Couple Memory';
         media.loading = 'lazy';
+
+        mediaWrap.appendChild(media);
       }
 
       media.src = memory.media_url;
 
-      const actions = createElement('div', undefined, 'media-actions');
-
-      const editButton = createElement('button', '✏️');
-      editButton.type = 'button';
-      editButton.title = t('edit');
-      editButton.setAttribute('aria-label', t('edit'));
-
-      editButton.addEventListener('click', async () => {
-        const newTitle = prompt(t('editTitle'), memory.title || '');
-        if (newTitle === null) return;
-
-        if (!newTitle.trim()) {
-          status.textContent = t('editError');
-          return;
-        }
-
-        const newDescription = prompt(
-          t('editDescription'),
-          memory.description || ''
-        );
-
-        if (newDescription === null) return;
-
-        editButton.disabled = true;
-        status.textContent = t('saving');
-
-        try {
-          await updateMemory(
-            memory.id,
-            newTitle.trim(),
-            newDescription
-          );
-
-          status.textContent = t('editSuccess');
-          await renderGallery(gallery);
-
-        } catch (error) {
-          console.error('Edit memory error:', error);
-          status.textContent = error.message || t('editError');
-          editButton.disabled = false;
-        }
+      mediaWrap.addEventListener('click', () => {
+        openViewer(memory);
       });
 
-      const shareButton = createElement('button', '↗');
-      shareButton.type = 'button';
-      shareButton.title = t('share');
-      shareButton.setAttribute('aria-label', t('share'));
+      const actions = createElement('div', undefined, 'media-actions');
+
+      const editButton = createIconButton('edit', t('edit'));
+
+      editButton.addEventListener('click', () => {
+        openEditModal(memory, gallery);
+      });
+
+      const shareButton = createIconButton('share', t('share'));
 
       shareButton.addEventListener('click', async () => {
         shareButton.disabled = true;
 
         try {
           await shareMemory(memory);
+
         } catch (error) {
           if (error.name !== 'AbortError') {
             console.error('Share memory error:', error);
             status.textContent = error.message || t('shareError');
           }
+
         } finally {
           shareButton.disabled = false;
         }
       });
 
-      const deleteButton = createElement(
-        'button',
-        '🗑️',
+      const deleteButton = createIconButton(
+        'delete',
+        t('delete'),
         'delete-icon'
       );
-      deleteButton.type = 'button';
-      deleteButton.title = t('delete');
-      deleteButton.setAttribute('aria-label', t('delete'));
 
       deleteButton.addEventListener('click', async () => {
         if (!confirm(t('confirmDelete'))) return;
@@ -959,6 +1534,7 @@ async function renderGallery(gallery) {
 
         try {
           await deleteMemory(memory);
+
           status.textContent = t('deleteSuccess');
           await renderGallery(gallery);
 
@@ -978,7 +1554,7 @@ async function renderGallery(gallery) {
 
       card.append(
         heading,
-        media,
+        mediaWrap,
         description,
         actions,
         reactionPanel
@@ -989,6 +1565,7 @@ async function renderGallery(gallery) {
 
   } catch (error) {
     console.error('Gallery loading error:', error);
+
     gallery.replaceChildren();
     gallery.appendChild(createElement('p', t('galleryError')));
     status.textContent = error.message || t('galleryError');
@@ -1039,6 +1616,10 @@ async function loadDashboard() {
 
     await createProfileSection();
     createUploadSection();
+
+    // Initial gallery load happens once.
+    await renderGallery(galleryElement);
+
     applyLanguage();
 
   } catch (error) {
@@ -1046,6 +1627,16 @@ async function loadDashboard() {
     status.textContent = error.message || t('loadError');
   }
 }
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    if (editModal?.classList.contains('active')) {
+      closeEditModal();
+    } else {
+      closeViewer();
+    }
+  }
+});
 
 if (languageSelector) {
   languageSelector.value = currentLanguage;
@@ -1070,14 +1661,16 @@ if (backButton) {
   });
 }
 
-logoutButton.addEventListener('click', async () => {
-  try {
-    await signOut();
-    window.location.replace('./login.html');
+if (logoutButton) {
+  logoutButton.addEventListener('click', async () => {
+    try {
+      await signOut();
+      window.location.replace('./login.html');
 
-  } catch (error) {
-    status.textContent = t('logoutError');
-  }
-});
+    } catch (error) {
+      status.textContent = t('logoutError');
+    }
+  });
+}
 
 loadDashboard();
