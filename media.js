@@ -1,5 +1,16 @@
-
 import { supabase } from './supabase.js';
+
+// Anonymous visitor key
+function getVisitorKey() {
+  let key = localStorage.getItem('nini_anonymous_visitor_key');
+
+  if (!key) {
+    key = crypto.randomUUID();
+    localStorage.setItem('nini_anonymous_visitor_key', key);
+  }
+
+  return key;
+}
 
 // Upload photo or video
 export async function uploadMemory(file, title, description = '') {
@@ -36,9 +47,7 @@ export async function uploadMemory(file, title, description = '') {
       upsert: false
     });
 
-  if (uploadError) {
-    throw uploadError;
-  }
+  if (uploadError) throw uploadError;
 
   const { data, error: insertError } = await supabase
     .from('memories')
@@ -66,9 +75,7 @@ export async function getMemories() {
     .select('*')
     .order('created_at', { ascending: false });
 
-  if (error) {
-    throw error;
-  }
+  if (error) throw error;
 
   return data.map((memory) => {
     const bucket = memory.media_type === 'video'
@@ -86,6 +93,23 @@ export async function getMemories() {
   });
 }
 
+// Edit memory title and description
+export async function updateMemory(memoryId, title, description = '') {
+  const { data, error } = await supabase
+    .from('memories')
+    .update({
+      title: title.trim(),
+      description: description.trim() || null
+    })
+    .eq('id', memoryId)
+    .select()
+    .single();
+
+  if (error) throw error;
+
+  return data;
+}
+
 // Delete a photo or video
 export async function deleteMemory(memory) {
   const bucket = memory.media_type === 'video'
@@ -97,17 +121,49 @@ export async function deleteMemory(memory) {
     .delete()
     .eq('id', memory.id);
 
-  if (deleteError) {
-    throw deleteError;
-  }
+  if (deleteError) throw deleteError;
 
   const { error: storageError } = await supabase.storage
     .from(bucket)
     .remove([memory.file_path]);
 
-  if (storageError) {
-    throw storageError;
-  }
+  if (storageError) throw storageError;
 
   return true;
+}
+
+// Save or change an anonymous reaction
+export async function setMemoryReaction(memoryId, reactionType) {
+  const { error } = await supabase.rpc('set_memory_reaction', {
+    p_memory_id: memoryId,
+    p_visitor_key: getVisitorKey(),
+    p_reaction_type: reactionType
+  });
+
+  if (error) throw error;
+
+  return true;
+}
+
+// Get reaction types for one public memory (no counts)
+export async function getMemoryReactionTypes(memoryId) {
+  const { data, error } = await supabase.rpc(
+    'get_memory_reaction_types',
+    { p_memory_id: memoryId }
+  );
+
+  if (error) throw error;
+
+  return data || [];
+}
+
+// Get private reaction totals, separately for every memory
+export async function getPrivateMemoryReactionTotals() {
+  const { data, error } = await supabase.rpc(
+    'get_private_memory_reaction_totals'
+  );
+
+  if (error) throw error;
+
+  return data || [];
 }
