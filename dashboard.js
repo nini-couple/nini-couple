@@ -1,4 +1,3 @@
-
 import { supabase } from './supabase.js';
 import { getCurrentProfile, signOut } from './auth.js';
 import {
@@ -491,19 +490,40 @@ style.textContent = `
     overflow-wrap: anywhere;
   }
 
+  /* Centered luxury gold-and-black circular close button */
   .dashboard-viewer-close {
     position: absolute;
-    top: -12px;
+    top: -14px;
     right: 0;
     z-index: 2;
-    width: 42px;
-    height: 42px;
-    border: 1px solid #c6a96b;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-sizing: border-box;
+    border: 2px solid #d6b56d;
     border-radius: 50%;
-    background: #111;
+    background: radial-gradient(
+      circle,
+      #090909 0 68%,
+      #c6a96b 70% 100%
+    );
     color: #f0dca8;
-    font-size: 26px;
+    font-family: Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1;
+    text-align: center;
     cursor: pointer;
+    box-shadow: 0 3px 12px #0009;
+  }
+
+  .dashboard-viewer-close:active {
+    transform: scale(.94);
   }
 
   .dashboard-edit-box {
@@ -587,6 +607,15 @@ style.textContent = `
     .dashboard-edit-box {
       padding: 17px;
     }
+
+    .dashboard-viewer-inner {
+      width: 100%;
+    }
+
+    .dashboard-viewer-close {
+      top: -12px;
+      right: 0;
+    }
   }
 `;
 
@@ -610,6 +639,21 @@ function applyLanguage() {
   const role = currentSession?.profile?.role || 'owner';
 
   document.documentElement.lang = currentLanguage;
+
+  // Show flags together with language names.
+  if (languageSelector) {
+    const languageNames = {
+      en: '🇬🇧 English',
+      ne: '🇳🇵 नेपाली',
+      hi: '🇮🇳 हिन्दी'
+    };
+
+    Array.from(languageSelector.options).forEach((option) => {
+      if (languageNames[option.value]) {
+        option.textContent = languageNames[option.value];
+      }
+    });
+  }
 
   if (dashboardTitle) {
     dashboardTitle.textContent = `NiNi Couple — ${t(role)}`;
@@ -897,8 +941,7 @@ async function replaceMemoryFile(memory, file, title, description) {
     throw updateError;
   }
 
-  // The database now points to the new file.
-  // Remove the old file only after the update succeeds.
+  // Remove the old file only after the database update succeeds.
   const { error: cleanupError } = await supabase.storage
     .from(oldBucket)
     .remove([oldPath]);
