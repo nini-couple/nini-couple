@@ -13,9 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -25,9 +23,7 @@
       font-family: 'DM Sans', sans-serif;
     }
 
-    button, select {
-      font: inherit;
-    }
+    button, select { font: inherit; }
 
     .topbar {
       position: sticky;
@@ -170,9 +166,7 @@
       pointer-events: none;
     }
 
-    .memory-info {
-      padding: 16px 16px 8px;
-    }
+    .memory-info { padding: 16px 16px 8px; }
 
     .memory-info h3 {
       margin: 0 0 7px;
@@ -197,48 +191,51 @@
       font-size: 11px;
     }
 
-    /* Anonymous reactions */
+    /* Anonymous reaction controls */
 
     .reaction-area {
       position: relative;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 9px;
-      min-height: 49px;
+      gap: 5px;
+      min-height: 43px;
       padding: 8px 14px 13px;
     }
 
     .reaction-love {
-      min-width: 43px;
-      min-height: 36px;
-      padding: 5px 11px;
-      border: 1px solid rgba(212,175,55,.35);
-      border-radius: 25px;
-      color: #f5d98e;
-      background: #1a1812;
-      font-size: 19px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      min-height: 32px;
+      padding: 2px;
+      border: 0;
+      border-radius: 0;
+      color: inherit;
+      background: transparent;
+      font-size: 22px;
       cursor: pointer;
-      touch-action: manipulation;
+      touch-action: none;
       user-select: none;
       -webkit-user-select: none;
     }
 
     .reaction-love:active {
-      transform: scale(.94);
-      background: #302719;
+      transform: scale(.90);
+      background: transparent;
     }
 
-    .reaction-hint {
-      color: #8e8779;
-      font-size: 10px;
+    .reaction-love:disabled {
+      opacity: .55;
+      cursor: wait;
     }
 
     .reaction-icons {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 0;
       margin-left: auto;
     }
 
@@ -246,12 +243,18 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 27px;
-      height: 27px;
-      border-radius: 50%;
-      background: #211e17;
-      font-size: 15px;
+      width: auto;
+      height: auto;
+      margin-left: -4px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      font-size: 17px;
+      line-height: 1.4;
     }
+
+    .reaction-icon:first-child { margin-left: 0; }
 
     .reaction-picker {
       position: absolute;
@@ -268,9 +271,7 @@
       box-shadow: 0 8px 25px rgba(0,0,0,.65);
     }
 
-    .reaction-picker.active {
-      display: flex;
-    }
+    .reaction-picker.active { display: flex; }
 
     .reaction-option {
       display: flex;
@@ -291,13 +292,8 @@
       background: #39301d;
     }
 
-    .reaction-option span:first-child {
-      font-size: 21px;
-    }
-
-    .reaction-option small {
-      font-size: 9px;
-    }
+    .reaction-option span:first-child { font-size: 21px; }
+    .reaction-option small { font-size: 9px; }
 
     .reaction-status {
       width: 100%;
@@ -312,9 +308,7 @@
       font-size: 15px;
     }
 
-    .message.error {
-      color: #e5a0a0;
-    }
+    .message.error { color: #e5a0a0; }
 
     .footer {
       padding: 25px 15px;
@@ -337,9 +331,7 @@
       background: rgba(0,0,0,.95);
     }
 
-    .viewer.active {
-      display: flex;
-    }
+    .viewer.active { display: flex; }
 
     .viewer-content {
       position: relative;
@@ -369,9 +361,7 @@
       margin: 8px auto 0;
     }
 
-    .viewer-content .reaction-icons {
-      margin-left: 0;
-    }
+    .viewer-content .reaction-icons { margin-left: 0; }
 
     .close-viewer {
       position: sticky;
@@ -389,61 +379,29 @@
     }
 
     @media (max-width: 600px) {
-      .topbar {
-        padding: 12px 4%;
-      }
+      .topbar { padding: 12px 4%; }
+      .brand { font-size: 22px; }
+      .top-actions { gap: 6px; }
 
-      .brand {
-        font-size: 22px;
-      }
-
-      .top-actions {
-        gap: 6px;
-      }
-
-      .back-btn,
-      .language {
+      .back-btn, .language {
         padding: 8px 9px;
         font-size: 12px;
       }
 
-      .language {
-        max-width: 112px;
-      }
-
-      .hero {
-        padding-top: 48px;
-      }
-
-      .gallery-container {
-        width: 92%;
-      }
+      .language { max-width: 112px; }
+      .hero { padding-top: 48px; }
+      .gallery-container { width: 92%; }
 
       .gallery-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
       }
 
-      .memory-info {
-        padding: 11px 11px 6px;
-      }
+      .memory-info { padding: 11px 11px 6px; }
+      .memory-info h3 { font-size: 19px; }
+      .memory-info p { font-size: 12px; }
 
-      .memory-info h3 {
-        font-size: 19px;
-      }
-
-      .memory-info p {
-        font-size: 12px;
-      }
-
-      .reaction-area {
-        gap: 5px;
-        padding: 7px 8px 10px;
-      }
-
-      .reaction-hint {
-        font-size: 9px;
-      }
+      .reaction-area { padding: 7px 8px 10px; }
 
       .reaction-picker {
         left: 3px;
@@ -451,27 +409,14 @@
         padding: 6px;
       }
 
-      .reaction-option {
-        min-width: 35px;
-      }
-
-      .reaction-option span:first-child {
-        font-size: 19px;
-      }
-
-      .reaction-option small {
-        font-size: 8px;
-      }
+      .reaction-option { min-width: 35px; }
+      .reaction-option span:first-child { font-size: 19px; }
+      .reaction-option small { font-size: 8px; }
     }
 
     @media (max-width: 350px) {
-      .gallery-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .brand {
-        font-size: 19px;
-      }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .brand { font-size: 19px; }
     }
   </style>
 </head>
@@ -507,7 +452,6 @@
     © 2026 NiNi Couple ♡ Forever Together
   </footer>
 
-  <!-- Full-screen media viewer -->
   <div class="viewer" id="mediaViewer">
     <div class="viewer-content">
       <button class="close-viewer" id="closeViewer" aria-label="Close">×</button>
@@ -546,7 +490,6 @@
         noVideo: 'No videos uploaded yet.',
         error: 'Unable to load memories. Please try again later.',
         back: '← Back',
-        hold: 'Hold for more reactions',
         reactionError: 'Reaction could not be saved. Try again.',
         reactionNames: {
           love: 'Love',
@@ -570,7 +513,6 @@
         noVideo: 'अहिलेसम्म कुनै भिडियो अपलोड गरिएको छैन।',
         error: 'सम्झनाहरू लोड गर्न सकिएन। पछि फेरि प्रयास गर्नुहोस्।',
         back: '← पछाडि',
-        hold: 'थप Reaction का लागि थिचिराख्नुहोस्',
         reactionError: 'Reaction सुरक्षित भएन। फेरि प्रयास गर्नुहोस्।',
         reactionNames: {
           love: 'माया',
@@ -594,7 +536,6 @@
         noVideo: 'अभी तक कोई वीडियो अपलोड नहीं किया गया है।',
         error: 'यादें लोड नहीं हो सकीं। कृपया बाद में फिर प्रयास करें।',
         back: '← वापस',
-        hold: 'अन्य प्रतिक्रियाओं के लिए दबाकर रखें',
         reactionError: 'Reaction सुरक्षित नहीं हुई। फिर प्रयास करें।',
         reactionNames: {
           love: 'प्यार',
@@ -661,16 +602,19 @@
         message.textContent = t.error;
       }
 
-      document.querySelectorAll('.reaction-hint').forEach(el => {
-        el.textContent = t.hold;
-      });
-
       document.querySelectorAll('.reaction-option').forEach(button => {
         const type = button.dataset.reaction;
         const name = t.reactionNames[type];
         const small = button.querySelector('small');
 
         if (small) small.textContent = name;
+      });
+
+      document.querySelectorAll('.reaction-icon').forEach(icon => {
+        const type = icon.dataset.reaction;
+        if (type) {
+          icon.setAttribute('aria-label', t.reactionNames[type]);
+        }
       });
     }
 
@@ -720,6 +664,7 @@
         types.forEach(type => {
           const icon = document.createElement('span');
           icon.className = 'reaction-icon';
+          icon.dataset.reaction = type;
           icon.textContent = reactionMeta[type];
           icon.setAttribute(
             'aria-label',
@@ -736,11 +681,11 @@
       const status = controls.querySelector('.reaction-status');
       const loveButton = controls.querySelector('.reaction-love');
 
+      if (loveButton.disabled) return;
+
       loveButton.disabled = true;
 
-      if (status) {
-        status.textContent = '';
-      }
+      if (status) status.textContent = '';
 
       try {
         await setMemoryReaction(memory.id, type);
@@ -769,11 +714,7 @@
       loveButton.type = 'button';
       loveButton.textContent = '❤️';
       loveButton.setAttribute('aria-label', 'Love reaction');
-      loveButton.title = translations[currentLanguage].hold;
-
-      const hint = document.createElement('span');
-      hint.className = 'reaction-hint';
-      hint.textContent = translations[currentLanguage].hold;
+      loveButton.title = 'Love';
 
       const icons = document.createElement('div');
       icons.className = 'reaction-icons';
@@ -816,6 +757,7 @@
 
       let holdTimer = null;
       let longPressTriggered = false;
+      let activePointerId = null;
 
       function clearHoldTimer() {
         if (holdTimer) {
@@ -828,19 +770,30 @@
         if (event.button !== undefined && event.button !== 0) return;
 
         longPressTriggered = false;
+        activePointerId = event.pointerId;
         clearHoldTimer();
 
         holdTimer = setTimeout(() => {
+          holdTimer = null;
           longPressTriggered = true;
           picker.classList.add('active');
         }, 2000);
       });
 
-      loveButton.addEventListener('pointerup', clearHoldTimer);
-      loveButton.addEventListener('pointerleave', clearHoldTimer);
+      loveButton.addEventListener('pointerup', event => {
+        if (activePointerId !== event.pointerId) return;
+        clearHoldTimer();
+        activePointerId = null;
+      });
+
+      loveButton.addEventListener('pointerleave', () => {
+        clearHoldTimer();
+        activePointerId = null;
+      });
 
       loveButton.addEventListener('pointercancel', () => {
         clearHoldTimer();
+        activePointerId = null;
         longPressTriggered = false;
       });
 
@@ -868,7 +821,6 @@
       });
 
       area.appendChild(loveButton);
-      area.appendChild(hint);
       area.appendChild(icons);
       area.appendChild(picker);
       area.appendChild(status);
@@ -1045,15 +997,11 @@
     document.getElementById('closeViewer').addEventListener('click', closeViewer);
 
     viewer.addEventListener('click', event => {
-      if (event.target === viewer) {
-        closeViewer();
-      }
+      if (event.target === viewer) closeViewer();
     });
 
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') {
-        closeViewer();
-      }
+      if (event.key === 'Escape') closeViewer();
     });
 
     updatePageLanguage();
