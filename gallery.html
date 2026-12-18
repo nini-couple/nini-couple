@@ -122,10 +122,12 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 22px;
+      overflow: visible;
     }
 
     .memory-card {
-      overflow: hidden;
+      position: relative;
+      overflow: visible;
       border: 1px solid rgba(212,175,55,.25);
       border-radius: 13px;
       background: #121212;
@@ -135,6 +137,7 @@
     .memory-card:hover {
       transform: translateY(-4px);
       border-color: #c9a957;
+      z-index: 2;
     }
 
     .media-wrap {
@@ -142,6 +145,7 @@
       width: 100%;
       aspect-ratio: 4 / 3;
       overflow: hidden;
+      border-radius: 12px 12px 0 0;
       background: #080808;
       cursor: pointer;
     }
@@ -191,38 +195,44 @@
       font-size: 11px;
     }
 
-    /* Anonymous reaction controls */
+    /* Reaction controls */
 
     .reaction-area {
       position: relative;
+      z-index: 3;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 5px;
-      min-height: 43px;
+      min-height: 48px;
       padding: 8px 14px 13px;
+      overflow: visible;
     }
 
     .reaction-love {
+      order: 2;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 32px;
-      min-height: 32px;
-      padding: 2px;
+      width: 34px;
+      height: 34px;
+      margin-left: auto;
+      padding: 0;
       border: 0;
-      border-radius: 0;
-      color: inherit;
+      border-radius: 50%;
+      color: #e8d6a5;
       background: transparent;
-      font-size: 22px;
+      font-size: 27px;
+      line-height: 1;
       cursor: pointer;
-      touch-action: none;
+      touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .reaction-love:active {
-      transform: scale(.90);
+      transform: scale(.88);
       background: transparent;
     }
 
@@ -232,11 +242,14 @@
     }
 
     .reaction-icons {
+      order: 1;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 0;
-      margin-left: auto;
+      margin-right: auto;
+      min-width: 0;
+      max-width: calc(100% - 45px);
     }
 
     .reaction-icon {
@@ -245,7 +258,7 @@
       justify-content: center;
       width: auto;
       height: auto;
-      margin-left: -4px;
+      margin-left: -3px;
       padding: 0;
       border: 0;
       border-radius: 0;
@@ -258,17 +271,20 @@
 
     .reaction-picker {
       position: absolute;
-      left: 10px;
-      bottom: calc(100% - 3px);
-      z-index: 30;
+      right: 0;
+      bottom: calc(100% - 2px);
+      z-index: 100;
       display: none;
       align-items: center;
-      gap: 5px;
-      padding: 9px;
+      justify-content: center;
+      gap: 4px;
+      width: max-content;
+      max-width: calc(100vw - 24px);
+      padding: 8px;
       border: 1px solid rgba(214,182,107,.55);
       border-radius: 30px;
       background: #171510;
-      box-shadow: 0 8px 25px rgba(0,0,0,.65);
+      box-shadow: 0 8px 25px rgba(0,0,0,.75);
     }
 
     .reaction-picker.active { display: flex; }
@@ -277,14 +293,16 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 2px;
-      min-width: 42px;
-      padding: 6px 4px;
+      min-width: 39px;
+      padding: 6px 3px;
       border: 0;
       border-radius: 12px;
       color: #e8d6a5;
       background: transparent;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .reaction-option:hover,
@@ -296,6 +314,7 @@
     .reaction-option small { font-size: 9px; }
 
     .reaction-status {
+      order: 3;
       width: 100%;
       color: #d7b86e;
       font-size: 10px;
@@ -338,6 +357,7 @@
       width: min(100%, 950px);
       max-height: 90vh;
       overflow-y: auto;
+      overflow-x: hidden;
       text-align: center;
     }
 
@@ -357,17 +377,30 @@
     }
 
     .viewer-content .reaction-area {
-      justify-content: center;
+      justify-content: space-between;
+      width: min(100%, 350px);
       margin: 8px auto 0;
     }
 
-    .viewer-content .reaction-icons { margin-left: 0; }
+    .viewer-content .reaction-icons {
+      margin-right: auto;
+      margin-left: 0;
+    }
+
+    .viewer-content .reaction-love {
+      margin-left: auto;
+    }
+
+    .viewer-content .reaction-picker {
+      right: 0;
+      max-width: calc(100vw - 40px);
+    }
 
     .close-viewer {
       position: sticky;
       top: 0;
       float: right;
-      z-index: 5;
+      z-index: 105;
       width: 36px;
       height: 36px;
       border: 1px solid #c9a957;
@@ -404,7 +437,7 @@
       .reaction-area { padding: 7px 8px 10px; }
 
       .reaction-picker {
-        left: 3px;
+        right: 0;
         gap: 1px;
         padding: 6px;
       }
@@ -665,7 +698,7 @@
           const icon = document.createElement('span');
           icon.className = 'reaction-icon';
           icon.dataset.reaction = type;
-          icon.textContent = reactionMeta[type];
+          icon.textContent = type === 'love' ? '♡' : reactionMeta[type];
           icon.setAttribute(
             'aria-label',
             translations[currentLanguage].reactionNames[type]
@@ -709,19 +742,50 @@
       const area = document.createElement('div');
       area.className = 'reaction-area';
 
-      const loveButton = document.createElement('button');
-      loveButton.className = 'reaction-love';
-      loveButton.type = 'button';
-      loveButton.textContent = '❤️';
-      loveButton.setAttribute('aria-label', 'Love reaction');
-      loveButton.title = 'Love';
-
       const icons = document.createElement('div');
       icons.className = 'reaction-icons';
       icons.setAttribute('aria-label', 'Reaction types');
 
+      const loveButton = document.createElement('button');
+      loveButton.className = 'reaction-love';
+      loveButton.type = 'button';
+      loveButton.textContent = '♡';
+      loveButton.setAttribute('aria-label', 'Love reaction');
+      loveButton.title = 'Love';
+
       const picker = document.createElement('div');
       picker.className = 'reaction-picker';
+
+      let pickerTimer = null;
+      let holdTimer = null;
+      let longPressTriggered = false;
+      let pickerOpened = false;
+      let activePointerId = null;
+
+      function closePicker() {
+        clearTimeout(pickerTimer);
+        pickerTimer = null;
+        picker.classList.remove('active');
+        area.classList.remove('picker-open');
+      }
+
+      function openPicker() {
+        clearTimeout(pickerTimer);
+        picker.classList.add('active');
+        area.classList.add('picker-open');
+
+        pickerTimer = setTimeout(() => {
+          closePicker();
+          pickerTimer = null;
+        }, 2000);
+      }
+
+      function clearHoldTimer() {
+        if (holdTimer) {
+          clearTimeout(holdTimer);
+          holdTimer = null;
+        }
+      }
 
       Object.entries(reactionMeta).forEach(([type, emoji]) => {
         const option = document.createElement('button');
@@ -730,7 +794,7 @@
         option.dataset.reaction = type;
 
         const icon = document.createElement('span');
-        icon.textContent = emoji;
+        icon.textContent = type === 'love' ? '♡' : emoji;
 
         const name = document.createElement('small');
         name.textContent =
@@ -745,7 +809,7 @@
 
         option.addEventListener('click', async event => {
           event.stopPropagation();
-          picker.classList.remove('active');
+          closePicker();
           await saveReaction(memory, type, area);
         });
 
@@ -755,38 +819,26 @@
       const status = document.createElement('div');
       status.className = 'reaction-status';
 
-      let holdTimer = null;
-      let longPressTriggered = false;
-      let activePointerId = null;
-
-      function clearHoldTimer() {
-        if (holdTimer) {
-          clearTimeout(holdTimer);
-          holdTimer = null;
-        }
-      }
-
       loveButton.addEventListener('pointerdown', event => {
         if (event.button !== undefined && event.button !== 0) return;
 
-        longPressTriggered = false;
-        activePointerId = event.pointerId;
         clearHoldTimer();
+
+        activePointerId = event.pointerId;
+        longPressTriggered = false;
+        pickerOpened = false;
 
         holdTimer = setTimeout(() => {
           holdTimer = null;
           longPressTriggered = true;
-          picker.classList.add('active');
-        }, 2000);
+          pickerOpened = true;
+          openPicker();
+        }, 350);
       });
 
       loveButton.addEventListener('pointerup', event => {
         if (activePointerId !== event.pointerId) return;
-        clearHoldTimer();
-        activePointerId = null;
-      });
 
-      loveButton.addEventListener('pointerleave', () => {
         clearHoldTimer();
         activePointerId = null;
       });
@@ -797,17 +849,25 @@
         longPressTriggered = false;
       });
 
+      loveButton.addEventListener('pointerleave', () => {
+        clearHoldTimer();
+        activePointerId = null;
+      });
+
       loveButton.addEventListener('contextmenu', event => {
         event.preventDefault();
       });
 
-      loveButton.addEventListener('click', async () => {
-        if (longPressTriggered) {
+      loveButton.addEventListener('click', async event => {
+        event.stopPropagation();
+
+        if (longPressTriggered || pickerOpened) {
           longPressTriggered = false;
+          pickerOpened = false;
           return;
         }
 
-        picker.classList.remove('active');
+        closePicker();
         await saveReaction(memory, 'love', area);
       });
 
@@ -816,12 +876,12 @@
           !picker.contains(event.target) &&
           event.target !== loveButton
         ) {
-          picker.classList.remove('active');
+          closePicker();
         }
       });
 
-      area.appendChild(loveButton);
       area.appendChild(icons);
+      area.appendChild(loveButton);
       area.appendChild(picker);
       area.appendChild(status);
 
