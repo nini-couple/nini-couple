@@ -37,7 +37,7 @@ function applyTheme(theme) {
   document.querySelector('meta[name="theme-color"]')
     ?.setAttribute(
       'content',
-      selectedTheme === 'light' ? '#eee8dc' : '#090909'
+      selectedTheme === 'light' ? '#e9e8df' : '#090909'
     );
 
   localStorage.setItem(SETTINGS.themeKey, selectedTheme);
@@ -62,16 +62,16 @@ function createSettings() {
   const style = document.createElement('style');
 
   style.textContent = `
-    /* SETTINGS HEADER BUTTON */
+    /* SETTINGS BUTTON */
     #niniSettingsButton {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       padding: 0;
-      margin-left: 2px;
+      margin: 0 4px 0 0;
       border-radius: 8px;
       border: 1px solid rgba(214,181,109,.4);
       background: #171717;
@@ -79,6 +79,7 @@ function createSettings() {
       font-size: 19px;
       cursor: pointer;
       transition: .25s ease;
+      line-height: 1;
     }
 
     #niniSettingsButton:hover {
@@ -189,118 +190,162 @@ function createSettings() {
       line-height: 1.5;
     }
 
-    /* WARM LIGHT THEME */
+    /* =================================
+       SOFT IVORY LIGHT THEME
+    ================================= */
+
     html[data-theme="light"] body {
-      background: #eee8dc !important;
-      color: #30291f !important;
+      background: #e9e8df !important;
+      color: #343a32 !important;
     }
 
     html[data-theme="light"] header {
-      background: rgba(238,232,220,.97) !important;
-      border-color: rgba(139,106,44,.25) !important;
+      background: rgba(233,232,223,.97) !important;
+      border-color: #d1d0c3 !important;
+      box-shadow: 0 3px 15px rgba(50,55,43,.06) !important;
+    }
+
+    html[data-theme="light"] nav {
+      background: #e9e8df !important;
     }
 
     html[data-theme="light"] nav a {
-      color: #554832 !important;
+      color: #465044 !important;
     }
 
-    html[data-theme="light"] .logo,
+    html[data-theme="light"] .logo {
+      color: #7d7652 !important;
+    }
+
     html[data-theme="light"] h1,
     html[data-theme="light"] h2,
     html[data-theme="light"] h3 {
-      color: #85642f !important;
+      color: #666b4e !important;
     }
 
-    html[data-theme="light"] section,
-    html[data-theme="light"] main {
-      color: #30291f;
+    html[data-theme="light"] main,
+    html[data-theme="light"] section {
+      color: #343a32 !important;
     }
 
     html[data-theme="light"] .hero {
       background:
-        radial-gradient(ellipse at top,rgba(214,181,109,.2),transparent 65%),
-        linear-gradient(180deg,#f5efe3,#eee8dc) !important;
+        radial-gradient(
+          ellipse at top,
+          rgba(170,174,139,.22),
+          transparent 68%
+        ),
+        linear-gradient(
+          180deg,
+          #f0efe6,
+          #e9e8df
+        ) !important;
     }
 
     html[data-theme="light"] .profile-card,
     html[data-theme="light"] .journey-box,
     html[data-theme="light"] .media-card,
     html[data-theme="light"] .card {
-      background: #f7f2e8 !important;
-      color: #30291f !important;
-      border-color: rgba(139,106,44,.3) !important;
+      background: #f1f0e8 !important;
+      color: #343a32 !important;
+      border-color: #d1d2c3 !important;
+      box-shadow: 0 5px 18px rgba(50,55,43,.07) !important;
     }
 
     html[data-theme="light"] .journey {
-      background: linear-gradient(135deg,#e9dfcc,#f5efe3) !important;
+      background: linear-gradient(
+        135deg,
+        #dedfd2,
+        #f1f0e8
+      ) !important;
     }
 
     html[data-theme="light"] footer {
-      background: #e4dac8 !important;
+      background: #dcded2 !important;
+      color: #465044 !important;
     }
 
     html[data-theme="light"] p,
     html[data-theme="light"] .bio,
     html[data-theme="light"] .detail,
     html[data-theme="light"] footer p {
-      color: #665b49;
+      color: #626b5c !important;
     }
 
     html[data-theme="light"] .detail strong {
-      color: #85642f;
+      color: #81764c !important;
     }
 
     html[data-theme="light"] .language-select,
     html[data-theme="light"] .back-btn,
     html[data-theme="light"] .menu-btn {
-      background: #f7f2e8 !important;
-      color: #85642f !important;
-      border-color: rgba(139,106,44,.35) !important;
-    }
-
-    html[data-theme="light"] nav {
-      background: #eee8dc !important;
+      background: #f1f0e8 !important;
+      color: #626b50 !important;
+      border-color: #c9cbb9 !important;
     }
 
     html[data-theme="light"] .toolbar {
-      background: #e8dfd0 !important;
+      background: #dedfd3 !important;
+      color: #343a32 !important;
     }
 
+    html[data-theme="light"] button {
+      border-color: #c9cbb9;
+    }
+
+    html[data-theme="light"] input,
+    html[data-theme="light"] textarea,
+    html[data-theme="light"] select {
+      background-color: #f5f4ed;
+      color: #343a32;
+      border-color: #c9cbb9;
+    }
+
+    /* SETTINGS BUTTON - LIGHT */
     html[data-theme="light"] #niniSettingsButton {
-      background: #f7f2e8;
-      color: #85642f;
-      border-color: rgba(139,106,44,.45);
+      background: #f1f0e8;
+      color: #77764f;
+      border-color: #c9cbb9;
     }
 
+    html[data-theme="light"] #niniSettingsButton:hover {
+      background: #dedfd2;
+    }
+
+    /* SETTINGS PANEL - LIGHT */
     html[data-theme="light"] #niniSettingsPanel {
-      background: #f7f2e8;
-      color: #30291f;
-      border-color: #c5a66b;
-      box-shadow: 0 12px 35px rgba(70,50,20,.2);
+      background: #f1f0e8;
+      color: #343a32;
+      border-color: #b8b994;
+      box-shadow: 0 12px 35px rgba(50,55,43,.18);
+    }
+
+    html[data-theme="light"] .nini-settings-heading {
+      border-bottom-color: #d5d5c7;
     }
 
     html[data-theme="light"] .nini-settings-heading h3 {
-      color: #85642f !important;
+      color: #666b4e !important;
     }
 
     html[data-theme="light"] #niniSettingsClose {
-      background: #e9dfcc;
-      color: #85642f;
-      border-color: #c5a66b;
+      background: #dedfd2;
+      color: #626b50;
+      border-color: #c9cbb9;
     }
 
     html[data-theme="light"] #niniSettingsPanel label {
-      color: #85642f;
+      color: #73764f;
     }
 
     html[data-theme="light"] #niniSettingsPanel select {
-      background: #eee8dc;
-      color: #30291f;
-      border-color: #c5a66b;
+      background: #e9e8df;
+      color: #343a32;
+      border-color: #c5c7b5;
     }
 
     html[data-theme="light"] .nini-settings-note {
-      color: #756a58;
+      color: #747969;
     }
 
     @media(max-width:430px) {
@@ -308,11 +353,10 @@ function createSettings() {
         width: 34px;
         height: 34px;
         font-size: 17px;
+        margin-right: 3px;
       }
 
       #niniSettingsPanel {
-        top: 78px;
-        right: 8px;
         width: min(280px, calc(100vw - 16px));
       }
     }
@@ -320,6 +364,7 @@ function createSettings() {
 
   document.head.appendChild(style);
 
+  /* SETTINGS BUTTON */
   const button = document.createElement('button');
   button.id = 'niniSettingsButton';
   button.type = 'button';
@@ -327,6 +372,7 @@ function createSettings() {
   button.setAttribute('aria-label', 'Open Settings');
   button.setAttribute('aria-expanded', 'false');
 
+  /* SETTINGS PANEL */
   const panel = document.createElement('div');
   panel.id = 'niniSettingsPanel';
 
@@ -353,7 +399,7 @@ function createSettings() {
 
     <select id="niniSettingsTheme">
       <option value="dark">🌙 Dark Mode</option>
-      <option value="light">☀️ Warm Light Mode</option>
+      <option value="light">☀️ Soft Light Mode</option>
     </select>
 
     <p class="nini-settings-note">
@@ -361,13 +407,13 @@ function createSettings() {
     </p>
   `;
 
-  // Menu icon को छेउमा Settings राख्ने
+  /* PLACE SETTINGS BEFORE MENU */
   const menuButton =
     document.getElementById('menuBtn') ||
     document.querySelector('.menu-btn');
 
   if (menuButton && menuButton.parentNode) {
-    menuButton.insertAdjacentElement('afterend', button);
+    menuButton.insertAdjacentElement('beforebegin', button);
   } else {
     const headerTools = document.querySelector('.header-tools');
 
@@ -398,17 +444,19 @@ function createSettings() {
   languageControl.value = getSavedLanguage();
   themeControl.value = getSavedTheme();
 
+  /* CLOSE PANEL */
   function closeSettings() {
     panel.classList.remove('open');
     button.setAttribute('aria-expanded', 'false');
   }
 
+  /* OPEN PANEL */
   function openSettings() {
     const rect = button.getBoundingClientRect();
 
-    panel.style.top = Math.min(
-      rect.bottom + 8,
-      window.innerHeight - 260
+    panel.style.top = Math.max(
+      8,
+      Math.min(rect.bottom + 8, window.innerHeight - 260)
     ) + 'px';
 
     panel.style.right = Math.max(
@@ -420,7 +468,10 @@ function createSettings() {
     button.setAttribute('aria-expanded', 'true');
   }
 
-  button.addEventListener('click', () => {
+  /* SETTINGS BUTTON CLICK */
+  button.addEventListener('click', event => {
+    event.stopPropagation();
+
     if (panel.classList.contains('open')) {
       closeSettings();
     } else {
@@ -428,8 +479,24 @@ function createSettings() {
     }
   });
 
-  closeButton.addEventListener('click', closeSettings);
+  /* CLOSE BUTTON */
+  closeButton.addEventListener('click', event => {
+    event.stopPropagation();
+    closeSettings();
+  });
 
+  /* OUTSIDE CLICK AUTO CLOSE */
+  document.addEventListener('click', event => {
+    const clickedInsideSettings =
+      panel.contains(event.target) ||
+      button.contains(event.target);
+
+    if (!clickedInsideSettings) {
+      closeSettings();
+    }
+  });
+
+  /* LANGUAGE CHANGE */
   languageControl.addEventListener('change', () => {
     const language = languageControl.value;
 
@@ -451,25 +518,33 @@ function createSettings() {
     }
   });
 
+  /* THEME CHANGE */
   themeControl.addEventListener('change', () => {
     applyTheme(themeControl.value);
   });
 
+  /* ESCAPE KEY CLOSE */
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       closeSettings();
     }
   });
+
+  /* CLOSE IF WINDOW RESIZES */
+  window.addEventListener('resize', closeSettings);
 }
 
+/* APPLY SAVED THEME */
 applyTheme(getSavedTheme());
 
+/* CREATE SETTINGS AFTER PAGE LOAD */
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', createSettings);
 } else {
   createSettings();
 }
 
+/* GLOBAL SETTINGS ACCESS */
 window.NiNiSettings = {
   getLanguage: getSavedLanguage,
   saveLanguage: savePageLanguage,
