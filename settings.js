@@ -1,8 +1,9 @@
 
 const SETTINGS = {
   homeLanguageKey: 'nini-home-language',
-  themeKey: 'nini-theme',
-  pageLanguagePrefix: 'nini-page-language-'
+  homeThemeKey: 'nini-theme',
+  pageLanguagePrefix: 'nini-page-language-',
+  pageThemePrefix: 'nini-page-theme-'
 };
 
 const supportedLanguages = ['en', 'ne', 'hi'];
@@ -13,6 +14,27 @@ const pageName = (() => {
 })();
 
 const isHomePage = pageName === 'index';
+
+/* REMOVE PAGE OVERRIDES */
+function clearAllPageOverrides() {
+  const keysToRemove = [];
+
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+
+    if (
+      key &&
+      (
+        key.startsWith(SETTINGS.pageLanguagePrefix) ||
+        key.startsWith(SETTINGS.pageThemePrefix)
+      )
+    ) {
+      keysToRemove.push(key);
+    }
+  }
+
+  keysToRemove.forEach(key => localStorage.removeItem(key));
+}
 
 /* LANGUAGE */
 function getSavedLanguage() {
@@ -30,6 +52,7 @@ function savePageLanguage(language) {
 
   if (isHomePage) {
     localStorage.setItem(SETTINGS.homeLanguageKey, language);
+    clearAllPageOverrides();
   } else {
     localStorage.setItem(
       SETTINGS.pageLanguagePrefix + pageName,
@@ -40,11 +63,29 @@ function savePageLanguage(language) {
 
 /* THEME */
 function getSavedTheme() {
-  return localStorage.getItem(SETTINGS.themeKey) || 'dark';
+  if (isHomePage) {
+    return localStorage.getItem(SETTINGS.homeThemeKey) || 'dark';
+  }
+
+  return localStorage.getItem(
+    SETTINGS.pageThemePrefix + pageName
+  ) || localStorage.getItem(SETTINGS.homeThemeKey) || 'dark';
 }
 
-function applyTheme(theme) {
+function applyTheme(theme, userChange = false) {
   const selectedTheme = theme === 'light' ? 'light' : 'dark';
+
+  if (userChange) {
+    if (isHomePage) {
+      localStorage.setItem(SETTINGS.homeThemeKey, selectedTheme);
+      clearAllPageOverrides();
+    } else {
+      localStorage.setItem(
+        SETTINGS.pageThemePrefix + pageName,
+        selectedTheme
+      );
+    }
+  }
 
   document.documentElement.dataset.theme = selectedTheme;
 
@@ -57,8 +98,6 @@ function applyTheme(theme) {
       'content',
       selectedTheme === 'light' ? '#e9e3d5' : '#090909'
     );
-
-  localStorage.setItem(SETTINGS.themeKey, selectedTheme);
 }
 
 /* CREATE SETTINGS */
@@ -189,7 +228,7 @@ function createSettings() {
       font-weight: 600;
     }
 
-    /* CUSTOM OPTIONS - NO NATIVE SELECT */
+    /* CUSTOM OPTIONS */
     .nini-option-list {
       display: grid;
       gap: 7px;
@@ -244,10 +283,7 @@ function createSettings() {
       line-height: 1.5;
     }
 
-    /* ==================================
-       CHAMPAGNE LIGHT THEME
-    ================================== */
-
+    /* CHAMPAGNE LIGHT THEME */
     html[data-theme="light"] body {
       background: #e9e3d5 !important;
       color: #40382d !important;
@@ -300,11 +336,7 @@ function createSettings() {
     }
 
     html[data-theme="light"] .journey {
-      background: linear-gradient(
-        135deg,
-        #ded2b9,
-        #f0eadd
-      ) !important;
+      background: linear-gradient(135deg,#ded2b9,#f0eadd) !important;
     }
 
     html[data-theme="light"] footer {
@@ -340,7 +372,6 @@ function createSettings() {
       border-color: #cdbb98 !important;
     }
 
-    /* Preserve readability over homepage photo */
     html[data-theme="light"] .hero h1,
     html[data-theme="light"] .hero h2,
     html[data-theme="light"] .hero p {
@@ -348,14 +379,12 @@ function createSettings() {
       text-shadow: 0 2px 8px rgba(0,0,0,.65) !important;
     }
 
-    /* SETTINGS BUTTON - LIGHT */
     html[data-theme="light"] #niniSettingsButton {
       background: #f0eadd;
       color: #806541;
       border-color: #cdbb98;
     }
 
-    /* SETTINGS PANEL - LIGHT */
     html[data-theme="light"] #niniSettingsPanel {
       background: #f0eadd;
       color: #40382d;
@@ -455,12 +484,10 @@ function createSettings() {
         <span>🇬🇧 English</span>
         <span class="nini-option-check">✓</span>
       </button>
-
       <button class="nini-option" type="button" data-language="ne">
         <span>🇳🇵 नेपाली</span>
         <span class="nini-option-check">✓</span>
       </button>
-
       <button class="nini-option" type="button" data-language="hi">
         <span>🇮🇳 हिन्दी</span>
         <span class="nini-option-check">✓</span>
@@ -476,7 +503,6 @@ function createSettings() {
         <span>🌙 Dark Mode</span>
         <span class="nini-option-check">✓</span>
       </button>
-
       <button class="nini-option" type="button" data-theme-choice="light">
         <span>✨ Champagne Light</span>
         <span class="nini-option-check">✓</span>
@@ -498,7 +524,6 @@ function createSettings() {
     group.id = 'niniHeaderControls';
 
     menuButton.parentNode.insertBefore(group, menuButton);
-
     group.appendChild(button);
     group.appendChild(menuButton);
   } else {
@@ -524,7 +549,7 @@ function createSettings() {
 
   const closeButton = panel.querySelector('#niniSettingsClose');
 
-  /* UPDATE SELECTED OPTION DISPLAY */
+  /* OPTION DISPLAY */
   function updateLanguageOptions(language) {
     panel.querySelectorAll('[data-language]').forEach(option => {
       const active = option.dataset.language === language;
@@ -550,9 +575,9 @@ function createSettings() {
     button.setAttribute('aria-expanded', 'false');
   }
 
-  /* OPEN PANEL DIRECTLY UNDER ICON GROUP */
+  /* OPEN PANEL */
   function openSettings() {
-    const rect = button.parentElement.getBoundingClientRect();
+    const rect = button.getBoundingClientRect();
 
     panel.classList.add('open');
 
@@ -561,12 +586,18 @@ function createSettings() {
 
     const right = Math.max(
       12,
-      Math.min(window.innerWidth - rect.right, window.innerWidth - panelWidth - 12)
+      Math.min(
+        window.innerWidth - rect.right,
+        window.innerWidth - panelWidth - 12
+      )
     );
 
     const top = Math.max(
       8,
-      Math.min(rect.bottom + 7, window.innerHeight - panelHeight - 12)
+      Math.min(
+        rect.bottom + 7,
+        window.innerHeight - panelHeight - 12
+      )
     );
 
     panel.style.right = right + 'px';
@@ -576,7 +607,7 @@ function createSettings() {
     button.setAttribute('aria-expanded', 'true');
   }
 
-  /* SETTINGS BUTTON */
+  /* BUTTON CLICK */
   button.addEventListener('click', event => {
     event.stopPropagation();
 
@@ -587,7 +618,6 @@ function createSettings() {
     }
   });
 
-  /* CLOSE BUTTON */
   closeButton.addEventListener('click', event => {
     event.stopPropagation();
     closeSettings();
@@ -623,12 +653,12 @@ function createSettings() {
     option.addEventListener('click', () => {
       const theme = option.dataset.themeChoice;
 
-      applyTheme(theme);
+      applyTheme(theme, true);
       updateThemeOptions(theme);
     });
   });
 
-  /* OUTSIDE CLICK CLOSE */
+  /* OUTSIDE CLICK */
   document.addEventListener('click', event => {
     const clickedInside =
       panel.contains(event.target) ||
@@ -646,23 +676,23 @@ function createSettings() {
     }
   });
 
-  /* CLOSE ON RESIZE */
   window.addEventListener('resize', closeSettings);
 }
 
-/* APPLY SAVED THEME */
-applyTheme(getSavedTheme());
+/* APPLY SAVED THEME WITHOUT CHANGING STORAGE */
+applyTheme(getSavedTheme(), false);
 
-/* WAIT FOR PAGE */
+/* CREATE SETTINGS AFTER PAGE LOAD */
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', createSettings);
 } else {
   createSettings();
 }
 
-/* GLOBAL SETTINGS */
+/* GLOBAL SETTINGS ACCESS */
 window.NiNiSettings = {
   getLanguage: getSavedLanguage,
   saveLanguage: savePageLanguage,
+  getTheme: getSavedTheme,
   applyTheme
 };
