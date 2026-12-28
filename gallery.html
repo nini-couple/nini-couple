@@ -10,590 +10,754 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --black:#090909;
+      --midnight:#111;
+      --gold:#d6b56d;
+      --light-gold:#f0dca8;
+      --white:#f7f4ed;
+      --muted:#aaa49a;
+      --border:rgba(214,181,109,.25);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      background: #090909;
-      color: #f5f0e7;
-      font-family: 'DM Sans', sans-serif;
-      transition: background .25s ease, color .25s ease;
+      min-height:100vh;
+      background:var(--black);
+      color:var(--white);
+      font-family:'DM Sans',sans-serif;
+      line-height:1.7;
     }
 
-    button, select { font: inherit; }
+    button, select { font:inherit; }
+    a { color:inherit; text-decoration:none; }
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      padding: 16px 5%;
-      border-bottom: 1px solid rgba(212,175,55,.2);
-      background: rgba(12,12,12,.97);
-      backdrop-filter: blur(12px);
+    /* HEADER — SAME STYLE AS ABOUT PAGE */
+    header {
+      position:sticky;
+      top:0;
+      z-index:999;
+      background:rgba(9,9,9,.97);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--border);
     }
 
-    .brand {
-      color: #d6b66b;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 27px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      white-space: nowrap;
+    .container {
+      width:min(1150px,92%);
+      margin:auto;
     }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+    .navbar {
+      min-height:76px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+
+    .logo {
+      font-family:'Cormorant Garamond',serif;
+      font-size:30px;
+      font-weight:700;
+      color:var(--light-gold);
+      letter-spacing:2px;
+      white-space:nowrap;
+      flex-shrink:0;
+    }
+
+    .logo span { color:var(--white); }
+
+    nav {
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+
+    nav a {
+      font-size:12px;
+      color:#d2cec5;
+      transition:.3s;
+      white-space:nowrap;
+    }
+
+    nav a:hover { color:var(--gold); }
+
+    .header-tools {
+      display:flex;
+      align-items:center;
+      gap:9px;
+      flex-shrink:0;
+    }
+
+    .language-select,
+    .back-btn,
+    .menu-btn {
+      min-height:40px;
+      background:#171717;
+      border:1px solid var(--border);
+      color:var(--gold);
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    .language-select {
+      max-width:130px;
+      padding:9px 8px;
+      font-size:12px;
+      outline:none;
+    }
+
+    .language-select option {
+      background:#171717;
+      color:white;
     }
 
     .back-btn {
-      padding: 9px 15px;
-      border: 1px solid #b99a50;
-      border-radius: 30px;
-      color: #e8d6a5;
-      background: #151515;
-      cursor: pointer;
-      white-space: nowrap;
+      padding:8px 13px;
+      font-size:13px;
+      white-space:nowrap;
     }
 
-    .back-btn:hover {
-      background: #292216;
-      border-color: #e3c77e;
+    .menu-btn {
+      display:none;
+      min-width:42px;
+      padding:8px 12px;
+      font-size:17px;
     }
 
-    .language {
-      padding: 9px 12px;
-      border: 1px solid rgba(212,175,55,.5);
-      border-radius: 25px;
-      color: #e8d6a5;
-      background: #151515;
-      outline: none;
-      cursor: pointer;
-      max-width: 145px;
+    /* MOBILE NAVIGATION */
+    @media(max-width:900px) {
+      .menu-btn { display:block; }
+
+      nav {
+        display:none;
+        position:absolute;
+        top:76px;
+        left:0;
+        right:0;
+        z-index:1000;
+        padding:20px;
+        background:#0b0b0b;
+        border-bottom:1px solid var(--border);
+        flex-direction:column;
+        align-items:center;
+        gap:18px;
+      }
+
+      nav.open { display:flex; }
+      nav a { font-size:13px; }
     }
 
-    .language option {
-      background: #151515;
-      color: white;
+    @media(max-width:600px) {
+      .container { width:94%; }
+
+      .navbar {
+        min-height:70px;
+        gap:5px;
+      }
+
+      .logo {
+        font-size:24px;
+        letter-spacing:1px;
+      }
+
+      .header-tools { gap:5px; }
+
+      .back-btn {
+        padding:7px 9px;
+        min-height:36px;
+        font-size:11px;
+      }
+
+      .language-select {
+        max-width:108px;
+        min-height:36px;
+        padding:7px 4px;
+        font-size:11px;
+      }
+
+      .menu-btn {
+        min-width:36px;
+        min-height:36px;
+        padding:6px 9px;
+      }
     }
 
+    @media(max-width:370px) {
+      .logo { font-size:21px; }
+      .header-tools { gap:3px; }
+      .back-btn { padding:6px; }
+      .language-select { max-width:98px; }
+    }
+
+    /* GALLERY HERO */
     .hero {
-      text-align: center;
-      padding: 58px 20px 32px;
+      padding:68px 15px 38px;
+      text-align:center;
+      background:
+        radial-gradient(ellipse at top,rgba(214,181,109,.13),transparent 65%),
+        linear-gradient(180deg,#111,#090909);
+      border-bottom:1px solid var(--border);
+    }
+
+    .infinity {
+      color:var(--gold);
+      font-size:55px;
+      line-height:1.2;
+      margin-bottom:12px;
+    }
+
+    .eyebrow {
+      color:var(--gold);
+      font-size:11px;
+      letter-spacing:5px;
+      text-transform:uppercase;
     }
 
     .hero h1 {
-      margin: 0 0 12px;
-      color: #e3c77e;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(38px, 7vw, 58px);
-      font-weight: 600;
-      line-height: 1.12;
+      margin:12px 0;
+      color:var(--white);
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(42px,7vw,66px);
+      font-weight:500;
+      line-height:1.15;
     }
 
+    .hero h1 span { color:var(--gold); }
+
     .hero p {
-      max-width: 650px;
-      margin: 0 auto;
-      color: #bdb5a5;
-      font-size: 14px;
-      line-height: 1.7;
-      letter-spacing: .4px;
+      max-width:650px;
+      margin:15px auto 0;
+      color:var(--muted);
+      font-size:14px;
     }
 
     .gold-line {
-      width: 75px;
-      height: 2px;
-      margin: 22px auto 0;
-      background: linear-gradient(90deg, transparent, #d6b66b, transparent);
+      width:75px;
+      height:2px;
+      margin:23px auto 0;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent);
     }
 
+    /* GALLERY GRID */
     .gallery-container {
-      width: min(1150px, 92%);
-      margin: 25px auto 75px;
+      width:min(1150px,92%);
+      margin:42px auto 80px;
     }
 
     .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 22px;
-      overflow: visible;
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+      gap:22px;
     }
 
     .memory-card {
-      position: relative;
-      overflow: visible;
-      border: 1px solid rgba(212,175,55,.25);
-      border-radius: 15px;
-      background: #121212;
-      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(212,175,55,.25);
+      border-radius:15px;
+      background:#121212;
+      transition:transform .25s ease,border-color .25s ease;
     }
 
     .memory-card:hover {
-      transform: translateY(-4px);
-      border-color: #c9a957;
-      z-index: 2;
+      transform:translateY(-4px);
+      border-color:#c9a957;
     }
 
     .media-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      border-radius: 14px 14px 0 0;
-      background: #080808;
-      cursor: pointer;
+      position:relative;
+      width:100%;
+      aspect-ratio:4/3;
+      overflow:hidden;
+      background:#080808;
+      cursor:pointer;
     }
 
     .media-wrap img,
     .media-wrap video {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .35s ease;
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:cover;
     }
 
-    .memory-card:hover .media-wrap img {
-      transform: scale(1.035);
-    }
+    .media-wrap img { transition:transform .4s ease; }
+    .memory-card:hover .media-wrap img { transform:scale(1.035); }
 
     .video-label {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      padding: 7px 13px;
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 20px;
-      color: white;
-      background: rgba(0,0,0,.75);
-      font-size: 12px;
-      pointer-events: none;
+      position:absolute;
+      right:12px;
+      bottom:12px;
+      padding:7px 13px;
+      border:1px solid rgba(214,181,109,.4);
+      border-radius:22px;
+      color:white;
+      background:rgba(0,0,0,.78);
+      font-size:12px;
+      pointer-events:none;
     }
 
-    .memory-info { padding: 15px 15px 7px; }
+    .memory-info { padding:16px 16px 8px; }
 
     .memory-info h3 {
-      margin: 0 0 8px;
-      color: #e4c879;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 23px;
-      font-weight: 600;
-      line-height: 1.25;
-      overflow-wrap: anywhere;
+      margin:0 0 7px;
+      color:#e4c879;
+      font-family:'Cormorant Garamond',serif;
+      font-size:24px;
+      font-weight:600;
+      line-height:1.3;
+      overflow-wrap:anywhere;
     }
 
     .memory-info p {
-      margin: 0;
-      color: #b8b1a4;
-      font-size: 13px;
-      line-height: 1.6;
-      overflow-wrap: anywhere;
+      color:#b8b1a4;
+      font-size:13px;
+      line-height:1.6;
+      overflow-wrap:anywhere;
     }
 
     .date {
-      display: block;
-      margin-top: 12px;
-      color: #8e8779;
-      font-size: 11px;
+      display:block;
+      margin-top:12px;
+      color:#8e8779;
+      font-size:11px;
     }
 
     /* REACTIONS */
-
     .reaction-area {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 5px;
-      min-height: 48px;
-      padding: 8px 14px 12px;
-      overflow: visible;
+      position:relative;
+      z-index:3;
+      display:flex;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:5px;
+      min-height:48px;
+      padding:8px 14px 13px;
     }
 
     .reaction-love {
-      order: 2;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      margin-left: auto;
-      padding: 0;
-      border: 0;
-      border-radius: 50%;
-      color: #e8d6a5;
-      background: transparent;
-      font-size: 27px;
-      line-height: 1;
-      cursor: pointer;
-      touch-action: manipulation;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-tap-highlight-color: transparent;
+      order:2;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:35px;
+      height:35px;
+      margin-left:auto;
+      padding:0;
+      border:0;
+      border-radius:50%;
+      color:#e8d6a5;
+      background:transparent;
+      font-size:29px;
+      line-height:1;
+      cursor:pointer;
+      touch-action:manipulation;
+      user-select:none;
+      -webkit-user-select:none;
+      -webkit-tap-highlight-color:transparent;
     }
 
-    .reaction-love:active { transform: scale(.88); }
-
-    .reaction-love:disabled {
-      opacity: .55;
-      cursor: wait;
-    }
+    .reaction-love:active { transform:scale(.88); }
+    .reaction-love:disabled { opacity:.55; cursor:wait; }
 
     .reaction-icons {
-      order: 1;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0;
-      margin-right: auto;
-      min-width: 0;
-      max-width: calc(100% - 45px);
+      order:1;
+      display:flex;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:0;
+      margin-right:auto;
+      min-width:0;
+      max-width:calc(100% - 45px);
     }
 
     .reaction-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: auto;
-      height: auto;
-      margin-left: -3px;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      font-size: 17px;
-      line-height: 1.4;
-      opacity: .85;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      margin-left:-3px;
+      font-size:17px;
+      line-height:1.4;
+      opacity:.78;
     }
 
-    .reaction-icon:first-child { margin-left: 0; }
+    .reaction-icon:first-child { margin-left:0; }
 
     .reaction-picker {
-      position: absolute;
-      right: 0;
-      bottom: calc(100% - 2px);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      width: max-content;
-      max-width: calc(100vw - 24px);
-      padding: 8px;
-      border: 1px solid rgba(214,182,107,.55);
-      border-radius: 30px;
-      background: #171510;
-      box-shadow: 0 8px 25px rgba(0,0,0,.35);
+      position:absolute;
+      right:0;
+      bottom:calc(100% - 2px);
+      z-index:100;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      gap:4px;
+      width:max-content;
+      max-width:calc(100vw - 24px);
+      padding:8px;
+      border:1px solid rgba(214,181,109,.55);
+      border-radius:30px;
+      background:#171510;
+      box-shadow:0 8px 25px rgba(0,0,0,.65);
     }
 
-    .reaction-picker.active { display: flex; }
+    .reaction-picker.active { display:flex; }
 
     .reaction-option {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      min-width: 39px;
-      padding: 6px 3px;
-      border: 0;
-      border-radius: 12px;
-      color: #e8d6a5;
-      background: transparent;
-      cursor: pointer;
-      touch-action: manipulation;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:2px;
+      min-width:39px;
+      padding:6px 3px;
+      border:0;
+      border-radius:12px;
+      color:#e8d6a5;
+      background:transparent;
+      cursor:pointer;
+      touch-action:manipulation;
     }
 
     .reaction-option:hover,
-    .reaction-option:active { background: #39301d; }
+    .reaction-option:active { background:#39301d; }
 
-    .reaction-option span:first-child { font-size: 21px; }
-    .reaction-option small { font-size: 9px; }
+    .reaction-option span:first-child { font-size:21px; }
+    .reaction-option small { font-size:9px; }
 
     .reaction-status {
-      order: 3;
-      width: 100%;
-      color: #d7b86e;
-      font-size: 10px;
+      order:3;
+      width:100%;
+      color:#d7b86e;
+      font-size:10px;
     }
 
+    /* LOADING / EMPTY */
     .message {
-      padding: 60px 20px;
-      text-align: center;
-      color: #c6b994;
-      font-size: 15px;
+      padding:60px 20px;
+      text-align:center;
+      color:#c6b994;
+      font-size:15px;
     }
 
-    .message.error { color: #e5a0a0; }
+    .message.error { color:#e5a0a0; }
 
     .footer {
-      padding: 25px 15px;
-      border-top: 1px solid rgba(212,175,55,.15);
-      color: #777064;
-      text-align: center;
-      font-size: 12px;
+      padding:30px 15px;
+      border-top:1px solid rgba(212,175,55,.15);
+      background:#070707;
+      color:#777064;
+      text-align:center;
+      font-size:12px;
     }
 
-    /* MEDIA VIEWER */
-
+    /* PHOTO / VIDEO VIEWER */
     .viewer {
-      display: none;
-      position: fixed;
-      z-index: 1000;
-      inset: 0;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(0,0,0,.95);
+      display:none;
+      position:fixed;
+      z-index:10000;
+      inset:0;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      background:rgba(0,0,0,.96);
+      backdrop-filter:blur(8px);
+      transition:background .2s ease;
     }
 
-    .viewer.active { display: flex; }
+    .viewer.active { display:flex; }
 
     .viewer-content {
-      position: relative;
-      width: min(100%, 950px);
-      max-height: 90vh;
-      overflow-y: auto;
-      overflow-x: hidden;
-      text-align: center;
+      position:relative;
+      width:min(100%,950px);
+      max-height:92vh;
+      overflow-y:auto;
+      overflow-x:hidden;
+      text-align:center;
     }
 
     .viewer-content img,
     .viewer-content video {
-      max-width: 100%;
-      max-height: 70vh;
-      border-radius: 8px;
-      object-fit: contain;
+      display:block;
+      max-width:100%;
+      max-height:72vh;
+      margin:auto;
+      border-radius:9px;
+      object-fit:contain;
+      background:#050505;
     }
 
     .viewer-caption {
-      margin-top: 12px;
-      color: #e4c879;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
+      margin-top:13px;
+      color:#e4c879;
+      font-family:'Cormorant Garamond',serif;
+      font-size:25px;
+      overflow-wrap:anywhere;
     }
 
     .viewer-content .reaction-area {
-      justify-content: space-between;
-      width: min(100%, 350px);
-      margin: 8px auto 0;
+      justify-content:space-between;
+      width:min(100%,350px);
+      margin:8px auto 0;
     }
 
     .viewer-content .reaction-icons {
-      margin-right: auto;
-      margin-left: 0;
+      margin-right:auto;
+      margin-left:0;
     }
 
-    .viewer-content .reaction-love { margin-left: auto; }
-
-    .viewer-content .reaction-picker {
-      right: 0;
-      max-width: calc(100vw - 40px);
-    }
+    .viewer-content .reaction-love { margin-left:auto; }
 
     .close-viewer {
-      position: sticky;
-      top: 0;
-      float: right;
-      z-index: 105;
-      width: 36px;
-      height: 36px;
-      border: 1px solid #c9a957;
-      border-radius: 50%;
-      color: white;
-      background: #171717;
-      font-size: 22px;
-      cursor: pointer;
+      position:sticky;
+      top:0;
+      float:right;
+      z-index:105;
+      display:grid;
+      place-items:center;
+      width:39px;
+      height:39px;
+      margin-bottom:8px;
+      border:1px solid #c9a957;
+      border-radius:50%;
+      color:white;
+      background:#171717;
+      font-size:25px;
+      cursor:pointer;
     }
 
-    /* CHAMPAGNE LIGHT GALLERY THEME */
-
+    /* CHAMPAGNE LIGHT MODE — GALLERY */
     html[data-theme="light"] body {
-      background: #e9e3d5 !important;
-      color: #40382d !important;
+      background:#e9e3d5 !important;
+      color:#40382d !important;
     }
 
-    html[data-theme="light"] body .topbar {
-      background: rgba(233,227,213,.98) !important;
-      border-bottom: 1px solid #d2c4a8 !important;
-      box-shadow: 0 3px 16px rgba(65,49,27,.07) !important;
+    html[data-theme="light"] header {
+      background:rgba(233,227,213,.98) !important;
+      border-color:#d2c4a8 !important;
     }
 
-    html[data-theme="light"] body .brand {
-      color: #806541 !important;
+    html[data-theme="light"] nav {
+      background:#e9e3d5 !important;
     }
 
-    html[data-theme="light"] body .back-btn,
-    html[data-theme="light"] body .language {
-      background: #f3ede1 !important;
-      color: #705b3d !important;
-      border-color: #cdbb98 !important;
+    html[data-theme="light"] nav a {
+      color:#514638 !important;
     }
 
-    html[data-theme="light"] body .language option {
-      background: #f3ede1;
-      color: #40382d;
+    html[data-theme="light"] .logo {
+      color:#806541 !important;
     }
 
-    html[data-theme="light"] body .hero h1 {
-      color: #765d37 !important;
-      text-shadow: none !important;
+    html[data-theme="light"] .logo span {
+      color:#514638 !important;
     }
 
-    html[data-theme="light"] body .hero p {
-      color: #625747 !important;
-      text-shadow: none !important;
+    html[data-theme="light"] .back-btn,
+    html[data-theme="light"] .language-select,
+    html[data-theme="light"] .menu-btn {
+      background:#f0eadd !important;
+      color:#705b3d !important;
+      border-color:#cdbb98 !important;
     }
 
-    html[data-theme="light"] body .gold-line {
-      background: linear-gradient(90deg, transparent, #a88a56, transparent);
+    html[data-theme="light"] .hero {
+      background:
+        radial-gradient(ellipse at top,rgba(170,135,75,.18),transparent 65%),
+        linear-gradient(180deg,#e5dcc9,#e9e3d5) !important;
+      border-color:#d6c7a8 !important;
     }
 
-    html[data-theme="light"] body .memory-card {
-      background: #f0eadd !important;
-      border-color: #d2c2a1 !important;
-      box-shadow: 0 5px 18px rgba(65,49,27,.09) !important;
+    html[data-theme="light"] .hero h1 {
+      color:#514638 !important;
+      text-shadow:none !important;
     }
 
-    html[data-theme="light"] body .memory-card:hover {
-      border-color: #ad8c56 !important;
-      box-shadow: 0 9px 23px rgba(65,49,27,.14) !important;
+    html[data-theme="light"] .hero h1 span {
+      color:#987744 !important;
     }
 
-    html[data-theme="light"] body .media-wrap {
-      background: #ded3bd !important;
+    html[data-theme="light"] .hero p {
+      color:#625747 !important;
+      text-shadow:none !important;
     }
 
-    html[data-theme="light"] body .memory-info h3 {
-      color: #765d37 !important;
+    html[data-theme="light"] .eyebrow {
+      color:#806541 !important;
     }
 
-    html[data-theme="light"] body .memory-info p {
-      color: #625747 !important;
+    html[data-theme="light"] .memory-card {
+      background:#f0eadd !important;
+      border-color:#d6c7a8 !important;
+      box-shadow:0 5px 18px rgba(65,49,27,.08) !important;
     }
 
-    html[data-theme="light"] body .date {
-      color: #89795f !important;
+    html[data-theme="light"] .memory-info h3 {
+      color:#806541 !important;
     }
 
-    html[data-theme="light"] body .reaction-love {
-      color: #806541 !important;
+    html[data-theme="light"] .memory-info p {
+      color:#625747 !important;
     }
 
-    html[data-theme="light"] body .reaction-picker {
-      background: #f0eadd !important;
-      border-color: #c7ad7b !important;
-      box-shadow: 0 8px 25px rgba(65,49,27,.2) !important;
+    html[data-theme="light"] .date {
+      color:#81745f !important;
     }
 
-    html[data-theme="light"] body .reaction-option {
-      color: #625033 !important;
+    html[data-theme="light"] .reaction-love {
+      color:#806541 !important;
     }
 
-    html[data-theme="light"] body .reaction-option:hover,
-    html[data-theme="light"] body .reaction-option:active {
-      background: #ded1b8 !important;
+    html[data-theme="light"] .reaction-icon {
+      opacity:.85;
     }
 
-    html[data-theme="light"] body .reaction-status {
-      color: #806541 !important;
+    html[data-theme="light"] .message {
+      color:#705b3d !important;
     }
 
-    html[data-theme="light"] body .message {
-      color: #625747 !important;
+    html[data-theme="light"] .footer {
+      background:#dcd1bc !important;
+      color:#625747 !important;
+      border-color:#d0c1a2 !important;
     }
 
-    html[data-theme="light"] body .message.error {
-      color: #a34b43 !important;
+    html[data-theme="light"] .viewer {
+      background:rgba(233,227,213,.97) !important;
+      backdrop-filter:blur(10px);
     }
 
-    html[data-theme="light"] body .footer {
-      background: #dcd1bc !important;
-      border-top-color: #cdbb98 !important;
-      color: #625747 !important;
+    html[data-theme="light"] .viewer-content img,
+    html[data-theme="light"] .viewer-content video {
+      background:#dcd1bc;
+      box-shadow:0 8px 30px rgba(65,49,27,.15);
     }
 
-    /* VIEWER stays dark for comfortable photo viewing */
+    html[data-theme="light"] .viewer-caption {
+      color:#765d37 !important;
+    }
 
-    @media (max-width: 600px) {
-      .topbar { padding: 12px 4%; }
-      .brand { font-size: 22px; }
-      .top-actions { gap: 6px; }
+    html[data-theme="light"] .close-viewer {
+      background:#f0eadd !important;
+      color:#705b3d !important;
+      border-color:#ad8c56 !important;
+    }
 
-      .back-btn, .language {
-        padding: 8px 9px;
-        font-size: 12px;
+    html[data-theme="light"] .reaction-picker {
+      background:#f0eadd !important;
+      border-color:#c7ad7b !important;
+      box-shadow:0 8px 25px rgba(65,49,27,.2);
+    }
+
+    html[data-theme="light"] .reaction-option {
+      color:#705b3d !important;
+    }
+
+    html[data-theme="light"] .reaction-option:hover {
+      background:#ded1b8 !important;
+    }
+
+    html[data-theme="light"] .reaction-status {
+      color:#806541 !important;
+    }
+
+    @media(max-width:600px) {
+      .hero { padding:52px 14px 32px; }
+      .infinity { font-size:48px; }
+      .eyebrow { font-size:9px; letter-spacing:3px; }
+      .hero p { font-size:13px; }
+
+      .gallery-container {
+        width:92%;
+        margin-top:28px;
       }
-
-      .language { max-width: 112px; }
-      .hero { padding: 43px 18px 27px; }
-      .hero h1 { font-size: clamp(34px, 8vw, 44px); }
-      .hero p { font-size: 12px; }
-      .gallery-container { width: 92%; margin-top: 20px; }
 
       .gallery-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
       }
 
-      .memory-card { border-radius: 13px; }
-      .media-wrap { border-radius: 12px 12px 0 0; }
+      .memory-card { border-radius:13px; }
+      .media-wrap { aspect-ratio:1/1; }
 
-      .memory-info { padding: 11px 11px 6px; }
-      .memory-info h3 { font-size: 19px; }
-      .memory-info p { font-size: 12px; line-height: 1.5; }
-      .date { margin-top: 10px; font-size: 10px; }
+      .memory-info { padding:11px 11px 6px; }
+      .memory-info h3 { font-size:19px; }
+      .memory-info p { font-size:12px; }
+      .date { font-size:10px; }
 
-      .reaction-area { padding: 7px 8px 10px; }
+      .reaction-area { padding:7px 8px 10px; }
+      .reaction-picker { right:0; gap:1px; padding:6px; }
+      .reaction-option { min-width:35px; }
+      .reaction-option span:first-child { font-size:19px; }
+      .reaction-option small { font-size:8px; }
 
-      .reaction-picker {
-        right: 0;
-        gap: 1px;
-        padding: 6px;
-      }
-
-      .reaction-option { min-width: 35px; }
-      .reaction-option span:first-child { font-size: 19px; }
-      .reaction-option small { font-size: 8px; }
+      .viewer { padding:10px; }
+      .viewer-content img,
+      .viewer-content video { max-height:70vh; }
     }
 
-    @media (max-width: 350px) {
-      .gallery-grid { grid-template-columns: 1fr; }
-      .brand { font-size: 19px; }
+    @media(max-width:350px) {
+      .gallery-grid { grid-template-columns:1fr; }
     }
   </style>
 </head>
 
 <body>
 
-  <header class="topbar">
-    <div class="brand">NiNi Couple ♡</div>
+<header>
+  <div class="container navbar">
 
-    <div class="top-actions">
+    <a class="logo" href="index.html">NiNi <span>ᥫ᭡</span></a>
+
+    <nav id="navMenu">
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="love-story.html">OUR STORY</a>
+      <a href="login.html">LOGIN</a>
+    </nav>
+
+    <div class="header-tools">
+
       <button class="back-btn" id="backButton">← Back</button>
 
-      <select class="language" id="languageSelect" aria-label="Select language">
+      <select class="language-select" id="languageSelect" aria-label="Choose language">
         <option value="en">🇬🇧 English</option>
         <option value="ne">🇳🇵 नेपाली</option>
         <option value="hi">🇮🇳 हिन्दी</option>
       </select>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
     </div>
-  </header>
+  </div>
+</header>
+
+<main>
 
   <section class="hero">
-    <h1 id="pageHeading">Our Beautiful Memories</h1>
-    <p id="pageSubtitle">Every picture tells a story, every video holds a moment.</p>
-    <div class="gold-line"></div>
+    <div class="container">
+      <div class="infinity">∞</div>
+      <div class="eyebrow">THE HEARTS BEHIND NINI</div>
+
+      <h1 id="pageHeading">
+        Our Beautiful <span>Memories</span>
+      </h1>
+
+      <p id="pageSubtitle">
+        Every picture tells a story, every video holds a moment.
+      </p>
+
+      <div class="gold-line"></div>
+    </div>
   </section>
 
   <main class="gallery-container">
@@ -601,614 +765,666 @@
     <div class="message" id="galleryMessage">Loading memories...</div>
   </main>
 
-  <footer class="footer">
-    © 2026 NiNi Couple ♡ Forever Together
-  </footer>
+</main>
 
-  <div class="viewer" id="mediaViewer">
-    <div class="viewer-content">
-      <button class="close-viewer" id="closeViewer" aria-label="Close">×</button>
-      <div id="viewerMedia"></div>
-      <div class="viewer-caption" id="viewerCaption"></div>
-      <div id="viewerReactions"></div>
-    </div>
+<footer class="footer">
+  © <span id="yearNow"></span> NiNi Couple ♡ Forever Together
+</footer>
+
+<!-- PHOTO / VIDEO VIEWER -->
+<div class="viewer" id="mediaViewer">
+  <div class="viewer-content">
+
+    <button class="close-viewer" id="closeViewer" aria-label="Close">
+      ×
+    </button>
+
+    <div id="viewerMedia"></div>
+    <div class="viewer-caption" id="viewerCaption"></div>
+    <div id="viewerReactions"></div>
+
   </div>
+</div>
 
-  <!-- Shared Settings -->
-  <script src="./settings.js"></script>
+<!-- SHARED SETTINGS -->
+<script src="./settings.js"></script>
 
-  <script type="module">
-    import {
-      getMemories,
-      setMemoryReaction,
-      getMemoryReactionTypes
-    } from './media.js';
+<script>
+  /* MOBILE MENU */
+  const menuBtn = document.getElementById('menuBtn');
+  const navMenu = document.getElementById('navMenu');
 
-    const params = new URLSearchParams(window.location.search);
-    const requestedType = params.get('type');
+  menuBtn.addEventListener('click', () => {
+    navMenu.classList.toggle('open');
+  });
 
-    const galleryType =
-      requestedType === 'photo' || requestedType === 'video'
-        ? requestedType
-        : 'all';
+  navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('open');
+    });
+  });
 
-    const translations = {
-      en: {
-        allTitle: 'Our Beautiful Memories',
-        photoTitle: 'Photo Gallery',
-        videoTitle: 'Video Memories',
-        allSubtitle: 'Every picture tells a story, every video holds a moment.',
-        photoSubtitle: 'Our beautiful moments captured in photographs.',
-        videoSubtitle: 'Our special moments saved in videos.',
-        loading: 'Loading memories...',
-        noAll: 'No memories uploaded yet.',
-        noPhoto: 'No photos uploaded yet.',
-        noVideo: 'No videos uploaded yet.',
-        error: 'Unable to load memories. Please try again later.',
-        back: '← Back',
-        reactionError: 'Reaction could not be saved. Try again.',
-        reactionNames: {
-          love: 'Love',
-          like: 'Like',
-          care: 'Care',
-          adore: 'Adore',
-          kiss: 'Kiss'
-        }
-      },
-
-      ne: {
-        allTitle: 'हाम्रा सुन्दर सम्झनाहरू',
-        photoTitle: 'फोटो ग्यालरी',
-        videoTitle: 'भिडियो सम्झनाहरू',
-        allSubtitle: 'हरेक फोटोमा एउटा कथा, हरेक भिडियोमा एउटा पल।',
-        photoSubtitle: 'हाम्रा सुन्दर पलहरू फोटोमा कैद गरिएका छन्।',
-        videoSubtitle: 'हाम्रा विशेष पलहरू भिडियोमा सुरक्षित छन्।',
-        loading: 'सम्झनाहरू लोड हुँदैछन्...',
-        noAll: 'अहिलेसम्म कुनै सम्झना अपलोड गरिएको छैन।',
-        noPhoto: 'अहिलेसम्म कुनै फोटो अपलोड गरिएको छैन।',
-        noVideo: 'अहिलेसम्म कुनै भिडियो अपलोड गरिएको छैन।',
-        error: 'सम्झनाहरू लोड गर्न सकिएन। पछि फेरि प्रयास गर्नुहोस्।',
-        back: '← पछाडि',
-        reactionError: 'Reaction सुरक्षित भएन। फेरि प्रयास गर्नुहोस्।',
-        reactionNames: {
-          love: 'माया',
-          like: 'मनपर्‍यो',
-          care: 'केयर',
-          adore: 'मोह',
-          kiss: 'चुम्बन'
-        }
-      },
-
-      hi: {
-        allTitle: 'हमारी खूबसूरत यादें',
-        photoTitle: 'फोटो गैलरी',
-        videoTitle: 'वीडियो यादें',
-        allSubtitle: 'हर तस्वीर एक कहानी कहती है, हर वीडियो एक पल संजोता है।',
-        photoSubtitle: 'हमारे खूबसूरत पल तस्वीरों में कैद हैं।',
-        videoSubtitle: 'हमारे खास पल वीडियो में सुरक्षित हैं।',
-        loading: 'यादें लोड हो रही हैं...',
-        noAll: 'अभी तक कोई याद अपलोड नहीं की गई है।',
-        noPhoto: 'अभी तक कोई फोटो अपलोड नहीं की गई है।',
-        noVideo: 'अभी तक कोई वीडियो अपलोड नहीं किया गया है।',
-        error: 'यादें लोड नहीं हो सकीं। कृपया बाद में फिर प्रयास करें।',
-        back: '← वापस',
-        reactionError: 'Reaction सुरक्षित नहीं हुई। फिर प्रयास करें।',
-        reactionNames: {
-          love: 'प्यार',
-          like: 'पसंद',
-          care: 'परवाह',
-          adore: 'स्नेह',
-          kiss: 'किस'
-        }
-      }
-    };
-
-    const reactionMeta = {
-      love: '❤️',
-      like: '👍',
-      care: '🥰',
-      adore: '💕',
-      kiss: '😘'
-    };
-
-    const languageSelect = document.getElementById('languageSelect');
-
-    let currentLanguage =
-      window.NiNiSettings?.getLanguage() ||
-      localStorage.getItem('nini-language') ||
-      'en';
-
-    if (!translations[currentLanguage]) currentLanguage = 'en';
-
-    const grid = document.getElementById('galleryGrid');
-    const message = document.getElementById('galleryMessage');
-    const viewer = document.getElementById('mediaViewer');
-    const viewerMedia = document.getElementById('viewerMedia');
-    const viewerCaption = document.getElementById('viewerCaption');
-    const viewerReactions = document.getElementById('viewerReactions');
-
-    function updatePageLanguage() {
-      const t = translations[currentLanguage];
-
-      document.documentElement.lang = currentLanguage;
-      languageSelect.value = currentLanguage;
-
-      document.getElementById('pageHeading').textContent =
-        galleryType === 'photo'
-          ? t.photoTitle
-          : galleryType === 'video'
-            ? t.videoTitle
-            : t.allTitle;
-
-      document.getElementById('pageSubtitle').textContent =
-        galleryType === 'photo'
-          ? t.photoSubtitle
-          : galleryType === 'video'
-            ? t.videoSubtitle
-            : t.allSubtitle;
-
-      document.getElementById('backButton').textContent = t.back;
-
-      if (message.dataset.state === 'loading') {
-        message.textContent = t.loading;
-      } else if (message.dataset.state === 'empty') {
-        message.textContent =
-          galleryType === 'photo'
-            ? t.noPhoto
-            : galleryType === 'video'
-              ? t.noVideo
-              : t.noAll;
-      } else if (message.dataset.state === 'error') {
-        message.textContent = t.error;
-      }
-
-      document.querySelectorAll('.reaction-option').forEach(button => {
-        const type = button.dataset.reaction;
-        const small = button.querySelector('small');
-
-        if (small) small.textContent = t.reactionNames[type];
-      });
-
-      document.querySelectorAll('.reaction-icon').forEach(icon => {
-        const type = icon.dataset.reaction;
-        if (type) {
-          icon.setAttribute('aria-label', t.reactionNames[type]);
-        }
-      });
+  /* BACK BUTTON */
+  document.getElementById('backButton').addEventListener('click', () => {
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.location.href = './index.html';
     }
+  });
 
-    function changeLanguage(language) {
-      if (!translations[language]) return;
+  document.getElementById('yearNow').textContent =
+    new Date().getFullYear();
+</script>
 
-      currentLanguage = language;
+<script type="module">
+  import {
+    getMemories,
+    setMemoryReaction,
+    getMemoryReactionTypes
+  } from './media.js';
 
-      if (window.NiNiSettings?.saveLanguage) {
-        window.NiNiSettings.saveLanguage(language);
+  const params = new URLSearchParams(window.location.search);
+  const requestedType = params.get('type');
+
+  const galleryType =
+    requestedType === 'photo' || requestedType === 'video'
+      ? requestedType
+      : 'all';
+
+  const translations = {
+    en: {
+      allTitle:'Our Beautiful Memories',
+      photoTitle:'Photo Gallery',
+      videoTitle:'Video Memories',
+      allSubtitle:'Every picture tells a story, every video holds a moment.',
+      photoSubtitle:'Our beautiful moments captured in photographs.',
+      videoSubtitle:'Our special moments saved in videos.',
+      loading:'Loading memories...',
+      noAll:'No memories uploaded yet.',
+      noPhoto:'No photos uploaded yet.',
+      noVideo:'No videos uploaded yet.',
+      error:'Unable to load memories. Please try again later.',
+      back:'← Back',
+      reactionError:'Reaction could not be saved. Try again.',
+      reactionNames:{
+        love:'Love',
+        like:'Like',
+        care:'Care',
+        adore:'Adore',
+        kiss:'Kiss'
       }
+    },
 
-      localStorage.setItem('nini-language', language);
-      languageSelect.value = language;
-      updatePageLanguage();
-    }
+    ne: {
+      allTitle:'हाम्रा सुन्दर सम्झनाहरू',
+      photoTitle:'फोटो ग्यालरी',
+      videoTitle:'भिडियो सम्झनाहरू',
+      allSubtitle:'हरेक फोटोमा एउटा कथा, हरेक भिडियोमा एउटा पल।',
+      photoSubtitle:'हाम्रा सुन्दर पलहरू फोटोमा कैद गरिएका छन्।',
+      videoSubtitle:'हाम्रा विशेष पलहरू भिडियोमा सुरक्षित छन्।',
+      loading:'सम्झनाहरू लोड हुँदैछन्...',
+      noAll:'अहिलेसम्म कुनै सम्झना अपलोड गरिएको छैन।',
+      noPhoto:'अहिलेसम्म कुनै फोटो अपलोड गरिएको छैन।',
+      noVideo:'अहिलेसम्म कुनै भिडियो अपलोड गरिएको छैन।',
+      error:'सम्झनाहरू लोड गर्न सकिएन। पछि फेरि प्रयास गर्नुहोस्।',
+      back:'← पछाडि',
+      reactionError:'Reaction सुरक्षित भएन। फेरि प्रयास गर्नुहोस्।',
+      reactionNames:{
+        love:'माया',
+        like:'मनपर्‍यो',
+        care:'केयर',
+        adore:'मोह',
+        kiss:'चुम्बन'
+      }
+    },
 
-    function showMessage(state) {
-      const t = translations[currentLanguage];
-
-      message.dataset.state = state;
-      message.style.display = 'block';
-      message.classList.toggle('error', state === 'error');
-
-      if (state === 'loading') {
-        message.textContent = t.loading;
-      } else if (state === 'empty') {
-        message.textContent =
-          galleryType === 'photo'
-            ? t.noPhoto
-            : galleryType === 'video'
-              ? t.noVideo
-              : t.noAll;
-      } else if (state === 'error') {
-        message.textContent = t.error;
+    hi: {
+      allTitle:'हमारी खूबसूरत यादें',
+      photoTitle:'फोटो गैलरी',
+      videoTitle:'वीडियो यादें',
+      allSubtitle:'हर तस्वीर एक कहानी कहती है, हर वीडियो एक पल संजोता है।',
+      photoSubtitle:'हमारे खूबसूरत पल तस्वीरों में कैद हैं।',
+      videoSubtitle:'हमारे खास पल वीडियो में सुरक्षित हैं।',
+      loading:'यादें लोड हो रही हैं...',
+      noAll:'अभी तक कोई याद अपलोड नहीं की गई है।',
+      noPhoto:'अभी तक कोई फोटो अपलोड नहीं की गई है।',
+      noVideo:'अभी तक कोई वीडियो अपलोड नहीं किया गया है।',
+      error:'यादें लोड नहीं हो सकीं। कृपया बाद में फिर प्रयास करें।',
+      back:'← वापस',
+      reactionError:'Reaction सुरक्षित नहीं हुई। फिर प्रयास करें।',
+      reactionNames:{
+        love:'प्यार',
+        like:'पसंद',
+        care:'परवाह',
+        adore:'स्नेह',
+        kiss:'किस'
       }
     }
-
-    function normalizeReactionTypes(data) {
-      if (!Array.isArray(data)) return [];
-
-      return [...new Set(
-        data.map(item => {
-          if (typeof item === 'string') return item;
-
-          return item?.reaction_type ||
-            item?.type ||
-            item?.reaction ||
-            '';
-        }).filter(type => reactionMeta[type])
-      )];
-    }
-
-    async function refreshReactionIcons(memory, iconContainer) {
-      try {
-        const data = await getMemoryReactionTypes(memory.id);
-        const types = normalizeReactionTypes(data);
-
-        iconContainer.innerHTML = '';
-
-        types.forEach(type => {
-          const icon = document.createElement('span');
-          icon.className = 'reaction-icon';
-          icon.dataset.reaction = type;
-          icon.textContent = reactionMeta[type];
-
-          icon.setAttribute(
-            'aria-label',
-            translations[currentLanguage].reactionNames[type]
-          );
-
-          iconContainer.appendChild(icon);
-        });
-      } catch (error) {
-        console.error('Reaction display error:', error);
-      }
-    }
-
-    async function saveReaction(memory, type, controls) {
-      const status = controls.querySelector('.reaction-status');
-      const loveButton = controls.querySelector('.reaction-love');
-
-      if (loveButton.disabled) return;
-
-      loveButton.disabled = true;
-      if (status) status.textContent = '';
-
-      try {
-        await setMemoryReaction(memory.id, type);
-
-        const icons = controls.querySelector('.reaction-icons');
-        await refreshReactionIcons(memory, icons);
-      } catch (error) {
-        console.error('Reaction save error:', error);
-
-        if (status) {
-          status.textContent =
-            translations[currentLanguage].reactionError;
-        }
-      } finally {
-        loveButton.disabled = false;
-      }
-    }
-
-    function createReactionControls(memory) {
-      const area = document.createElement('div');
-      area.className = 'reaction-area';
-
-      const icons = document.createElement('div');
-      icons.className = 'reaction-icons';
-      icons.setAttribute('aria-label', 'Reaction types');
-
-      const loveButton = document.createElement('button');
-      loveButton.className = 'reaction-love';
-      loveButton.type = 'button';
-      loveButton.textContent = '♡';
-      loveButton.setAttribute('aria-label', 'Love reaction');
-      loveButton.title = 'Love';
-
-      const picker = document.createElement('div');
-      picker.className = 'reaction-picker';
-
-      let pickerTimer = null;
-      let holdTimer = null;
-      let longPressTriggered = false;
-      let pickerOpened = false;
-      let activePointerId = null;
-
-      function closePicker() {
-        clearTimeout(pickerTimer);
-        pickerTimer = null;
-        picker.classList.remove('active');
-        area.classList.remove('picker-open');
-      }
-
-      function openPicker() {
-        clearTimeout(pickerTimer);
-        picker.classList.add('active');
-        area.classList.add('picker-open');
-
-        pickerTimer = setTimeout(() => {
-          closePicker();
-          pickerTimer = null;
-        }, 2000);
-      }
-
-      function clearHoldTimer() {
-        if (holdTimer) {
-          clearTimeout(holdTimer);
-          holdTimer = null;
-        }
-      }
-
-      Object.entries(reactionMeta).forEach(([type, emoji]) => {
-        const option = document.createElement('button');
-        option.type = 'button';
-        option.className = 'reaction-option';
-        option.dataset.reaction = type;
-
-        const icon = document.createElement('span');
-        icon.textContent = emoji;
-
-        const name = document.createElement('small');
-        name.textContent =
-          translations[currentLanguage].reactionNames[type];
-
-        option.appendChild(icon);
-        option.appendChild(name);
-
-        option.addEventListener('pointerdown', event => {
-          event.stopPropagation();
-        });
-
-        option.addEventListener('click', async event => {
-          event.stopPropagation();
-          closePicker();
-          await saveReaction(memory, type, area);
-        });
-
-        picker.appendChild(option);
-      });
-
-      const status = document.createElement('div');
-      status.className = 'reaction-status';
-
-      loveButton.addEventListener('pointerdown', event => {
-        if (event.button !== undefined && event.button !== 0) return;
-
-        clearHoldTimer();
-
-        activePointerId = event.pointerId;
-        longPressTriggered = false;
-        pickerOpened = false;
-
-        holdTimer = setTimeout(() => {
-          holdTimer = null;
-          longPressTriggered = true;
-          pickerOpened = true;
-          openPicker();
-        }, 350);
-      });
-
-      loveButton.addEventListener('pointerup', event => {
-        if (activePointerId !== event.pointerId) return;
-
-        clearHoldTimer();
-        activePointerId = null;
-      });
-
-      loveButton.addEventListener('pointercancel', () => {
-        clearHoldTimer();
-        activePointerId = null;
-        longPressTriggered = false;
-      });
-
-      loveButton.addEventListener('pointerleave', () => {
-        clearHoldTimer();
-        activePointerId = null;
-      });
-
-      loveButton.addEventListener('contextmenu', event => {
-        event.preventDefault();
-      });
-
-      loveButton.addEventListener('click', async event => {
-        event.stopPropagation();
-
-        if (longPressTriggered || pickerOpened) {
-          longPressTriggered = false;
-          pickerOpened = false;
-          return;
-        }
-
-        closePicker();
-        await saveReaction(memory, 'love', area);
-      });
-
-      area.addEventListener('click', event => {
-        if (
-          !picker.contains(event.target) &&
-          event.target !== loveButton
-        ) {
-          closePicker();
-        }
-      });
-
-      area.appendChild(icons);
-      area.appendChild(loveButton);
-      area.appendChild(picker);
-      area.appendChild(status);
-
-      refreshReactionIcons(memory, icons);
-
-      return area;
-    }
-
-    function openViewer(memory) {
-      viewerMedia.innerHTML = '';
-      viewerReactions.innerHTML = '';
-
-      if (memory.media_type === 'video') {
-        const video = document.createElement('video');
-        video.src = memory.media_url;
-        video.controls = true;
-        video.autoplay = true;
-        video.playsInline = true;
-        viewerMedia.appendChild(video);
-      } else {
-        const img = document.createElement('img');
-        img.src = memory.media_url;
-        img.alt = memory.title || 'NiNi Couple memory';
-        viewerMedia.appendChild(img);
-      }
-
-      viewerCaption.textContent = memory.title || '';
-      viewerReactions.appendChild(createReactionControls(memory));
-
-      viewer.classList.add('active');
-    }
-
-    function closeViewer() {
-      const video = viewerMedia.querySelector('video');
-
-      if (video) {
-        video.pause();
-        video.removeAttribute('src');
-        video.load();
-      }
-
-      viewer.classList.remove('active');
-      viewerMedia.innerHTML = '';
-      viewerCaption.textContent = '';
-      viewerReactions.innerHTML = '';
-    }
-
-    function createMemoryCard(memory) {
-      const card = document.createElement('article');
-      card.className = 'memory-card';
-
-      const mediaWrap = document.createElement('div');
-      mediaWrap.className = 'media-wrap';
-
-      if (memory.media_type === 'video') {
-        const video = document.createElement('video');
-        video.src = memory.media_url;
-        video.preload = 'metadata';
-        video.muted = true;
-        video.playsInline = true;
-
-        const label = document.createElement('span');
-        label.className = 'video-label';
-        label.textContent = '▶ Video';
-
-        mediaWrap.appendChild(video);
-        mediaWrap.appendChild(label);
-      } else {
-        const img = document.createElement('img');
-        img.src = memory.media_url;
-        img.alt = memory.title || 'NiNi Couple photo';
-        img.loading = 'lazy';
-        mediaWrap.appendChild(img);
-      }
-
-      mediaWrap.addEventListener('click', () => openViewer(memory));
-
-      const info = document.createElement('div');
-      info.className = 'memory-info';
-
-      const title = document.createElement('h3');
-      title.textContent = memory.title || 'Beautiful Memory';
-
-      const description = document.createElement('p');
-      description.textContent = memory.description || '';
-
-      info.appendChild(title);
-
-      if (memory.description) {
-        info.appendChild(description);
-      }
-
-      if (memory.created_at) {
-        const date = document.createElement('span');
-        date.className = 'date';
-
-        const parsedDate = new Date(memory.created_at);
-
-        if (!Number.isNaN(parsedDate.getTime())) {
-          date.textContent = parsedDate.toLocaleDateString();
-        }
-
-        info.appendChild(date);
-      }
-
-      card.appendChild(mediaWrap);
-      card.appendChild(info);
-      card.appendChild(createReactionControls(memory));
-
-      return card;
-    }
-
-    async function loadGallery() {
-      showMessage('loading');
-
-      try {
-        const memories = await getMemories();
-
-        const filteredMemories = memories.filter(memory => {
-          if (galleryType === 'photo') {
-            return memory.media_type !== 'video';
-          }
-
-          if (galleryType === 'video') {
-            return memory.media_type === 'video';
-          }
-
-          return true;
-        });
-
-        grid.innerHTML = '';
-
-        if (!filteredMemories || filteredMemories.length === 0) {
-          showMessage('empty');
-          return;
-        }
-
-        filteredMemories.forEach(memory => {
-          if (!memory.media_url) return;
-          grid.appendChild(createMemoryCard(memory));
-        });
-
-        if (grid.children.length === 0) {
-          showMessage('empty');
-        } else {
-          message.style.display = 'none';
-          message.dataset.state = 'loaded';
-        }
-      } catch (error) {
-        console.error('Gallery loading error:', error);
-        grid.innerHTML = '';
-        showMessage('error');
-      }
-    }
-
+  };
+
+  const reactionMeta = {
+    love:'❤️',
+    like:'👍',
+    care:'🥰',
+    adore:'💕',
+    kiss:'😘'
+  };
+
+  const languageSelect = document.getElementById('languageSelect');
+  const grid = document.getElementById('galleryGrid');
+  const message = document.getElementById('galleryMessage');
+
+  const viewer = document.getElementById('mediaViewer');
+  const viewerMedia = document.getElementById('viewerMedia');
+  const viewerCaption = document.getElementById('viewerCaption');
+  const viewerReactions = document.getElementById('viewerReactions');
+
+  /* LANGUAGE */
+  let currentLanguage =
+    window.NiNiSettings?.getLanguage() ||
+    localStorage.getItem('nini-page-language-gallery') ||
+    localStorage.getItem('nini-home-language') ||
+    localStorage.getItem('nini-language') ||
+    'en';
+
+  if (!translations[currentLanguage]) currentLanguage = 'en';
+
+  function updatePageLanguage() {
+    const t = translations[currentLanguage];
+
+    document.documentElement.lang = currentLanguage;
     languageSelect.value = currentLanguage;
 
-    languageSelect.addEventListener('change', event => {
-      changeLanguage(event.target.value);
-    });
+    const heading = document.getElementById('pageHeading');
 
-    window.addEventListener('nini-language-change', event => {
-      const language = event.detail?.language;
-      if (language) changeLanguage(language);
-    });
+    if (galleryType === 'photo') {
+      heading.textContent = t.photoTitle;
+    } else if (galleryType === 'video') {
+      heading.textContent = t.videoTitle;
+    } else {
+      heading.textContent = t.allTitle;
+    }
 
-    document.getElementById('backButton').addEventListener('click', () => {
-      if (window.history.length > 1) {
-        window.history.back();
-      } else {
-        window.location.href = './index.html';
+    document.getElementById('pageSubtitle').textContent =
+      galleryType === 'photo'
+        ? t.photoSubtitle
+        : galleryType === 'video'
+          ? t.videoSubtitle
+          : t.allSubtitle;
+
+    document.getElementById('backButton').textContent = t.back;
+
+    if (message.dataset.state === 'loading') {
+      message.textContent = t.loading;
+    } else if (message.dataset.state === 'empty') {
+      message.textContent =
+        galleryType === 'photo'
+          ? t.noPhoto
+          : galleryType === 'video'
+            ? t.noVideo
+            : t.noAll;
+    } else if (message.dataset.state === 'error') {
+      message.textContent = t.error;
+    }
+
+    document.querySelectorAll('.reaction-option').forEach(button => {
+      const type = button.dataset.reaction;
+      const small = button.querySelector('small');
+
+      if (small) {
+        small.textContent = t.reactionNames[type];
       }
     });
 
-    document.getElementById('closeViewer').addEventListener('click', closeViewer);
+    document.querySelectorAll('.reaction-icon').forEach(icon => {
+      const type = icon.dataset.reaction;
 
-    viewer.addEventListener('click', event => {
-      if (event.target === viewer) closeViewer();
+      if (type) {
+        icon.setAttribute('aria-label', t.reactionNames[type]);
+      }
     });
+  }
 
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') closeViewer();
-    });
+  function changeLanguage(language) {
+    if (!translations[language]) return;
 
+    currentLanguage = language;
+
+    if (window.NiNiSettings?.saveLanguage) {
+      window.NiNiSettings.saveLanguage(language);
+    }
+
+    localStorage.setItem('nini-language', language);
+
+    languageSelect.value = language;
     updatePageLanguage();
-    loadGallery();
-  </script>
+  }
+
+  languageSelect.addEventListener('change', event => {
+    changeLanguage(event.target.value);
+  });
+
+  window.addEventListener('nini-language-change', event => {
+    const language = event.detail?.language;
+    if (language) changeLanguage(language);
+  });
+
+  /* GALLERY MESSAGE */
+  function showMessage(state) {
+    const t = translations[currentLanguage];
+
+    message.dataset.state = state;
+    message.style.display = 'block';
+    message.classList.toggle('error', state === 'error');
+
+    if (state === 'loading') {
+      message.textContent = t.loading;
+    } else if (state === 'empty') {
+      message.textContent =
+        galleryType === 'photo'
+          ? t.noPhoto
+          : galleryType === 'video'
+            ? t.noVideo
+            : t.noAll;
+    } else if (state === 'error') {
+      message.textContent = t.error;
+    }
+  }
+
+  /* REACTION DATA */
+  function normalizeReactionTypes(data) {
+    if (!Array.isArray(data)) return [];
+
+    return [...new Set(
+      data.map(item => {
+        if (typeof item === 'string') return item;
+
+        return item?.reaction_type ||
+          item?.type ||
+          item?.reaction ||
+          '';
+      }).filter(type => reactionMeta[type])
+    )];
+  }
+
+  async function refreshReactionIcons(memory, iconContainer) {
+    try {
+      const data = await getMemoryReactionTypes(memory.id);
+      const types = normalizeReactionTypes(data);
+
+      iconContainer.innerHTML = '';
+
+      types.forEach(type => {
+        const icon = document.createElement('span');
+
+        icon.className = 'reaction-icon';
+        icon.dataset.reaction = type;
+        icon.textContent = reactionMeta[type];
+
+        icon.setAttribute(
+          'aria-label',
+          translations[currentLanguage].reactionNames[type]
+        );
+
+        iconContainer.appendChild(icon);
+      });
+    } catch (error) {
+      console.error('Reaction display error:', error);
+    }
+  }
+
+  async function saveReaction(memory, type, controls) {
+    const status = controls.querySelector('.reaction-status');
+    const loveButton = controls.querySelector('.reaction-love');
+
+    if (loveButton.disabled) return;
+
+    loveButton.disabled = true;
+
+    if (status) status.textContent = '';
+
+    try {
+      await setMemoryReaction(memory.id, type);
+
+      const icons = controls.querySelector('.reaction-icons');
+      await refreshReactionIcons(memory, icons);
+
+    } catch (error) {
+      console.error('Reaction save error:', error);
+
+      if (status) {
+        status.textContent =
+          translations[currentLanguage].reactionError;
+      }
+    } finally {
+      loveButton.disabled = false;
+    }
+  }
+
+  /* REACTION BUTTONS */
+  function createReactionControls(memory) {
+    const area = document.createElement('div');
+    area.className = 'reaction-area';
+
+    const icons = document.createElement('div');
+    icons.className = 'reaction-icons';
+    icons.setAttribute('aria-label', 'Reaction types');
+
+    const loveButton = document.createElement('button');
+    loveButton.className = 'reaction-love';
+    loveButton.type = 'button';
+    loveButton.textContent = '♡';
+    loveButton.setAttribute('aria-label', 'Love reaction');
+    loveButton.title = 'Love';
+
+    const picker = document.createElement('div');
+    picker.className = 'reaction-picker';
+
+    let holdTimer = null;
+    let longPressTriggered = false;
+    let activePointerId = null;
+
+    function closePicker() {
+      picker.classList.remove('active');
+    }
+
+    function openPicker() {
+      picker.classList.add('active');
+    }
+
+    function clearHoldTimer() {
+      if (holdTimer) {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+      }
+    }
+
+    Object.entries(reactionMeta).forEach(([type, emoji]) => {
+      const option = document.createElement('button');
+
+      option.type = 'button';
+      option.className = 'reaction-option';
+      option.dataset.reaction = type;
+
+      const icon = document.createElement('span');
+      icon.textContent = emoji;
+
+      const name = document.createElement('small');
+      name.textContent =
+        translations[currentLanguage].reactionNames[type];
+
+      option.appendChild(icon);
+      option.appendChild(name);
+
+      option.addEventListener('pointerdown', event => {
+        event.stopPropagation();
+      });
+
+      option.addEventListener('click', async event => {
+        event.stopPropagation();
+        closePicker();
+        await saveReaction(memory, type, area);
+      });
+
+      picker.appendChild(option);
+    });
+
+    /* Press and hold to open reaction picker */
+    loveButton.addEventListener('pointerdown', event => {
+      if (event.button !== undefined && event.button !== 0) return;
+
+      clearHoldTimer();
+
+      activePointerId = event.pointerId;
+      longPressTriggered = false;
+
+      holdTimer = setTimeout(() => {
+        holdTimer = null;
+        longPressTriggered = true;
+        openPicker();
+      }, 2000);
+    });
+
+    loveButton.addEventListener('pointerup', event => {
+      if (activePointerId !== event.pointerId) return;
+
+      clearHoldTimer();
+      activePointerId = null;
+    });
+
+    loveButton.addEventListener('pointercancel', () => {
+      clearHoldTimer();
+      activePointerId = null;
+      longPressTriggered = false;
+    });
+
+    loveButton.addEventListener('pointerleave', () => {
+      clearHoldTimer();
+      activePointerId = null;
+    });
+
+    loveButton.addEventListener('contextmenu', event => {
+      event.preventDefault();
+    });
+
+    /* Single tap = Love reaction */
+    loveButton.addEventListener('click', async event => {
+      event.stopPropagation();
+
+      if (longPressTriggered) {
+        longPressTriggered = false;
+        return;
+      }
+
+      closePicker();
+      await saveReaction(memory, 'love', area);
+    });
+
+    area.addEventListener('click', event => {
+      if (
+        !picker.contains(event.target) &&
+        event.target !== loveButton
+      ) {
+        closePicker();
+      }
+    });
+
+    area.appendChild(icons);
+    area.appendChild(loveButton);
+    area.appendChild(picker);
+
+    const status = document.createElement('div');
+    status.className = 'reaction-status';
+    area.appendChild(status);
+
+    refreshReactionIcons(memory, icons);
+
+    return area;
+  }
+
+  /* VIEWER */
+  function openViewer(memory) {
+    viewerMedia.innerHTML = '';
+    viewerReactions.innerHTML = '';
+
+    if (memory.media_type === 'video') {
+      const video = document.createElement('video');
+
+      video.src = memory.media_url;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+
+      viewerMedia.appendChild(video);
+
+      video.play().catch(() => {});
+    } else {
+      const img = document.createElement('img');
+
+      img.src = memory.media_url;
+      img.alt = memory.title || 'NiNi Couple memory';
+
+      viewerMedia.appendChild(img);
+    }
+
+    viewerCaption.textContent = memory.title || '';
+    viewerReactions.appendChild(createReactionControls(memory));
+
+    viewer.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeViewer() {
+    const video = viewerMedia.querySelector('video');
+
+    if (video) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+
+    viewer.classList.remove('active');
+    viewerMedia.innerHTML = '';
+    viewerCaption.textContent = '';
+    viewerReactions.innerHTML = '';
+
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('closeViewer')
+    .addEventListener('click', closeViewer);
+
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) closeViewer();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeViewer();
+  });
+
+  /* MEMORY CARD */
+  function createMemoryCard(memory) {
+    const card = document.createElement('article');
+    card.className = 'memory-card';
+
+    const mediaWrap = document.createElement('div');
+    mediaWrap.className = 'media-wrap';
+
+    if (memory.media_type === 'video') {
+      const video = document.createElement('video');
+
+      video.src = memory.media_url;
+      video.preload = 'metadata';
+      video.muted = true;
+      video.playsInline = true;
+
+      const label = document.createElement('span');
+      label.className = 'video-label';
+      label.textContent = '▶ Video';
+
+      mediaWrap.appendChild(video);
+      mediaWrap.appendChild(label);
+
+    } else {
+      const img = document.createElement('img');
+
+      img.src = memory.media_url;
+      img.alt = memory.title || 'NiNi Couple photo';
+      img.loading = 'lazy';
+
+      mediaWrap.appendChild(img);
+    }
+
+    mediaWrap.addEventListener('click', () => openViewer(memory));
+
+    const info = document.createElement('div');
+    info.className = 'memory-info';
+
+    const title = document.createElement('h3');
+    title.textContent = memory.title || 'Beautiful Memory';
+
+    const description = document.createElement('p');
+    description.textContent = memory.description || '';
+
+    info.appendChild(title);
+
+    if (memory.description) {
+      info.appendChild(description);
+    }
+
+    if (memory.created_at) {
+      const date = document.createElement('span');
+      date.className = 'date';
+
+      const parsedDate = new Date(memory.created_at);
+
+      if (!Number.isNaN(parsedDate.getTime())) {
+        date.textContent = parsedDate.toLocaleDateString();
+      }
+
+      info.appendChild(date);
+    }
+
+    card.appendChild(mediaWrap);
+    card.appendChild(info);
+    card.appendChild(createReactionControls(memory));
+
+    return card;
+  }
+
+  /* LOAD GALLERY FROM SUPABASE */
+  async function loadGallery() {
+    showMessage('loading');
+
+    try {
+      const memories = await getMemories();
+
+      const filteredMemories = (memories || []).filter(memory => {
+        if (galleryType === 'photo') {
+          return memory.media_type !== 'video';
+        }
+
+        if (galleryType === 'video') {
+          return memory.media_type === 'video';
+        }
+
+        return true;
+      });
+
+      grid.innerHTML = '';
+
+      if (filteredMemories.length === 0) {
+        showMessage('empty');
+        return;
+      }
+
+      filteredMemories.forEach(memory => {
+        if (!memory.media_url) return;
+
+        grid.appendChild(createMemoryCard(memory));
+      });
+
+      if (grid.children.length === 0) {
+        showMessage('empty');
+      } else {
+        message.style.display = 'none';
+        message.dataset.state = 'loaded';
+      }
+
+    } catch (error) {
+      console.error('Gallery loading error:', error);
+
+      grid.innerHTML = '';
+      showMessage('error');
+    }
+  }
+
+  /* INITIALIZE */
+  updatePageLanguage();
+  loadGallery();
+
+</script>
 
 </body>
 </html>
