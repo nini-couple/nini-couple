@@ -195,8 +195,6 @@
       font-size: 11px;
     }
 
-    /* Reaction controls */
-
     .reaction-area {
       position: relative;
       z-index: 3;
@@ -336,8 +334,6 @@
       text-align: center;
       font-size: 12px;
     }
-
-    /* Media viewer */
 
     .viewer {
       display: none;
@@ -494,6 +490,9 @@
     </div>
   </div>
 
+  <!-- Shared Settings -->
+  <script src="./settings.js"></script>
+
   <script type="module">
     import {
       getMemories,
@@ -588,7 +587,13 @@
       kiss: '😘'
     };
 
-    let currentLanguage = localStorage.getItem('nini-language') || 'en';
+    const languageSelect = document.getElementById('languageSelect');
+
+    // Read the language saved by the shared Settings system.
+    let currentLanguage =
+      window.NiNiSettings?.getLanguage() ||
+      localStorage.getItem('nini-language') ||
+      'en';
 
     if (!translations[currentLanguage]) {
       currentLanguage = 'en';
@@ -605,6 +610,7 @@
       const t = translations[currentLanguage];
 
       document.documentElement.lang = currentLanguage;
+      languageSelect.value = currentLanguage;
 
       document.getElementById('pageHeading').textContent =
         galleryType === 'photo'
@@ -649,6 +655,23 @@
           icon.setAttribute('aria-label', t.reactionNames[type]);
         }
       });
+    }
+
+    function changeLanguage(language) {
+      if (!translations[language]) return;
+
+      currentLanguage = language;
+
+      // Save this page's language override through shared Settings.
+      if (window.NiNiSettings?.saveLanguage) {
+        window.NiNiSettings.saveLanguage(language);
+      }
+
+      // Keep the old Gallery key in sync for compatibility.
+      localStorage.setItem('nini-language', language);
+
+      languageSelect.value = language;
+      updatePageLanguage();
     }
 
     function showMessage(state) {
@@ -698,14 +721,13 @@
           const icon = document.createElement('span');
           icon.className = 'reaction-icon';
           icon.dataset.reaction = type;
-
-          // Love reaction displays ❤️
           icon.textContent = reactionMeta[type];
 
           icon.setAttribute(
             'aria-label',
             translations[currentLanguage].reactionNames[type]
           );
+
           iconContainer.appendChild(icon);
         });
       } catch (error) {
@@ -797,8 +819,6 @@
         option.dataset.reaction = type;
 
         const icon = document.createElement('span');
-
-        // Picker Love option displays ❤️
         icon.textContent = emoji;
 
         const name = document.createElement('small');
@@ -1043,12 +1063,17 @@
       }
     }
 
-    document.getElementById('languageSelect').value = currentLanguage;
+    // Existing Gallery language selector.
+    languageSelect.value = currentLanguage;
 
-    document.getElementById('languageSelect').addEventListener('change', event => {
-      currentLanguage = event.target.value;
-      localStorage.setItem('nini-language', currentLanguage);
-      updatePageLanguage();
+    languageSelect.addEventListener('change', event => {
+      changeLanguage(event.target.value);
+    });
+
+    // Receive language changes from shared Settings if needed.
+    window.addEventListener('nini-language-change', event => {
+      const language = event.detail?.language;
+      if (language) changeLanguage(language);
     });
 
     document.getElementById('backButton').addEventListener('click', () => {
