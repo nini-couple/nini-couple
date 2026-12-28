@@ -55,7 +55,7 @@ function applyTheme(theme) {
   document.querySelector('meta[name="theme-color"]')
     ?.setAttribute(
       'content',
-      selectedTheme === 'light' ? '#e9e5d8' : '#090909'
+      selectedTheme === 'light' ? '#e9e3d5' : '#090909'
     );
 
   localStorage.setItem(SETTINGS.themeKey, selectedTheme);
@@ -68,17 +68,30 @@ function createSettings() {
   const style = document.createElement('style');
 
   style.textContent = `
-    /* SETTINGS ICON */
-    #niniSettingsButton {
+    /* SETTINGS + MENU GROUP */
+    #niniHeaderControls {
+      display: inline-flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 5px !important;
+      flex-shrink: 0 !important;
+      width: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    #niniHeaderControls #niniSettingsButton {
       box-sizing: border-box;
-      display: inline-flex;
+      display: inline-flex !important;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      flex: 0 0 35px;
       width: 35px;
+      min-width: 35px;
       height: 35px;
+      margin: 0 !important;
       padding: 0;
-      margin: 0 0 0 0;
       border-radius: 9px;
       border: 1px solid rgba(214,181,109,.42);
       background: #171717;
@@ -89,16 +102,15 @@ function createSettings() {
       transition: .2s ease;
     }
 
-    #niniSettingsButton:hover {
+    #niniHeaderControls #niniSettingsButton:hover {
       background: #292319;
       border-color: #d6b56d;
-      transform: rotate(20deg);
     }
 
-    /* KEEP SETTINGS AND MENU CLOSE */
-    #niniSettingsButton + .menu-btn,
-    #niniSettingsButton + #menuBtn {
-      margin-left: -13px !important;
+    #niniHeaderControls .menu-btn,
+    #niniHeaderControls #menuBtn {
+      margin: 0 !important;
+      flex-shrink: 0 !important;
     }
 
     /* SETTINGS PANEL */
@@ -106,31 +118,30 @@ function createSettings() {
       box-sizing: border-box;
       position: fixed;
       z-index: 999999;
-      top: 85px;
-      right: 12px;
-      width: min(380px, calc(100vw - 24px));
-      max-height: calc(100dvh - 110px);
+      display: none;
+      width: 300px;
+      max-width: calc(100vw - 24px);
+      max-height: min(440px, calc(100dvh - 125px));
       overflow-y: auto;
       overscroll-behavior: contain;
-      padding: 20px;
-      border: 1px solid #c6ad79;
-      border-radius: 16px;
-      background: #171613;
-      color: #f1e8d5;
-      box-shadow: 0 14px 40px rgba(0,0,0,.35);
+      padding: 17px;
+      border: 1px solid #c7ad7b;
+      border-radius: 14px;
+      background: #191815;
+      color: #f2ead9;
+      box-shadow: 0 12px 32px rgba(0,0,0,.32);
       font-family: 'DM Sans', Arial, sans-serif;
-      display: none;
     }
 
     #niniSettingsPanel.open {
       display: block;
-      animation: niniSettingsOpen .18s ease;
+      animation: niniSettingsOpen .16s ease;
     }
 
     @keyframes niniSettingsOpen {
       from {
         opacity: 0;
-        transform: translateY(-7px);
+        transform: translateY(-5px);
       }
       to {
         opacity: 1;
@@ -142,243 +153,273 @@ function createSettings() {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 13px;
-      border-bottom: 1px solid rgba(214,181,109,.25);
+      gap: 10px;
+      margin-bottom: 15px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(214,181,109,.22);
     }
 
     .nini-settings-heading h3 {
       margin: 0;
-      color: #e4c98f;
-      font-size: 21px;
+      color: #e5c990;
+      font-size: 20px;
       font-weight: 600;
     }
 
     #niniSettingsClose {
-      box-sizing: border-box;
-      width: 34px;
-      height: 34px;
       display: grid;
       place-items: center;
-      border: 1px solid rgba(214,181,109,.4);
-      border-radius: 9px;
-      background: #282319;
-      color: #ead7ad;
-      font-size: 22px;
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border: 1px solid rgba(214,181,109,.35);
+      border-radius: 8px;
+      background: #29251d;
+      color: #ead9b5;
+      font-size: 21px;
       line-height: 1;
       cursor: pointer;
     }
 
-    #niniSettingsClose:hover {
-      background: #d6b56d;
-      color: #171613;
-    }
-
-    #niniSettingsPanel label {
+    .nini-settings-label {
       display: block;
-      margin: 15px 0 8px;
-      color: #d9bd83;
+      margin: 14px 0 8px;
+      color: #d9bd87;
       font-size: 13px;
       font-weight: 600;
     }
 
-    #niniSettingsPanel select {
-      box-sizing: border-box;
-      display: block;
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 12px;
-      border: 1px solid rgba(214,181,109,.42);
-      border-radius: 10px;
-      background: #242119;
-      color: #f4ead7;
-      font-size: 14px;
-      outline: none;
-      cursor: pointer;
+    /* CUSTOM OPTIONS - NO NATIVE SELECT */
+    .nini-option-list {
+      display: grid;
+      gap: 7px;
     }
 
-    #niniSettingsPanel select:focus {
-      border-color: #d6b56d;
-      box-shadow: 0 0 0 2px rgba(214,181,109,.12);
+    .nini-option {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      width: 100%;
+      min-height: 40px;
+      padding: 9px 11px;
+      border: 1px solid rgba(214,181,109,.22);
+      border-radius: 9px;
+      background: #24221d;
+      color: #eee5d3;
+      font-family: inherit;
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease;
+    }
+
+    .nini-option:hover {
+      border-color: #bda16c;
+      background: #302b21;
+    }
+
+    .nini-option.active {
+      border-color: #c9aa70;
+      background: #373023;
+      color: #f2d9a8;
+    }
+
+    .nini-option-check {
+      flex-shrink: 0;
+      color: #d7b979;
+      font-size: 14px;
+      opacity: 0;
+    }
+
+    .nini-option.active .nini-option-check {
+      opacity: 1;
     }
 
     .nini-settings-note {
-      margin: 15px 0 0;
-      color: #b6aa91;
-      font-size: 11px;
-      line-height: 1.6;
+      margin: 13px 0 0;
+      color: #b8ad99;
+      font-size: 10px;
+      line-height: 1.5;
     }
 
-    /* =================================
-       SOFT CHAMPAGNE LIGHT THEME
-    ================================= */
+    /* ==================================
+       CHAMPAGNE LIGHT THEME
+    ================================== */
 
     html[data-theme="light"] body {
-      background: #e9e5d8 !important;
-      color: #403b30 !important;
+      background: #e9e3d5 !important;
+      color: #40382d !important;
     }
 
     html[data-theme="light"] header {
-      background: rgba(233,229,216,.98) !important;
-      border-color: #d3c7ac !important;
-      box-shadow: 0 3px 16px rgba(70,58,35,.08) !important;
+      background: rgba(233,227,213,.98) !important;
+      border-color: #d2c4a8 !important;
+      box-shadow: 0 3px 16px rgba(65,49,27,.07) !important;
     }
 
     html[data-theme="light"] nav {
-      background: #e9e5d8 !important;
+      background: #e9e3d5 !important;
     }
 
     html[data-theme="light"] nav a {
-      color: #554b39 !important;
+      color: #514638 !important;
     }
 
     html[data-theme="light"] .logo {
-      color: #827047 !important;
-    }
-
-    html[data-theme="light"] h1,
-    html[data-theme="light"] h2,
-    html[data-theme="light"] h3 {
-      color: #806b43 !important;
+      color: #75603d !important;
     }
 
     html[data-theme="light"] main,
     html[data-theme="light"] section {
-      color: #403b30 !important;
+      color: #40382d !important;
+    }
+
+    html[data-theme="light"] h1,
+    html[data-theme="light"] h2,
+    html[data-theme="light"] h3,
+    html[data-theme="light"] .section-title {
+      color: #765d37 !important;
+    }
+
+    html[data-theme="light"] p,
+    html[data-theme="light"] .bio,
+    html[data-theme="light"] .detail {
+      color: #625747 !important;
     }
 
     html[data-theme="light"] .profile-card,
     html[data-theme="light"] .journey-box,
     html[data-theme="light"] .media-card,
     html[data-theme="light"] .card {
-      background: #f0eadc !important;
-      color: #403b30 !important;
-      border-color: #d5c7a8 !important;
-      box-shadow: 0 5px 18px rgba(70,58,35,.07) !important;
+      background: #f0eadd !important;
+      color: #40382d !important;
+      border-color: #d6c7a8 !important;
+      box-shadow: 0 5px 18px rgba(65,49,27,.06) !important;
     }
 
     html[data-theme="light"] .journey {
       background: linear-gradient(
         135deg,
-        #e2d7bf,
-        #f0eadc
+        #ded2b9,
+        #f0eadd
       ) !important;
     }
 
     html[data-theme="light"] footer {
-      background: #ded4bf !important;
-      color: #514735 !important;
+      background: #dcd1bc !important;
+      color: #514638 !important;
     }
 
-    html[data-theme="light"] p,
-    html[data-theme="light"] .bio,
-    html[data-theme="light"] .detail,
     html[data-theme="light"] footer p {
-      color: #675e4d !important;
+      color: #5f5444 !important;
     }
 
     html[data-theme="light"] .detail strong {
-      color: #927747 !important;
+      color: #806541 !important;
     }
 
     html[data-theme="light"] .language-select,
     html[data-theme="light"] .back-btn,
     html[data-theme="light"] .menu-btn {
-      background: #f0eadc !important;
-      color: #786642 !important;
-      border-color: #d1c09c !important;
+      background: #f0eadd !important;
+      color: #705b3d !important;
+      border-color: #cdbb98 !important;
     }
 
     html[data-theme="light"] .toolbar {
-      background: #e1d8c6 !important;
-      color: #403b30 !important;
+      background: #e0d6c3 !important;
+      color: #40382d !important;
     }
 
     html[data-theme="light"] input,
-    html[data-theme="light"] textarea,
-    html[data-theme="light"] select {
-      background-color: #f2ecdf;
-      color: #403b30;
-      border-color: #d1c09c;
+    html[data-theme="light"] textarea {
+      background: #f3ede1 !important;
+      color: #40382d !important;
+      border-color: #cdbb98 !important;
     }
 
-    /* SETTINGS ICON - LIGHT */
+    /* Preserve readability over homepage photo */
+    html[data-theme="light"] .hero h1,
+    html[data-theme="light"] .hero h2,
+    html[data-theme="light"] .hero p {
+      color: #f5ead2 !important;
+      text-shadow: 0 2px 8px rgba(0,0,0,.65) !important;
+    }
+
+    /* SETTINGS BUTTON - LIGHT */
     html[data-theme="light"] #niniSettingsButton {
-      background: #eee7d7;
-      color: #806b43;
-      border-color: #cbb98f;
-    }
-
-    html[data-theme="light"] #niniSettingsButton:hover {
-      background: #e0d3b8;
+      background: #f0eadd;
+      color: #806541;
+      border-color: #cdbb98;
     }
 
     /* SETTINGS PANEL - LIGHT */
     html[data-theme="light"] #niniSettingsPanel {
-      background: #eee8da;
-      color: #403b30;
-      border-color: #c5ad7b;
-      box-shadow: 0 14px 40px rgba(70,58,35,.2);
+      background: #f0eadd;
+      color: #40382d;
+      border-color: #c7ad7b;
+      box-shadow: 0 12px 32px rgba(65,49,27,.18);
     }
 
     html[data-theme="light"] .nini-settings-heading {
-      border-bottom-color: #d9cdb5;
+      border-bottom-color: #d9cdb7;
     }
 
     html[data-theme="light"] .nini-settings-heading h3 {
-      color: #806b43 !important;
+      color: #765d37 !important;
     }
 
     html[data-theme="light"] #niniSettingsClose {
-      background: #e1d7c3;
-      color: #76613c;
-      border-color: #cbb98f;
+      background: #e3d8c3;
+      color: #705b3d;
+      border-color: #cdbb98;
     }
 
-    html[data-theme="light"] #niniSettingsClose:hover {
-      background: #c5a66b;
-      color: #fffaf0;
+    html[data-theme="light"] .nini-settings-label {
+      color: #806541;
     }
 
-    html[data-theme="light"] #niniSettingsPanel label {
-      color: #806b43;
+    html[data-theme="light"] .nini-option {
+      background: #e7dece;
+      color: #514638;
+      border-color: #d3c3a3;
     }
 
-    html[data-theme="light"] #niniSettingsPanel select {
-      background: #e5ddcb;
-      color: #403b30;
-      border-color: #cbb98f;
+    html[data-theme="light"] .nini-option:hover {
+      background: #ded1b8;
+    }
+
+    html[data-theme="light"] .nini-option.active {
+      background: #d9c8a7;
+      border-color: #ad8c56;
+      color: #443726;
+    }
+
+    html[data-theme="light"] .nini-option-check {
+      color: #765d37;
     }
 
     html[data-theme="light"] .nini-settings-note {
-      color: #756a55;
+      color: #756a57;
     }
 
     @media(max-width:600px) {
-      #niniSettingsButton {
+      #niniHeaderControls {
+        gap: 4px !important;
+      }
+
+      #niniHeaderControls #niniSettingsButton {
         width: 34px;
+        min-width: 34px;
         height: 34px;
-        font-size: 18px;
       }
 
       #niniSettingsPanel {
-        left: 12px;
-        right: 12px;
-        width: auto;
-        max-width: 430px;
-        margin-left: auto;
-        margin-right: auto;
-        padding: 18px;
-        border-radius: 0 0 15px 15px;
-        max-height: calc(100dvh - 105px);
-      }
-    }
-
-    @media(max-width:360px) {
-      #niniSettingsPanel {
-        left: 8px;
-        right: 8px;
+        width: 290px;
+        max-width: calc(100vw - 24px);
+        max-height: min(400px, calc(100dvh - 120px));
         padding: 15px;
       }
     }
@@ -394,7 +435,7 @@ function createSettings() {
   button.setAttribute('aria-label', 'Open Settings');
   button.setAttribute('aria-expanded', 'false');
 
-  /* SETTINGS PANEL */
+  /* PANEL */
   const panel = document.createElement('div');
   panel.id = 'niniSettingsPanel';
 
@@ -405,42 +446,69 @@ function createSettings() {
         aria-label="Close Settings">×</button>
     </div>
 
-    <label for="niniSettingsLanguage">
+    <span class="nini-settings-label">
       Language / भाषा / भाषा
-    </label>
+    </span>
 
-    <select id="niniSettingsLanguage">
-      <option value="en">🇬🇧 English</option>
-      <option value="ne">🇳🇵 नेपाली</option>
-      <option value="hi">🇮🇳 हिन्दी</option>
-    </select>
+    <div class="nini-option-list" id="niniLanguageOptions">
+      <button class="nini-option" type="button" data-language="en">
+        <span>🇬🇧 English</span>
+        <span class="nini-option-check">✓</span>
+      </button>
 
-    <label for="niniSettingsTheme">
+      <button class="nini-option" type="button" data-language="ne">
+        <span>🇳🇵 नेपाली</span>
+        <span class="nini-option-check">✓</span>
+      </button>
+
+      <button class="nini-option" type="button" data-language="hi">
+        <span>🇮🇳 हिन्दी</span>
+        <span class="nini-option-check">✓</span>
+      </button>
+    </div>
+
+    <span class="nini-settings-label">
       Appearance / Theme
-    </label>
+    </span>
 
-    <select id="niniSettingsTheme">
-      <option value="dark">🌙 Dark Mode</option>
-      <option value="light">✨ Champagne Light Mode</option>
-    </select>
+    <div class="nini-option-list" id="niniThemeOptions">
+      <button class="nini-option" type="button" data-theme-choice="dark">
+        <span>🌙 Dark Mode</span>
+        <span class="nini-option-check">✓</span>
+      </button>
+
+      <button class="nini-option" type="button" data-theme-choice="light">
+        <span>✨ Champagne Light</span>
+        <span class="nini-option-check">✓</span>
+      </button>
+    </div>
 
     <p class="nini-settings-note">
       Your selected language and appearance are saved automatically.
     </p>
   `;
 
-  /* PUT SETTINGS BEFORE MENU */
+  /* GROUP SETTINGS WITH MENU */
   const menuButton =
     document.getElementById('menuBtn') ||
     document.querySelector('.menu-btn');
 
   if (menuButton && menuButton.parentNode) {
-    menuButton.insertAdjacentElement('beforebegin', button);
+    const group = document.createElement('div');
+    group.id = 'niniHeaderControls';
+
+    menuButton.parentNode.insertBefore(group, menuButton);
+
+    group.appendChild(button);
+    group.appendChild(menuButton);
   } else {
     const headerTools = document.querySelector('.header-tools');
 
     if (headerTools) {
-      headerTools.appendChild(button);
+      const group = document.createElement('div');
+      group.id = 'niniHeaderControls';
+      headerTools.appendChild(group);
+      group.appendChild(button);
     } else {
       const header = document.querySelector('header');
 
@@ -454,17 +522,27 @@ function createSettings() {
 
   document.body.appendChild(panel);
 
-  const languageControl =
-    panel.querySelector('#niniSettingsLanguage');
+  const closeButton = panel.querySelector('#niniSettingsClose');
 
-  const themeControl =
-    panel.querySelector('#niniSettingsTheme');
+  /* UPDATE SELECTED OPTION DISPLAY */
+  function updateLanguageOptions(language) {
+    panel.querySelectorAll('[data-language]').forEach(option => {
+      const active = option.dataset.language === language;
+      option.classList.toggle('active', active);
+      option.setAttribute('aria-pressed', String(active));
+    });
+  }
 
-  const closeButton =
-    panel.querySelector('#niniSettingsClose');
+  function updateThemeOptions(theme) {
+    panel.querySelectorAll('[data-theme-choice]').forEach(option => {
+      const active = option.dataset.themeChoice === theme;
+      option.classList.toggle('active', active);
+      option.setAttribute('aria-pressed', String(active));
+    });
+  }
 
-  languageControl.value = getSavedLanguage();
-  themeControl.value = getSavedTheme();
+  updateLanguageOptions(getSavedLanguage());
+  updateThemeOptions(getSavedTheme());
 
   /* CLOSE PANEL */
   function closeSettings() {
@@ -472,21 +550,28 @@ function createSettings() {
     button.setAttribute('aria-expanded', 'false');
   }
 
-  /* OPEN PANEL - KEEP INSIDE SCREEN */
+  /* OPEN PANEL DIRECTLY UNDER ICON GROUP */
   function openSettings() {
-    const rect = button.getBoundingClientRect();
+    const rect = button.parentElement.getBoundingClientRect();
 
     panel.classList.add('open');
 
+    const panelWidth = panel.getBoundingClientRect().width;
     const panelHeight = panel.getBoundingClientRect().height;
 
-    const preferredTop = rect.bottom + 8;
-    const maximumTop = window.innerHeight - panelHeight - 12;
-
-    panel.style.top = Math.max(
+    const right = Math.max(
       12,
-      Math.min(preferredTop, maximumTop)
-    ) + 'px';
+      Math.min(window.innerWidth - rect.right, window.innerWidth - panelWidth - 12)
+    );
+
+    const top = Math.max(
+      8,
+      Math.min(rect.bottom + 7, window.innerHeight - panelHeight - 12)
+    );
+
+    panel.style.right = right + 'px';
+    panel.style.left = 'auto';
+    panel.style.top = top + 'px';
 
     button.setAttribute('aria-expanded', 'true');
   }
@@ -508,45 +593,53 @@ function createSettings() {
     closeSettings();
   });
 
-  /* OUTSIDE TAP CLOSE */
+  /* LANGUAGE OPTIONS */
+  panel.querySelectorAll('[data-language]').forEach(option => {
+    option.addEventListener('click', () => {
+      const language = option.dataset.language;
+
+      savePageLanguage(language);
+      updateLanguageOptions(language);
+
+      const existingSelector =
+        document.getElementById('languageSelector') ||
+        document.getElementById('languageSelect');
+
+      if (existingSelector) {
+        existingSelector.value = language;
+        existingSelector.dispatchEvent(new Event('change'));
+      } else {
+        document.dispatchEvent(
+          new CustomEvent('nini-language-change', {
+            detail: { language }
+          })
+        );
+      }
+    });
+  });
+
+  /* THEME OPTIONS */
+  panel.querySelectorAll('[data-theme-choice]').forEach(option => {
+    option.addEventListener('click', () => {
+      const theme = option.dataset.themeChoice;
+
+      applyTheme(theme);
+      updateThemeOptions(theme);
+    });
+  });
+
+  /* OUTSIDE CLICK CLOSE */
   document.addEventListener('click', event => {
     const clickedInside =
       panel.contains(event.target) ||
-      button.contains(event.target);
+      button.parentElement.contains(event.target);
 
     if (!clickedInside) {
       closeSettings();
     }
   });
 
-  /* LANGUAGE CHANGE - PANEL STAYS OPEN */
-  languageControl.addEventListener('change', () => {
-    const language = languageControl.value;
-
-    savePageLanguage(language);
-
-    const existingSelector =
-      document.getElementById('languageSelector') ||
-      document.getElementById('languageSelect');
-
-    if (existingSelector) {
-      existingSelector.value = language;
-      existingSelector.dispatchEvent(new Event('change'));
-    } else {
-      document.dispatchEvent(
-        new CustomEvent('nini-language-change', {
-          detail: { language }
-        })
-      );
-    }
-  });
-
-  /* THEME CHANGE - PANEL STAYS OPEN */
-  themeControl.addEventListener('change', () => {
-    applyTheme(themeControl.value);
-  });
-
-  /* ESCAPE TO CLOSE */
+  /* ESCAPE KEY */
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       closeSettings();
