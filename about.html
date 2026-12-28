@@ -664,15 +664,31 @@
 
   const languageSelect = document.getElementById('languageSelect');
 
+  // About page ko language override छुट्टै save हुन्छ।
+  // Homepage ko language यस पेजको default मात्र हुन्छ।
   languageSelect.addEventListener('change', event => {
-    applyLanguage(event.target.value);
+    const language = event.target.value;
+
+    localStorage.setItem('nini-page-language-about', language);
+    applyLanguage(language);
   });
 
-  applyLanguage('en');
+  // पहिले About page को आफ्नै भाषा हेर्ने,
+  // नभए Homepage को भाषा default लिने।
+  const savedLanguage =
+    localStorage.getItem('nini-page-language-about') ||
+    localStorage.getItem('nini-home-language') ||
+    'en';
+
+  languageSelect.value = savedLanguage;
+  applyLanguage(savedLanguage);
 
   document.getElementById('yearNow').textContent =
     new Date().getFullYear();
 </script>
+
+<!-- SHARED WEBSITE SETTINGS -->
+<script src="./settings.js" defer></script>
 
 </body>
 </html>
