@@ -37,7 +37,6 @@
     button, select { font:inherit; }
     a { color:inherit; text-decoration:none; }
 
-    /* HEADER — SAME STYLE AS ABOUT PAGE */
     header {
       position:sticky;
       top:0;
@@ -130,7 +129,6 @@
       font-size:17px;
     }
 
-    /* MOBILE NAVIGATION */
     @media(max-width:900px) {
       .menu-btn { display:block; }
 
@@ -195,7 +193,6 @@
       .language-select { max-width:98px; }
     }
 
-    /* GALLERY HERO */
     .hero {
       padding:68px 15px 38px;
       text-align:center;
@@ -244,7 +241,6 @@
       background:linear-gradient(90deg,transparent,var(--gold),transparent);
     }
 
-    /* GALLERY GRID */
     .gallery-container {
       width:min(1150px,92%);
       margin:42px auto 80px;
@@ -346,6 +342,7 @@
       display:inline-flex;
       align-items:center;
       justify-content:center;
+      flex-shrink:0;
       width:35px;
       height:35px;
       margin-left:auto;
@@ -354,7 +351,7 @@
       border-radius:50%;
       color:#e8d6a5;
       background:transparent;
-      font-size:29px;
+      font-size:27px;
       line-height:1;
       cursor:pointer;
       touch-action:manipulation;
@@ -389,20 +386,19 @@
 
     .reaction-icon:first-child { margin-left:0; }
 
+    /* Picker is moved to BODY, so card overflow cannot clip it */
     .reaction-picker {
-      position:absolute;
-      right:0;
-      bottom:calc(100% - 2px);
-      z-index:100;
+      position:fixed;
+      z-index:20000;
       display:none;
       align-items:center;
       justify-content:center;
-      gap:4px;
+      gap:3px;
       width:max-content;
-      max-width:calc(100vw - 24px);
-      padding:8px;
+      max-width:calc(100vw - 20px);
+      padding:7px;
       border:1px solid rgba(214,181,109,.55);
-      border-radius:30px;
+      border-radius:25px;
       background:#171510;
       box-shadow:0 8px 25px rgba(0,0,0,.65);
     }
@@ -431,6 +427,11 @@
     .reaction-option span:first-child { font-size:21px; }
     .reaction-option small { font-size:9px; }
 
+    .reaction-option.selected {
+      background:rgba(214,181,109,.2);
+      outline:1px solid rgba(214,181,109,.4);
+    }
+
     .reaction-status {
       order:3;
       width:100%;
@@ -438,7 +439,6 @@
       font-size:10px;
     }
 
-    /* LOADING / EMPTY */
     .message {
       padding:60px 20px;
       text-align:center;
@@ -457,7 +457,7 @@
       font-size:12px;
     }
 
-    /* PHOTO / VIDEO VIEWER */
+    /* VIEWER */
     .viewer {
       display:none;
       position:fixed;
@@ -515,24 +515,28 @@
     .viewer-content .reaction-love { margin-left:auto; }
 
     .close-viewer {
-      position:sticky;
-      top:0;
-      float:right;
-      z-index:105;
-      display:grid;
-      place-items:center;
-      width:39px;
-      height:39px;
-      margin-bottom:8px;
+      position:fixed;
+      top:calc(env(safe-area-inset-top) + 13px);
+      right:14px;
+      z-index:20001;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:42px;
+      height:42px;
+      padding:0;
       border:1px solid #c9a957;
       border-radius:50%;
       color:white;
       background:#171717;
+      font-family:Arial,sans-serif;
       font-size:25px;
+      line-height:1;
       cursor:pointer;
+      box-shadow:0 3px 14px rgba(0,0,0,.35);
     }
 
-    /* CHAMPAGNE LIGHT MODE — GALLERY */
+    /* LIGHT MODE */
     html[data-theme="light"] body {
       background:#e9e3d5 !important;
       color:#40382d !important;
@@ -543,21 +547,10 @@
       border-color:#d2c4a8 !important;
     }
 
-    html[data-theme="light"] nav {
-      background:#e9e3d5 !important;
-    }
-
-    html[data-theme="light"] nav a {
-      color:#514638 !important;
-    }
-
-    html[data-theme="light"] .logo {
-      color:#806541 !important;
-    }
-
-    html[data-theme="light"] .logo span {
-      color:#514638 !important;
-    }
+    html[data-theme="light"] nav { background:#e9e3d5 !important; }
+    html[data-theme="light"] nav a { color:#514638 !important; }
+    html[data-theme="light"] .logo { color:#806541 !important; }
+    html[data-theme="light"] .logo span { color:#514638 !important; }
 
     html[data-theme="light"] .back-btn,
     html[data-theme="light"] .language-select,
@@ -579,18 +572,9 @@
       text-shadow:none !important;
     }
 
-    html[data-theme="light"] .hero h1 span {
-      color:#987744 !important;
-    }
-
-    html[data-theme="light"] .hero p {
-      color:#625747 !important;
-      text-shadow:none !important;
-    }
-
-    html[data-theme="light"] .eyebrow {
-      color:#806541 !important;
-    }
+    html[data-theme="light"] .hero h1 span { color:#987744 !important; }
+    html[data-theme="light"] .hero p { color:#625747 !important; text-shadow:none !important; }
+    html[data-theme="light"] .eyebrow { color:#806541 !important; }
 
     html[data-theme="light"] .memory-card {
       background:#f0eadd !important;
@@ -598,29 +582,12 @@
       box-shadow:0 5px 18px rgba(65,49,27,.08) !important;
     }
 
-    html[data-theme="light"] .memory-info h3 {
-      color:#806541 !important;
-    }
-
-    html[data-theme="light"] .memory-info p {
-      color:#625747 !important;
-    }
-
-    html[data-theme="light"] .date {
-      color:#81745f !important;
-    }
-
-    html[data-theme="light"] .reaction-love {
-      color:#806541 !important;
-    }
-
-    html[data-theme="light"] .reaction-icon {
-      opacity:.85;
-    }
-
-    html[data-theme="light"] .message {
-      color:#705b3d !important;
-    }
+    html[data-theme="light"] .memory-info h3 { color:#806541 !important; }
+    html[data-theme="light"] .memory-info p { color:#625747 !important; }
+    html[data-theme="light"] .date { color:#81745f !important; }
+    html[data-theme="light"] .reaction-love { color:#806541 !important; }
+    html[data-theme="light"] .reaction-icon { opacity:.85; }
+    html[data-theme="light"] .message { color:#705b3d !important; }
 
     html[data-theme="light"] .footer {
       background:#dcd1bc !important;
@@ -639,9 +606,7 @@
       box-shadow:0 8px 30px rgba(65,49,27,.15);
     }
 
-    html[data-theme="light"] .viewer-caption {
-      color:#765d37 !important;
-    }
+    html[data-theme="light"] .viewer-caption { color:#765d37 !important; }
 
     html[data-theme="light"] .close-viewer {
       background:#f0eadd !important;
@@ -655,17 +620,9 @@
       box-shadow:0 8px 25px rgba(65,49,27,.2);
     }
 
-    html[data-theme="light"] .reaction-option {
-      color:#705b3d !important;
-    }
-
-    html[data-theme="light"] .reaction-option:hover {
-      background:#ded1b8 !important;
-    }
-
-    html[data-theme="light"] .reaction-status {
-      color:#806541 !important;
-    }
+    html[data-theme="light"] .reaction-option { color:#705b3d !important; }
+    html[data-theme="light"] .reaction-option:hover { background:#ded1b8 !important; }
+    html[data-theme="light"] .reaction-status { color:#806541 !important; }
 
     @media(max-width:600px) {
       .hero { padding:52px 14px 32px; }
@@ -685,19 +642,16 @@
 
       .memory-card { border-radius:13px; }
       .media-wrap { aspect-ratio:1/1; }
-
       .memory-info { padding:11px 11px 6px; }
       .memory-info h3 { font-size:19px; }
       .memory-info p { font-size:12px; }
       .date { font-size:10px; }
-
       .reaction-area { padding:7px 8px 10px; }
-      .reaction-picker { right:0; gap:1px; padding:6px; }
       .reaction-option { min-width:35px; }
       .reaction-option span:first-child { font-size:19px; }
       .reaction-option small { font-size:8px; }
-
       .viewer { padding:10px; }
+
       .viewer-content img,
       .viewer-content video { max-height:70vh; }
     }
@@ -712,7 +666,6 @@
 
 <header>
   <div class="container navbar">
-
     <a class="logo" href="index.html">NiNi <span>ᥫ᭡</span></a>
 
     <nav id="navMenu">
@@ -724,7 +677,6 @@
     </nav>
 
     <div class="header-tools">
-
       <button class="back-btn" id="backButton">← Back</button>
 
       <select class="language-select" id="languageSelect" aria-label="Choose language">
@@ -736,21 +688,17 @@
       <button class="menu-btn" id="menuBtn" aria-label="Open menu">
         <i class="fa-solid fa-bars"></i>
       </button>
-
     </div>
   </div>
 </header>
 
 <main>
-
   <section class="hero">
     <div class="container">
       <div class="infinity">∞</div>
       <div class="eyebrow">THE HEARTS BEHIND NINI</div>
 
-      <h1 id="pageHeading">
-        Our Beautiful <span>Memories</span>
-      </h1>
+      <h1 id="pageHeading">Our Beautiful <span>Memories</span></h1>
 
       <p id="pageSubtitle">
         Every picture tells a story, every video holds a moment.
@@ -764,33 +712,24 @@
     <div class="gallery-grid" id="galleryGrid"></div>
     <div class="message" id="galleryMessage">Loading memories...</div>
   </main>
-
 </main>
 
 <footer class="footer">
   © <span id="yearNow"></span> NiNi Couple ♡ Forever Together
 </footer>
 
-<!-- PHOTO / VIDEO VIEWER -->
 <div class="viewer" id="mediaViewer">
   <div class="viewer-content">
-
-    <button class="close-viewer" id="closeViewer" aria-label="Close">
-      ×
-    </button>
-
+    <button class="close-viewer" id="closeViewer" aria-label="Close">×</button>
     <div id="viewerMedia"></div>
     <div class="viewer-caption" id="viewerCaption"></div>
     <div id="viewerReactions"></div>
-
   </div>
 </div>
 
-<!-- SHARED SETTINGS -->
 <script src="./settings.js"></script>
 
 <script>
-  /* MOBILE MENU */
   const menuBtn = document.getElementById('menuBtn');
   const navMenu = document.getElementById('navMenu');
 
@@ -804,7 +743,6 @@
     });
   });
 
-  /* BACK BUTTON */
   document.getElementById('backButton').addEventListener('click', () => {
     if (window.history.length > 1) {
       window.history.back();
@@ -972,9 +910,7 @@
       const type = button.dataset.reaction;
       const small = button.querySelector('small');
 
-      if (small) {
-        small.textContent = t.reactionNames[type];
-      }
+      if (small) small.textContent = t.reactionNames[type];
     });
 
     document.querySelectorAll('.reaction-icon').forEach(icon => {
@@ -1032,7 +968,100 @@
     }
   }
 
-  /* REACTION DATA */
+  /* SHARED REACTION STATE */
+  const reactionControls = new Map();
+  const reactionSelections = new Map();
+  let activePicker = null;
+
+  function selectionStorageKey(memoryId) {
+    return `nini_my_reaction_${memoryId}`;
+  }
+
+  function getMyReaction(memoryId) {
+    if (reactionSelections.has(memoryId)) {
+      return reactionSelections.get(memoryId);
+    }
+
+    let selected = null;
+
+    try {
+      selected = localStorage.getItem(selectionStorageKey(memoryId));
+    } catch (error) {
+      console.warn('Reaction preference unavailable:', error);
+    }
+
+    if (!reactionMeta[selected]) selected = null;
+
+    reactionSelections.set(memoryId, selected);
+    return selected;
+  }
+
+  function setMyReaction(memoryId, type) {
+    reactionSelections.set(memoryId, type || null);
+
+    try {
+      if (type) {
+        localStorage.setItem(selectionStorageKey(memoryId), type);
+      } else {
+        localStorage.removeItem(selectionStorageKey(memoryId));
+      }
+    } catch (error) {
+      console.warn('Could not store reaction preference:', error);
+    }
+  }
+
+  function registerReactionControl(memoryId, control) {
+    if (!reactionControls.has(memoryId)) {
+      reactionControls.set(memoryId, new Set());
+    }
+
+    reactionControls.get(memoryId).add(control);
+  }
+
+  function unregisterReactionControl(memoryId, control) {
+    const controls = reactionControls.get(memoryId);
+    if (!controls) return;
+
+    controls.delete(control);
+
+    if (controls.size === 0) {
+      reactionControls.delete(memoryId);
+    }
+  }
+
+  function closeActivePicker() {
+    if (!activePicker) return;
+
+    activePicker.classList.remove('active');
+    activePicker = null;
+  }
+
+  function updateReactionButtons(memoryId) {
+    const selected = getMyReaction(memoryId);
+    const controls = reactionControls.get(memoryId);
+
+    if (!controls) return;
+
+    controls.forEach(control => {
+      const button = control.querySelector('.reaction-love');
+
+      if (!button) return;
+
+      button.textContent = selected ? reactionMeta[selected] : '♡';
+      button.dataset.selectedReaction = selected || '';
+      button.setAttribute(
+        'aria-label',
+        selected
+          ? translations[currentLanguage].reactionNames[selected]
+          : 'Love reaction'
+      );
+
+      button.title = selected
+        ? translations[currentLanguage].reactionNames[selected]
+        : 'Love';
+    });
+  }
+
   function normalizeReactionTypes(data) {
     if (!Array.isArray(data)) return [];
 
@@ -1048,61 +1077,116 @@
     )];
   }
 
-  async function refreshReactionIcons(memory, iconContainer) {
+  async function refreshAllReactionIcons(memory) {
     try {
       const data = await getMemoryReactionTypes(memory.id);
       const types = normalizeReactionTypes(data);
+      const controls = reactionControls.get(memory.id);
 
-      iconContainer.innerHTML = '';
+      if (!controls) return;
 
-      types.forEach(type => {
-        const icon = document.createElement('span');
+      controls.forEach(control => {
+        const iconContainer = control.querySelector('.reaction-icons');
+        if (!iconContainer) return;
 
-        icon.className = 'reaction-icon';
-        icon.dataset.reaction = type;
-        icon.textContent = reactionMeta[type];
+        iconContainer.innerHTML = '';
 
-        icon.setAttribute(
-          'aria-label',
-          translations[currentLanguage].reactionNames[type]
-        );
+        types.forEach(type => {
+          const icon = document.createElement('span');
 
-        iconContainer.appendChild(icon);
+          icon.className = 'reaction-icon';
+          icon.dataset.reaction = type;
+          icon.textContent = reactionMeta[type];
+
+          icon.setAttribute(
+            'aria-label',
+            translations[currentLanguage].reactionNames[type]
+          );
+
+          iconContainer.appendChild(icon);
+        });
       });
+
     } catch (error) {
       console.error('Reaction display error:', error);
     }
   }
 
-  async function saveReaction(memory, type, controls) {
-    const status = controls.querySelector('.reaction-status');
-    const loveButton = controls.querySelector('.reaction-love');
+  async function saveReaction(memory, type) {
+    const controls = reactionControls.get(memory.id);
 
-    if (loveButton.disabled) return;
+    if (!controls || !controls.size) return;
 
-    loveButton.disabled = true;
+    const selectedBefore = getMyReaction(memory.id);
 
-    if (status) status.textContent = '';
+    controls.forEach(control => {
+      const button = control.querySelector('.reaction-love');
+      const status = control.querySelector('.reaction-status');
+
+      if (button) button.disabled = true;
+      if (status) status.textContent = '';
+    });
 
     try {
+      /* Supabase function toggles same reaction off */
       await setMemoryReaction(memory.id, type);
 
-      const icons = controls.querySelector('.reaction-icons');
-      await refreshReactionIcons(memory, icons);
+      const nextSelection = selectedBefore === type ? null : type;
+
+      setMyReaction(memory.id, nextSelection);
+      updateReactionButtons(memory.id);
+
+      await refreshAllReactionIcons(memory);
 
     } catch (error) {
       console.error('Reaction save error:', error);
 
-      if (status) {
-        status.textContent =
-          translations[currentLanguage].reactionError;
-      }
+      controls.forEach(control => {
+        const status = control.querySelector('.reaction-status');
+
+        if (status) {
+          status.textContent =
+            translations[currentLanguage].reactionError;
+        }
+      });
+
     } finally {
-      loveButton.disabled = false;
+      controls.forEach(control => {
+        const button = control.querySelector('.reaction-love');
+        if (button) button.disabled = false;
+      });
     }
   }
 
-  /* REACTION BUTTONS */
+  /* PICKER POSITION */
+  function positionPicker(picker, button) {
+    const rect = button.getBoundingClientRect();
+
+    picker.style.visibility = 'hidden';
+    picker.classList.add('active');
+
+    const pickerRect = picker.getBoundingClientRect();
+    const margin = 10;
+
+    let left = rect.right - pickerRect.width;
+    left = Math.max(margin, Math.min(left, window.innerWidth - pickerRect.width - margin));
+
+    let top = rect.top - pickerRect.height - 9;
+
+    if (top < margin) {
+      top = rect.bottom + 9;
+    }
+
+    if (top + pickerRect.height > window.innerHeight - margin) {
+      top = window.innerHeight - pickerRect.height - margin;
+    }
+
+    picker.style.left = `${left}px`;
+    picker.style.top = `${Math.max(margin, top)}px`;
+    picker.style.visibility = 'visible';
+  }
+
+  /* REACTION CONTROLS */
   function createReactionControls(memory) {
     const area = document.createElement('div');
     area.className = 'reaction-area';
@@ -1114,30 +1198,37 @@
     const loveButton = document.createElement('button');
     loveButton.className = 'reaction-love';
     loveButton.type = 'button';
-    loveButton.textContent = '♡';
-    loveButton.setAttribute('aria-label', 'Love reaction');
-    loveButton.title = 'Love';
 
     const picker = document.createElement('div');
     picker.className = 'reaction-picker';
 
+    const status = document.createElement('div');
+    status.className = 'reaction-status';
+
     let holdTimer = null;
     let longPressTriggered = false;
     let activePointerId = null;
-
-    function closePicker() {
-      picker.classList.remove('active');
-    }
-
-    function openPicker() {
-      picker.classList.add('active');
-    }
 
     function clearHoldTimer() {
       if (holdTimer) {
         clearTimeout(holdTimer);
         holdTimer = null;
       }
+    }
+
+    function closePicker() {
+      if (activePicker === picker) {
+        closeActivePicker();
+      } else {
+        picker.classList.remove('active');
+      }
+    }
+
+    function openPicker() {
+      closeActivePicker();
+
+      activePicker = picker;
+      positionPicker(picker, loveButton);
     }
 
     Object.entries(reactionMeta).forEach(([type, emoji]) => {
@@ -1163,14 +1254,18 @@
 
       option.addEventListener('click', async event => {
         event.stopPropagation();
+
         closePicker();
-        await saveReaction(memory, type, area);
+        await saveReaction(memory, type);
       });
 
       picker.appendChild(option);
     });
 
-    /* Press and hold to open reaction picker */
+    /* Picker is outside the card to avoid overflow clipping */
+    document.body.appendChild(picker);
+
+    /* Hold for one second */
     loveButton.addEventListener('pointerdown', event => {
       if (event.button !== undefined && event.button !== 0) return;
 
@@ -1183,7 +1278,7 @@
         holdTimer = null;
         longPressTriggered = true;
         openPicker();
-      }, 2000);
+      }, 1000);
     });
 
     loveButton.addEventListener('pointerup', event => {
@@ -1208,7 +1303,7 @@
       event.preventDefault();
     });
 
-    /* Single tap = Love reaction */
+    /* Tap = Love. Tap same selected reaction = remove it. */
     loveButton.addEventListener('click', async event => {
       event.stopPropagation();
 
@@ -1218,33 +1313,53 @@
       }
 
       closePicker();
-      await saveReaction(memory, 'love', area);
-    });
-
-    area.addEventListener('click', event => {
-      if (
-        !picker.contains(event.target) &&
-        event.target !== loveButton
-      ) {
-        closePicker();
-      }
+      await saveReaction(memory, 'love');
     });
 
     area.appendChild(icons);
     area.appendChild(loveButton);
-    area.appendChild(picker);
-
-    const status = document.createElement('div');
-    status.className = 'reaction-status';
     area.appendChild(status);
 
-    refreshReactionIcons(memory, icons);
+    registerReactionControl(memory.id, area);
+    updateReactionButtons(memory.id);
+    refreshAllReactionIcons(memory);
 
     return area;
   }
 
+  /* Close picker when scrolling or tapping outside */
+  document.addEventListener('pointerdown', event => {
+    if (!activePicker) return;
+
+    if (
+      activePicker.contains(event.target) ||
+      event.target.closest('.reaction-love')
+    ) {
+      return;
+    }
+
+    closeActivePicker();
+  });
+
+  document.addEventListener('scroll', closeActivePicker, true);
+  window.addEventListener('resize', closeActivePicker);
+
   /* VIEWER */
+  let currentViewerMemory = null;
+
   function openViewer(memory) {
+    closeActivePicker();
+
+    if (currentViewerMemory) {
+      const oldControls = viewerReactions.querySelector('.reaction-area');
+
+      if (oldControls) {
+        unregisterReactionControl(currentViewerMemory.id, oldControls);
+      }
+    }
+
+    currentViewerMemory = memory;
+
     viewerMedia.innerHTML = '';
     viewerReactions.innerHTML = '';
 
@@ -1257,8 +1372,8 @@
       video.playsInline = true;
 
       viewerMedia.appendChild(video);
-
       video.play().catch(() => {});
+
     } else {
       const img = document.createElement('img');
 
@@ -1276,6 +1391,8 @@
   }
 
   function closeViewer() {
+    closeActivePicker();
+
     const video = viewerMedia.querySelector('video');
 
     if (video) {
@@ -1283,6 +1400,16 @@
       video.removeAttribute('src');
       video.load();
     }
+
+    if (currentViewerMemory) {
+      const controls = viewerReactions.querySelector('.reaction-area');
+
+      if (controls) {
+        unregisterReactionControl(currentViewerMemory.id, controls);
+      }
+    }
+
+    currentViewerMemory = null;
 
     viewer.classList.remove('active');
     viewerMedia.innerHTML = '';
@@ -1373,7 +1500,7 @@
     return card;
   }
 
-  /* LOAD GALLERY FROM SUPABASE */
+  /* LOAD GALLERY */
   async function loadGallery() {
     showMessage('loading');
 
