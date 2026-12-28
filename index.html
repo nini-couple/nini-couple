@@ -10,10 +10,8 @@
 
   <title>NiNi Couple | Forever Together</title>
 
-  <!-- NiNi Couple Official Favicon -->
   <link rel="icon" type="image/png" href="./file_000000003c2882119f4f1f62617357c0.png">
 
-  <!-- Google Website Name -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -116,6 +114,7 @@
       border-radius:8px;
     }
 
+    /* HOMEPAGE BACKGROUND SLIDESHOW */
     .hero {
       min-height:650px;
       display:flex;
@@ -123,16 +122,44 @@
       text-align:center;
       position:relative;
       overflow:hidden;
-      background:
-        linear-gradient(rgba(5,5,5,.58),rgba(5,5,5,.94)),
-        url('./images/nini-couple-home-background-1.jpg')
-        center/cover no-repeat;
+      background:#090909;
+      isolation:isolate;
+    }
+
+    .hero-slide {
+      position:absolute;
+      inset:0;
+      z-index:0;
+      opacity:0;
+      background-position:center;
+      background-size:cover;
+      background-repeat:no-repeat;
+      transition:opacity 1.6s ease-in-out;
+      will-change:opacity;
+    }
+
+    .hero-slide.active {
+      opacity:1;
+    }
+
+    .hero::after {
+      content:'';
+      position:absolute;
+      inset:0;
+      z-index:1;
+      background:linear-gradient(
+        rgba(5,5,5,.58),
+        rgba(5,5,5,.94)
+      );
+      pointer-events:none;
     }
 
     .hero-content {
       width:min(850px,90%);
       margin:auto;
       padding:100px 0;
+      position:relative;
+      z-index:2;
     }
 
     .eyebrow {
@@ -540,6 +567,10 @@
 
       .timeline { margin-top:40px; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-slide { transition:none; }
+    }
   </style>
 </head>
 
@@ -566,6 +597,20 @@
 <main>
 
   <section class="hero">
+
+    <div
+      class="hero-slide active"
+      id="heroSlideOne"
+      aria-hidden="true"
+      style="background-image:url('./images/nini-couple-home-background-1.jpg')">
+    </div>
+
+    <div
+      class="hero-slide"
+      id="heroSlideTwo"
+      aria-hidden="true">
+    </div>
+
     <div class="hero-content">
       <div class="infinity">∞</div>
       <div class="eyebrow">Two Hearts · One Beautiful Journey</div>
@@ -773,6 +818,7 @@
 </footer>
 
 <script>
+  /* MOBILE NAVIGATION */
   const menuBtn = document.getElementById('menuBtn');
   const navMenu = document.getElementById('navMenu');
 
@@ -786,6 +832,55 @@
 
   document.getElementById('yearNow').textContent = new Date().getFullYear();
 
+
+  /* HOMEPAGE BACKGROUND SLIDESHOW */
+  const heroBackgrounds = [
+    './images/nini-couple-home-background-1.jpg',
+    './images/nini-couple-home-background-2.jpeg',
+    './images/nini-couple-home-background-3.jpeg',
+    './images/nini-couple-home-background-4.jpg',
+    './images/nini-couple-home-background-5.jpeg',
+    './images/nini-couple-home-background-6.jpeg'
+  ];
+
+  const heroSlideOne = document.getElementById('heroSlideOne');
+  const heroSlideTwo = document.getElementById('heroSlideTwo');
+
+  let currentBackgroundIndex = 0;
+  let showingFirstLayer = true;
+
+  function changeHeroBackground() {
+    const nextIndex = (currentBackgroundIndex + 1) % heroBackgrounds.length;
+    const nextImageUrl = heroBackgrounds[nextIndex];
+    const imagePreloader = new Image();
+
+    imagePreloader.onload = () => {
+      const activeLayer = showingFirstLayer ? heroSlideOne : heroSlideTwo;
+      const nextLayer = showingFirstLayer ? heroSlideTwo : heroSlideOne;
+
+      nextLayer.style.backgroundImage = `url("${nextImageUrl}")`;
+
+      nextLayer.classList.add('active');
+      activeLayer.classList.remove('active');
+
+      showingFirstLayer = !showingFirstLayer;
+      currentBackgroundIndex = nextIndex;
+    };
+
+    imagePreloader.onerror = () => {
+      // Skip an unavailable image without showing an error to visitors.
+      currentBackgroundIndex = nextIndex;
+    };
+
+    imagePreloader.src = nextImageUrl;
+  }
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(changeHeroBackground, 6000);
+  }
+
+
+  /* ANNIVERSARY COUNTER */
   function updateAnniversary() {
     const start = new Date(2026, 4, 14);
     const today = new Date();
