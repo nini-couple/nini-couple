@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -463,18 +464,20 @@
 
     .reaction-icon:first-child { margin-left:0; }
 
-    /* RESPONSIVE REACTION PICKER */
+    /* REACTION PICKER - STAYS INSIDE ITS CARD */
     .reaction-picker {
-      position:fixed;
-      z-index:20000;
+      position:absolute;
+      z-index:20;
+      right:4px;
+      bottom:calc(100% - 2px);
       display:none;
       grid-template-columns:repeat(5,minmax(0,1fr));
       align-items:center;
       justify-content:center;
       gap:2px;
       box-sizing:border-box;
-      width:min(260px,calc(100vw - 20px));
-      max-width:calc(100vw - 20px);
+      width:min(260px,100%);
+      max-width:100%;
       padding:6px;
       border:1px solid rgba(214,181,109,.55);
       border-radius:18px;
@@ -1206,7 +1209,7 @@
     /* Remove its picker when the viewer closes */
     if (control?._reactionPicker) {
       if (activePicker === control._reactionPicker) {
-        activePicker = null;
+        closeActivePicker();
       }
 
       control._reactionPicker.remove();
@@ -1353,42 +1356,6 @@
     }
   }
 
-  /* PICKER POSITION */
-  function positionPicker(picker, button) {
-    const rect = button.getBoundingClientRect();
-
-    picker.style.visibility = 'hidden';
-    picker.classList.add('active');
-
-    const pickerRect = picker.getBoundingClientRect();
-    const margin = 10;
-
-    const availableWidth = window.innerWidth - margin * 2;
-    const pickerWidth = Math.min(pickerRect.width, availableWidth);
-
-    let left = rect.right - pickerWidth;
-
-    left = Math.max(
-      margin,
-      Math.min(left, window.innerWidth - pickerWidth - margin)
-    );
-
-    let top = rect.top - pickerRect.height - 9;
-
-    if (top < margin) {
-      top = rect.bottom + 9;
-    }
-
-    if (top + pickerRect.height > window.innerHeight - margin) {
-      top = window.innerHeight - pickerRect.height - margin;
-    }
-
-    picker.style.width = `${pickerWidth}px`;
-    picker.style.left = `${left}px`;
-    picker.style.top = `${Math.max(margin, top)}px`;
-    picker.style.visibility = 'visible';
-  }
-
   /* REACTION CONTROLS */
   function createReactionControls(memory) {
     const area = document.createElement('div');
@@ -1427,11 +1394,13 @@
       }
     }
 
+    /* Open picker inside its own reaction area */
     function openPicker() {
       closeActivePicker();
 
       activePicker = picker;
-      positionPicker(picker, loveButton);
+      picker.classList.add('active');
+
       updateReactionButtons(memory.id);
     }
 
@@ -1466,8 +1435,13 @@
       picker.appendChild(option);
     });
 
-    /* Keep picker outside the card */
-    document.body.appendChild(picker);
+    /*
+      IMPORTANT:
+      Picker is appended inside the reaction area,
+      not document.body. Its CSS position is absolute,
+      so it remains within the memory card or viewer area.
+    */
+    area.appendChild(picker);
     area._reactionPicker = picker;
 
     /* Hold for 500 milliseconds */
