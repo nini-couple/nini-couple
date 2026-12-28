@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,7 +23,11 @@
       --border:rgba(214,181,109,.25);
     }
 
-    * { margin:0; padding:0; box-sizing:border-box; }
+    * {
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
 
     body {
       min-height:100vh;
@@ -34,7 +37,7 @@
       line-height:1.7;
     }
 
-    button, select { font:inherit; }
+    button,select { font:inherit; }
     a { color:inherit; text-decoration:none; }
 
     header {
@@ -89,13 +92,18 @@
     .header-tools {
       display:flex;
       align-items:center;
-      gap:9px;
+      gap:7px;
       flex-shrink:0;
     }
 
     .language-select,
     .back-btn,
     .menu-btn {
+      box-sizing:border-box;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      height:40px;
       min-height:40px;
       background:#171717;
       border:1px solid var(--border);
@@ -106,7 +114,7 @@
 
     .language-select {
       max-width:130px;
-      padding:9px 8px;
+      padding:0 8px;
       font-size:12px;
       outline:none;
     }
@@ -117,20 +125,58 @@
     }
 
     .back-btn {
-      padding:8px 13px;
+      padding:0 13px;
       font-size:13px;
       white-space:nowrap;
     }
 
     .menu-btn {
       display:none;
-      min-width:42px;
-      padding:8px 12px;
+      width:40px;
+      min-width:40px;
+      padding:0;
       font-size:17px;
     }
 
+    /* SETTINGS BUTTON ALIGNMENT */
+    #niniHeaderControls {
+      display:inline-flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+      gap:5px !important;
+      flex-shrink:0 !important;
+      width:auto !important;
+      margin:0 !important;
+      padding:0 !important;
+    }
+
+    #niniHeaderControls #niniSettingsButton,
+    #niniHeaderControls .menu-btn,
+    #niniHeaderControls #menuBtn {
+      box-sizing:border-box !important;
+      display:inline-flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+      width:40px !important;
+      min-width:40px !important;
+      height:40px !important;
+      min-height:40px !important;
+      margin:0 !important;
+      padding:0 !important;
+      flex:0 0 40px !important;
+      border-radius:8px !important;
+    }
+
+    #niniHeaderControls #niniSettingsButton {
+      border:1px solid rgba(214,181,109,.42) !important;
+      background:#171717 !important;
+      color:#f0dca8 !important;
+      font-size:19px !important;
+      line-height:1 !important;
+    }
+
     @media(max-width:900px) {
-      .menu-btn { display:block; }
+      .menu-btn { display:inline-flex; }
 
       nav {
         display:none;
@@ -164,35 +210,57 @@
         letter-spacing:1px;
       }
 
-      .header-tools { gap:5px; }
+      .header-tools { gap:4px; }
+
+      .back-btn,
+      .language-select {
+        height:36px;
+        min-height:36px;
+      }
 
       .back-btn {
-        padding:7px 9px;
-        min-height:36px;
+        padding:0 8px;
         font-size:11px;
       }
 
       .language-select {
-        max-width:108px;
-        min-height:36px;
-        padding:7px 4px;
+        max-width:105px;
+        padding:0 4px;
         font-size:11px;
       }
 
-      .menu-btn {
-        min-width:36px;
-        min-height:36px;
-        padding:6px 9px;
+      #niniHeaderControls {
+        gap:4px !important;
       }
+
+      #niniHeaderControls #niniSettingsButton,
+      #niniHeaderControls .menu-btn,
+      #niniHeaderControls #menuBtn {
+        width:36px !important;
+        min-width:36px !important;
+        height:36px !important;
+        min-height:36px !important;
+        flex-basis:36px !important;
+      }
+
+      .menu-btn {
+        width:36px;
+        min-width:36px;
+        height:36px;
+        min-height:36px;
+      }
+
+      nav { top:70px; }
     }
 
     @media(max-width:370px) {
       .logo { font-size:21px; }
       .header-tools { gap:3px; }
-      .back-btn { padding:6px; }
-      .language-select { max-width:98px; }
+      .back-btn { padding:0 6px; }
+      .language-select { max-width:96px; }
     }
 
+    /* HERO */
     .hero {
       padding:68px 15px 38px;
       text-align:center;
@@ -241,6 +309,7 @@
       background:linear-gradient(90deg,transparent,var(--gold),transparent);
     }
 
+    /* GALLERY */
     .gallery-container {
       width:min(1150px,92%);
       margin:42px auto 80px;
@@ -255,6 +324,7 @@
     .memory-card {
       position:relative;
       overflow:hidden;
+      min-width:0;
       border:1px solid rgba(212,175,55,.25);
       border-radius:15px;
       background:#121212;
@@ -299,7 +369,10 @@
       pointer-events:none;
     }
 
-    .memory-info { padding:16px 16px 8px; }
+    .memory-info {
+      min-width:0;
+      padding:16px 16px 8px;
+    }
 
     .memory-info h3 {
       margin:0 0 7px;
@@ -333,6 +406,8 @@
       align-items:center;
       flex-wrap:wrap;
       gap:5px;
+      width:100%;
+      min-width:0;
       min-height:48px;
       padding:8px 14px 13px;
     }
@@ -368,17 +443,19 @@
       display:flex;
       align-items:center;
       flex-wrap:wrap;
-      gap:0;
+      gap:1px;
       margin-right:auto;
       min-width:0;
       max-width:calc(100% - 45px);
+      overflow:hidden;
     }
 
     .reaction-icon {
       display:inline-flex;
       align-items:center;
       justify-content:center;
-      margin-left:-3px;
+      flex-shrink:0;
+      margin-left:-2px;
       font-size:17px;
       line-height:1.4;
       opacity:.78;
@@ -386,46 +463,63 @@
 
     .reaction-icon:first-child { margin-left:0; }
 
-    /* Picker is moved to BODY, so card overflow cannot clip it */
+    /* RESPONSIVE REACTION PICKER */
     .reaction-picker {
       position:fixed;
       z-index:20000;
       display:none;
+      grid-template-columns:repeat(5,minmax(0,1fr));
       align-items:center;
       justify-content:center;
-      gap:3px;
-      width:max-content;
+      gap:2px;
+      box-sizing:border-box;
+      width:min(260px,calc(100vw - 20px));
       max-width:calc(100vw - 20px);
-      padding:7px;
+      padding:6px;
       border:1px solid rgba(214,181,109,.55);
-      border-radius:25px;
+      border-radius:18px;
       background:#171510;
       box-shadow:0 8px 25px rgba(0,0,0,.65);
     }
 
-    .reaction-picker.active { display:flex; }
+    .reaction-picker.active { display:grid; }
 
     .reaction-option {
+      box-sizing:border-box;
       display:flex;
       flex-direction:column;
       align-items:center;
       justify-content:center;
       gap:2px;
-      min-width:39px;
-      padding:6px 3px;
+      width:100%;
+      min-width:0;
+      min-height:49px;
+      padding:5px 1px;
       border:0;
-      border-radius:12px;
+      border-radius:10px;
       color:#e8d6a5;
       background:transparent;
       cursor:pointer;
       touch-action:manipulation;
+      overflow:hidden;
     }
 
     .reaction-option:hover,
-    .reaction-option:active { background:#39301d; }
+    .reaction-option:active {
+      background:#39301d;
+    }
 
-    .reaction-option span:first-child { font-size:21px; }
-    .reaction-option small { font-size:9px; }
+    .reaction-option span:first-child {
+      font-size:20px;
+      line-height:1.2;
+    }
+
+    .reaction-option small {
+      max-width:100%;
+      font-size:8px;
+      line-height:1.2;
+      white-space:nowrap;
+    }
 
     .reaction-option.selected {
       background:rgba(214,181,109,.2);
@@ -435,6 +529,7 @@
     .reaction-status {
       order:3;
       width:100%;
+      overflow-wrap:anywhere;
       color:#d7b86e;
       font-size:10px;
     }
@@ -560,6 +655,12 @@
       border-color:#cdbb98 !important;
     }
 
+    html[data-theme="light"] #niniHeaderControls #niniSettingsButton {
+      background:#f0eadd !important;
+      color:#806541 !important;
+      border-color:#cdbb98 !important;
+    }
+
     html[data-theme="light"] .hero {
       background:
         radial-gradient(ellipse at top,rgba(170,135,75,.18),transparent 65%),
@@ -647,9 +748,8 @@
       .memory-info p { font-size:12px; }
       .date { font-size:10px; }
       .reaction-area { padding:7px 8px 10px; }
-      .reaction-option { min-width:35px; }
+      .reaction-option { min-height:45px; }
       .reaction-option span:first-child { font-size:19px; }
-      .reaction-option small { font-size:8px; }
       .viewer { padding:10px; }
 
       .viewer-content img,
@@ -669,11 +769,11 @@
     <a class="logo" href="index.html">NiNi <span>ᥫ᭡</span></a>
 
     <nav id="navMenu">
-      <a href="index.html">HOME</a>
-      <a href="about.html">ABOUT</a>
-      <a href="gallery.html">GALLERY</a>
-      <a href="love-story.html">OUR STORY</a>
-      <a href="login.html">LOGIN</a>
+      <a href="index.html" data-nav="home">HOME</a>
+      <a href="about.html" data-nav="about">ABOUT</a>
+      <a href="gallery.html" data-nav="gallery">GALLERY</a>
+      <a href="love-story.html" data-nav="story">OUR STORY</a>
+      <a href="login.html" data-nav="login">LOGIN</a>
     </nav>
 
     <div class="header-tools">
@@ -685,7 +785,7 @@
         <option value="hi">🇮🇳 हिन्दी</option>
       </select>
 
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
         <i class="fa-solid fa-bars"></i>
       </button>
     </div>
@@ -708,10 +808,10 @@
     </div>
   </section>
 
-  <main class="gallery-container">
+  <section class="gallery-container">
     <div class="gallery-grid" id="galleryGrid"></div>
     <div class="message" id="galleryMessage">Loading memories...</div>
-  </main>
+  </section>
 </main>
 
 <footer class="footer">
@@ -720,7 +820,7 @@
 
 <div class="viewer" id="mediaViewer">
   <div class="viewer-content">
-    <button class="close-viewer" id="closeViewer" aria-label="Close">×</button>
+    <button class="close-viewer" id="closeViewer" type="button" aria-label="Close">×</button>
     <div id="viewerMedia"></div>
     <div class="viewer-caption" id="viewerCaption"></div>
     <div id="viewerReactions"></div>
@@ -734,12 +834,19 @@
   const navMenu = document.getElementById('navMenu');
 
   menuBtn.addEventListener('click', () => {
-    navMenu.classList.toggle('open');
+    const isOpen = navMenu.classList.toggle('open');
+
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+    menuBtn.setAttribute(
+      'aria-label',
+      isOpen ? 'Close menu' : 'Open menu'
+    );
   });
 
   navMenu.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       navMenu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
     });
   });
 
@@ -772,6 +879,16 @@
 
   const translations = {
     en: {
+      nav: {
+        home:'HOME',
+        about:'ABOUT',
+        gallery:'GALLERY',
+        story:'OUR STORY',
+        login:'LOGIN'
+      },
+      back:'← Back',
+      openMenu:'Open menu',
+      closeMenu:'Close menu',
       allTitle:'Our Beautiful Memories',
       photoTitle:'Photo Gallery',
       videoTitle:'Video Memories',
@@ -783,8 +900,8 @@
       noPhoto:'No photos uploaded yet.',
       noVideo:'No videos uploaded yet.',
       error:'Unable to load memories. Please try again later.',
-      back:'← Back',
       reactionError:'Reaction could not be saved. Try again.',
+      loveLabel:'Love reaction',
       reactionNames:{
         love:'Love',
         like:'Like',
@@ -795,6 +912,16 @@
     },
 
     ne: {
+      nav: {
+        home:'गृहपृष्ठ',
+        about:'हाम्रो बारेमा',
+        gallery:'ग्यालरी',
+        story:'हाम्रो कथा',
+        login:'लगइन'
+      },
+      back:'← पछाडि',
+      openMenu:'मेनु खोल्नुहोस्',
+      closeMenu:'मेनु बन्द गर्नुहोस्',
       allTitle:'हाम्रा सुन्दर सम्झनाहरू',
       photoTitle:'फोटो ग्यालरी',
       videoTitle:'भिडियो सम्झनाहरू',
@@ -806,8 +933,8 @@
       noPhoto:'अहिलेसम्म कुनै फोटो अपलोड गरिएको छैन।',
       noVideo:'अहिलेसम्म कुनै भिडियो अपलोड गरिएको छैन।',
       error:'सम्झनाहरू लोड गर्न सकिएन। पछि फेरि प्रयास गर्नुहोस्।',
-      back:'← पछाडि',
       reactionError:'Reaction सुरक्षित भएन। फेरि प्रयास गर्नुहोस्।',
+      loveLabel:'माया Reaction',
       reactionNames:{
         love:'माया',
         like:'मनपर्‍यो',
@@ -818,6 +945,16 @@
     },
 
     hi: {
+      nav: {
+        home:'होम',
+        about:'हमारे बारे में',
+        gallery:'गैलरी',
+        story:'हमारी कहानी',
+        login:'लॉगिन'
+      },
+      back:'← वापस',
+      openMenu:'मेन्यू खोलें',
+      closeMenu:'मेन्यू बंद करें',
       allTitle:'हमारी खूबसूरत यादें',
       photoTitle:'फोटो गैलरी',
       videoTitle:'वीडियो यादें',
@@ -829,8 +966,8 @@
       noPhoto:'अभी तक कोई फोटो अपलोड नहीं की गई है।',
       noVideo:'अभी तक कोई वीडियो अपलोड नहीं किया गया है।',
       error:'यादें लोड नहीं हो सकीं। कृपया बाद में फिर प्रयास करें।',
-      back:'← वापस',
       reactionError:'Reaction सुरक्षित नहीं हुई। फिर प्रयास करें।',
+      loveLabel:'प्यार Reaction',
       reactionNames:{
         love:'प्यार',
         like:'पसंद',
@@ -858,6 +995,9 @@
   const viewerCaption = document.getElementById('viewerCaption');
   const viewerReactions = document.getElementById('viewerReactions');
 
+  const menuButton = document.getElementById('menuBtn');
+  const navMenuElement = document.getElementById('navMenu');
+
   /* LANGUAGE */
   let currentLanguage =
     window.NiNiSettings?.getLanguage() ||
@@ -874,6 +1014,29 @@
     document.documentElement.lang = currentLanguage;
     languageSelect.value = currentLanguage;
 
+    /* Header navigation translations */
+    document.querySelectorAll('[data-nav]').forEach(link => {
+      const key = link.dataset.nav;
+
+      if (t.nav[key]) {
+        link.textContent = t.nav[key];
+      }
+    });
+
+    /* Back button */
+    document.getElementById('backButton').textContent = t.back;
+
+    /* Menu accessibility text */
+    const menuIsOpen = navMenuElement.classList.contains('open');
+
+    menuButton.setAttribute(
+      'aria-label',
+      menuIsOpen ? t.closeMenu : t.openMenu
+    );
+
+    menuButton.setAttribute('aria-expanded', String(menuIsOpen));
+
+    /* Heading */
     const heading = document.getElementById('pageHeading');
 
     if (galleryType === 'photo') {
@@ -891,8 +1054,7 @@
           ? t.videoSubtitle
           : t.allSubtitle;
 
-    document.getElementById('backButton').textContent = t.back;
-
+    /* Gallery message */
     if (message.dataset.state === 'loading') {
       message.textContent = t.loading;
     } else if (message.dataset.state === 'empty') {
@@ -906,11 +1068,14 @@
       message.textContent = t.error;
     }
 
+    /* Reaction option names */
     document.querySelectorAll('.reaction-option').forEach(button => {
       const type = button.dataset.reaction;
       const small = button.querySelector('small');
 
-      if (small) small.textContent = t.reactionNames[type];
+      if (small) {
+        small.textContent = t.reactionNames[type];
+      }
     });
 
     document.querySelectorAll('.reaction-icon').forEach(icon => {
@@ -919,6 +1084,11 @@
       if (type) {
         icon.setAttribute('aria-label', t.reactionNames[type]);
       }
+    });
+
+    /* Update all Love buttons */
+    reactionControls.forEach((controls, memoryId) => {
+      updateReactionButtons(memoryId);
     });
   }
 
@@ -941,9 +1111,13 @@
     changeLanguage(event.target.value);
   });
 
+  /* Settings.js sends this event when its language option is selected */
   window.addEventListener('nini-language-change', event => {
     const language = event.detail?.language;
-    if (language) changeLanguage(language);
+
+    if (language) {
+      changeLanguage(language);
+    }
   });
 
   /* GALLERY MESSAGE */
@@ -1020,12 +1194,22 @@
 
   function unregisterReactionControl(memoryId, control) {
     const controls = reactionControls.get(memoryId);
-    if (!controls) return;
 
-    controls.delete(control);
+    if (controls) {
+      controls.delete(control);
 
-    if (controls.size === 0) {
-      reactionControls.delete(memoryId);
+      if (controls.size === 0) {
+        reactionControls.delete(memoryId);
+      }
+    }
+
+    /* Remove its picker when the viewer closes */
+    if (control?._reactionPicker) {
+      if (activePicker === control._reactionPicker) {
+        activePicker = null;
+      }
+
+      control._reactionPicker.remove();
     }
   }
 
@@ -1053,12 +1237,23 @@
         'aria-label',
         selected
           ? translations[currentLanguage].reactionNames[selected]
-          : 'Love reaction'
+          : translations[currentLanguage].loveLabel
       );
 
       button.title = selected
         ? translations[currentLanguage].reactionNames[selected]
-        : 'Love';
+        : translations[currentLanguage].reactionNames.love;
+
+      const picker = control._reactionPicker;
+
+      if (picker) {
+        picker.querySelectorAll('.reaction-option').forEach(option => {
+          option.classList.toggle(
+            'selected',
+            option.dataset.reaction === selected
+          );
+        });
+      }
     });
   }
 
@@ -1128,9 +1323,9 @@
     });
 
     try {
-      /* Supabase function toggles same reaction off */
       await setMemoryReaction(memory.id, type);
 
+      /* Same reaction removes it; different reaction replaces it */
       const nextSelection = selectedBefore === type ? null : type;
 
       setMyReaction(memory.id, nextSelection);
@@ -1168,8 +1363,15 @@
     const pickerRect = picker.getBoundingClientRect();
     const margin = 10;
 
-    let left = rect.right - pickerRect.width;
-    left = Math.max(margin, Math.min(left, window.innerWidth - pickerRect.width - margin));
+    const availableWidth = window.innerWidth - margin * 2;
+    const pickerWidth = Math.min(pickerRect.width, availableWidth);
+
+    let left = rect.right - pickerWidth;
+
+    left = Math.max(
+      margin,
+      Math.min(left, window.innerWidth - pickerWidth - margin)
+    );
 
     let top = rect.top - pickerRect.height - 9;
 
@@ -1181,6 +1383,7 @@
       top = window.innerHeight - pickerRect.height - margin;
     }
 
+    picker.style.width = `${pickerWidth}px`;
     picker.style.left = `${left}px`;
     picker.style.top = `${Math.max(margin, top)}px`;
     picker.style.visibility = 'visible';
@@ -1229,6 +1432,7 @@
 
       activePicker = picker;
       positionPicker(picker, loveButton);
+      updateReactionButtons(memory.id);
     }
 
     Object.entries(reactionMeta).forEach(([type, emoji]) => {
@@ -1262,10 +1466,11 @@
       picker.appendChild(option);
     });
 
-    /* Picker is outside the card to avoid overflow clipping */
+    /* Keep picker outside the card */
     document.body.appendChild(picker);
+    area._reactionPicker = picker;
 
-    /* Hold for one second */
+    /* Hold for 500 milliseconds */
     loveButton.addEventListener('pointerdown', event => {
       if (event.button !== undefined && event.button !== 0) return;
 
@@ -1278,7 +1483,7 @@
         holdTimer = null;
         longPressTriggered = true;
         openPicker();
-      }, 1000);
+      }, 500);
     });
 
     loveButton.addEventListener('pointerup', event => {
@@ -1327,7 +1532,7 @@
     return area;
   }
 
-  /* Close picker when scrolling or tapping outside */
+  /* CLOSE PICKER WHEN TAPPING OUTSIDE */
   document.addEventListener('pointerdown', event => {
     if (!activePicker) return;
 
@@ -1427,7 +1632,9 @@
   });
 
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeViewer();
+    if (event.key === 'Escape') {
+      closeViewer();
+    }
   });
 
   /* MEMORY CARD */
