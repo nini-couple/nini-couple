@@ -7,9 +7,7 @@
   <meta name="theme-color" content="#090909">
   <meta name="description" content="NiNi Couple — Our memories, moments and forever love story.">
   <meta property="og:site_name" content="NiNi ᥫ᭡ Couple">
-
   <title>NiNi Couple | Forever Together</title>
-
   <link rel="icon" type="image/png" href="./file_000000003c2882119f4f1f62617357c0.png">
 
   <script type="application/ld+json">
@@ -25,51 +23,46 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <style>
     :root {
-      --black: #090909;
-      --midnight: #111111;
-      --gold: #d6b56d;
-      --light-gold: #f0dca8;
-      --white: #f7f4ed;
-      --muted: #aaa49a;
-      --border: rgba(214,181,109,.25);
+      --black:#090909;
+      --midnight:#111111;
+      --gold:#d6b56d;
+      --light-gold:#f0dca8;
+      --white:#f7f4ed;
+      --muted:#aaa49a;
+      --border:rgba(214,181,109,.25);
+      --page-bg:#090909;
+      --card-bg:#111111;
+      --text-color:#f7f4ed;
+      --muted-color:#aaa49a;
+      --header-bg:rgba(9,9,9,.94);
     }
 
     * { margin:0; padding:0; box-sizing:border-box; }
-
     html { scroll-behavior:smooth; }
-
     body {
-      background:var(--black);
-      color:var(--white);
+      background:var(--page-bg);
+      color:var(--text-color);
       font-family:'DM Sans',sans-serif;
       line-height:1.7;
+      transition:background .3s,color .3s;
     }
-
     a { color:inherit; text-decoration:none; }
-
-    .container {
-      width:min(1120px,90%);
-      margin:auto;
-    }
-
+    .container { width:min(1120px,90%); margin:auto; }
     .gold { color:var(--gold); }
-
-    .serif {
-      font-family:'Cormorant Garamond',serif;
-    }
+    .serif { font-family:'Cormorant Garamond',serif; }
 
     header {
       position:sticky;
       top:0;
       z-index:100;
-      background:rgba(9,9,9,.94);
+      background:var(--header-bg);
       backdrop-filter:blur(14px);
       border-bottom:1px solid var(--border);
+      transition:background .3s;
     }
 
     .navbar {
@@ -78,6 +71,7 @@
       align-items:center;
       justify-content:space-between;
       gap:20px;
+      position:relative;
     }
 
     .logo {
@@ -87,32 +81,100 @@
       color:var(--light-gold);
       letter-spacing:2px;
     }
-
     .logo span { color:var(--white); }
 
-    nav {
-      display:flex;
-      align-items:center;
-      gap:25px;
-    }
-
-    nav a {
-      font-size:12px;
-      color:#d2cec5;
-      transition:.3s;
-    }
-
-    nav a:hover { color:var(--gold); }
-
+    /* HOME PAGE USES ONE HAMBURGER MENU ON ALL SCREEN SIZES */
     .menu-btn {
-      display:none;
+      display:block;
       border:1px solid var(--border);
       background:transparent;
       color:var(--gold);
-      padding:9px 12px;
+      padding:9px 13px;
       font-size:20px;
       border-radius:8px;
+      cursor:pointer;
+      transition:.3s;
     }
+    .menu-btn:hover {
+      background:rgba(214,181,109,.1);
+      border-color:var(--gold);
+    }
+
+    nav#navMenu {
+      display:none;
+      position:absolute;
+      top:76px;
+      right:0;
+      width:min(330px,90vw);
+      max-height:calc(100vh - 95px);
+      overflow-y:auto;
+      background:#0b0b0b;
+      border:1px solid var(--border);
+      border-top:2px solid var(--gold);
+      border-radius:0 0 10px 10px;
+      padding:18px;
+      flex-direction:column;
+      align-items:stretch;
+      gap:5px;
+      box-shadow:0 16px 35px rgba(0,0,0,.35);
+    }
+    nav#navMenu.open { display:flex; }
+
+    nav#navMenu > a {
+      display:block;
+      padding:11px 13px;
+      border-radius:6px;
+      color:#d2cec5;
+      font-size:12px;
+      letter-spacing:1px;
+      transition:.25s;
+    }
+    nav#navMenu > a:hover,
+    nav#navMenu > a.active {
+      color:var(--light-gold);
+      background:rgba(214,181,109,.12);
+    }
+    nav#navMenu > a.active {
+      border-left:3px solid var(--gold);
+      font-weight:700;
+    }
+
+    /* SETTINGS BUTTON MOVED INSIDE THE HOME MENU */
+    #niniSettingsButton {
+      display:flex !important;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      width:100%;
+      min-height:43px;
+      margin-top:12px;
+      padding:10px 14px;
+      border:1px solid var(--border);
+      border-radius:7px;
+      background:rgba(214,181,109,.08);
+      color:var(--light-gold);
+      font-family:'DM Sans',sans-serif;
+      font-size:12px;
+      cursor:pointer;
+    }
+
+    #niniSettingsPanel {
+      position:static !important;
+      inset:auto !important;
+      width:100% !important;
+      max-width:none !important;
+      max-height:none !important;
+      margin-top:10px;
+      display:none;
+      overflow:visible !important;
+      border:1px solid var(--border) !important;
+      border-radius:8px !important;
+      background:#15130f !important;
+      color:#f7f4ed !important;
+      box-shadow:none !important;
+      z-index:1;
+    }
+    #niniSettingsPanel.open { display:block !important; }
 
     /* HOMEPAGE BACKGROUND SLIDESHOW */
     .hero {
@@ -125,7 +187,6 @@
       background:#090909;
       isolation:isolate;
     }
-
     .hero-slide {
       position:absolute;
       inset:0;
@@ -137,12 +198,8 @@
       transition:opacity 1.6s ease-in-out;
       will-change:opacity;
     }
+    .hero-slide.active { opacity:1; }
 
-    .hero-slide.active {
-      opacity:1;
-    }
-
-    /* DARK GRADIENT: HIDES THE BOTTOM EDGE OF THE BACKGROUND PHOTO */
     .hero::after {
       content:'';
       position:absolute;
@@ -157,7 +214,6 @@
       );
       pointer-events:none;
     }
-
     .hero-content {
       width:min(850px,90%);
       margin:auto;
@@ -165,7 +221,6 @@
       position:relative;
       z-index:2;
     }
-
     .eyebrow {
       color:var(--gold);
       text-transform:uppercase;
@@ -173,7 +228,6 @@
       font-size:11px;
       margin-bottom:22px;
     }
-
     .infinity {
       color:var(--gold);
       font-size:60px;
@@ -181,7 +235,6 @@
       margin-bottom:18px;
       text-shadow:0 0 30px rgba(214,181,109,.25);
     }
-
     h1 {
       font-family:'Cormorant Garamond',serif;
       font-size:clamp(55px,10vw,105px);
@@ -189,28 +242,24 @@
       font-weight:500;
       letter-spacing:2px;
     }
-
     .hero-names {
       color:var(--light-gold);
       font-family:'Cormorant Garamond',serif;
       font-size:clamp(22px,4vw,34px);
       margin:24px 0 10px;
     }
-
     .hero p {
       color:#d0cbc1;
       font-size:14px;
       max-width:580px;
       margin:15px auto 30px;
     }
-
     .buttons {
       display:flex;
       justify-content:center;
       flex-wrap:wrap;
       gap:13px;
     }
-
     .btn {
       display:inline-block;
       padding:13px 25px;
@@ -220,12 +269,10 @@
       letter-spacing:1px;
       transition:.3s;
     }
-
     .btn-primary {
       background:var(--gold);
       color:#17130b;
     }
-
     .btn:hover {
       background:var(--light-gold);
       color:#111;
@@ -233,28 +280,24 @@
     }
 
     section { padding:85px 0; }
-
     .section-title {
       text-align:center;
       margin-bottom:45px;
     }
-
     .section-title small {
       color:var(--gold);
       letter-spacing:4px;
       font-size:10px;
       text-transform:uppercase;
     }
-
     .section-title h2 {
       font-family:'Cormorant Garamond',serif;
       font-size:clamp(38px,6vw,55px);
       font-weight:500;
       margin-top:8px;
     }
-
     .section-title p {
-      color:var(--muted);
+      color:var(--muted-color);
       font-size:13px;
       margin-top:8px;
     }
@@ -264,14 +307,12 @@
       grid-template-columns:1fr 1fr;
       gap:25px;
     }
-
     .profile {
       background:linear-gradient(145deg,#171717,#0e0e0e);
       border:1px solid var(--border);
       padding:35px;
       text-align:center;
     }
-
     .profile-icon {
       width:85px;
       height:85px;
@@ -283,7 +324,6 @@
       color:var(--gold);
       font-size:28px;
     }
-
     .profile-photo {
       width:120px;
       height:120px;
@@ -293,23 +333,19 @@
       margin:0 auto 20px;
       display:none;
     }
-
     .profile h3 {
       font-family:'Cormorant Garamond',serif;
       font-size:30px;
       color:var(--light-gold);
       overflow-wrap:anywhere;
     }
-
-    .profile p {
-      color:var(--muted);
+    .profile p,
+    .profile-bio {
+      color:var(--muted-color);
       font-size:13px;
       margin-top:8px;
     }
-
     .profile-bio {
-      color:var(--muted);
-      font-size:13px;
       margin-top:12px;
       white-space:pre-wrap;
       overflow-wrap:anywhere;
@@ -321,14 +357,12 @@
       border-bottom:1px solid var(--border);
       text-align:center;
     }
-
     .anniversary-date {
       color:var(--light-gold);
       font-family:'Cormorant Garamond',serif;
       font-size:26px;
       margin-bottom:25px;
     }
-
     .counter {
       display:flex;
       justify-content:center;
@@ -336,14 +370,12 @@
       gap:15px;
       margin:25px 0;
     }
-
     .counter-box {
       min-width:105px;
       padding:20px 15px;
       border:1px solid var(--border);
       background:rgba(255,255,255,.025);
     }
-
     .counter-box strong {
       display:block;
       color:var(--gold);
@@ -351,27 +383,23 @@
       font-size:38px;
       line-height:1.2;
     }
-
     .counter-box span {
-      color:var(--muted);
+      color:var(--muted-color);
       font-size:10px;
       text-transform:uppercase;
       letter-spacing:2px;
     }
-
     #countdown {
       color:var(--light-gold);
       font-size:13px;
       margin-top:20px;
     }
-
     .timeline {
       max-width:750px;
       margin:55px auto 10px;
       text-align:left;
       position:relative;
     }
-
     .timeline-title {
       text-align:center;
       color:var(--light-gold);
@@ -379,19 +407,16 @@
       font-size:34px;
       margin-bottom:35px;
     }
-
     .timeline-item {
       position:relative;
       padding:0 0 35px 35px;
       margin-left:15px;
       border-left:1px solid var(--gold);
     }
-
     .timeline-item:last-child {
       border-left:1px solid transparent;
       padding-bottom:0;
     }
-
     .timeline-item::before {
       content:'';
       position:absolute;
@@ -403,22 +428,19 @@
       background:var(--gold);
       box-shadow:0 0 15px rgba(214,181,109,.5);
     }
-
     .timeline-item h3 {
       color:var(--light-gold);
       font-family:'Cormorant Garamond',serif;
       font-size:25px;
       margin-bottom:4px;
     }
-
     .timeline-item span {
       color:var(--gold);
       font-size:11px;
       letter-spacing:1px;
     }
-
     .timeline-item p {
-      color:var(--muted);
+      color:var(--muted-color);
       font-size:13px;
       margin-top:5px;
     }
@@ -428,38 +450,32 @@
       grid-template-columns:repeat(3,1fr);
       gap:18px;
     }
-
     .feature {
-      background:var(--midnight);
+      background:var(--card-bg);
       border:1px solid var(--border);
       padding:32px 22px;
       text-align:center;
       transition:.3s;
     }
-
     .feature:hover {
       transform:translateY(-5px);
       border-color:var(--gold);
     }
-
     .feature i {
       font-size:27px;
       color:var(--gold);
       margin-bottom:17px;
     }
-
     .feature h3 {
       font-family:'Cormorant Garamond',serif;
       font-size:26px;
       margin-bottom:7px;
     }
-
     .feature p {
       font-size:12px;
-      color:var(--muted);
+      color:var(--muted-color);
       margin-bottom:17px;
     }
-
     .text-link {
       color:var(--gold);
       font-size:11px;
@@ -473,7 +489,6 @@
         url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1600&q=80')
         center/cover;
     }
-
     .quote h2 {
       font-family:'Cormorant Garamond',serif;
       font-size:clamp(32px,6vw,52px);
@@ -481,7 +496,6 @@
       max-width:800px;
       margin:auto;
     }
-
     .quote p {
       color:var(--gold);
       margin-top:20px;
@@ -496,7 +510,6 @@
       gap:15px;
       margin-top:25px;
     }
-
     .socials a {
       width:47px;
       height:47px;
@@ -508,7 +521,6 @@
       font-size:18px;
       transition:.3s;
     }
-
     .socials a:hover {
       background:var(--gold);
       color:#111;
@@ -520,15 +532,12 @@
       text-align:center;
       background:#070707;
     }
-
     footer .logo { font-size:27px; }
-
     footer p {
-      color:var(--muted);
+      color:var(--muted-color);
       font-size:11px;
       margin-top:10px;
     }
-
     .footer-links {
       display:flex;
       justify-content:center;
@@ -539,40 +548,92 @@
       color:#c5bfb3;
     }
 
-    @media(max-width:760px) {
-      .menu-btn { display:block; }
-
-      nav {
-        display:none;
-        position:absolute;
-        top:76px;
-        left:0;
-        right:0;
-        background:#0b0b0b;
-        border-bottom:1px solid var(--border);
-        padding:20px;
-        flex-direction:column;
-        gap:18px;
-      }
-
-      nav.open { display:flex; }
-
-      .hero { min-height:570px; }
-
-      .about-grid { grid-template-columns:1fr; }
-
-      .feature-grid { grid-template-columns:1fr; }
-
-      section { padding:65px 0; }
-
-      .counter-box { min-width:78px; padding:15px 9px; }
-
-      .counter-box strong { font-size:30px; }
-
-      .timeline { margin-top:40px; }
+    /* COMPLETE HOMEPAGE LIGHT THEME */
+    body.home-light-mode {
+      --page-bg:#f7f4ed;
+      --card-bg:#fffdf8;
+      --text-color:#29251d;
+      --muted-color:#746d60;
+      --border:rgba(151,119,57,.28);
+      --header-bg:rgba(250,247,239,.96);
+      background:var(--page-bg);
+      color:var(--text-color);
+    }
+    body.home-light-mode header {
+      background:var(--header-bg);
+    }
+    body.home-light-mode .logo { color:#8b6a2d; }
+    body.home-light-mode .logo span { color:#393329; }
+    body.home-light-mode nav#navMenu {
+      background:#fffaf0;
+      border-color:var(--border);
+      box-shadow:0 16px 35px rgba(70,50,20,.14);
+    }
+    body.home-light-mode nav#navMenu > a { color:#514838; }
+    body.home-light-mode nav#navMenu > a:hover,
+    body.home-light-mode nav#navMenu > a.active {
+      color:#795b25;
+      background:rgba(180,139,61,.13);
+    }
+    body.home-light-mode #niniSettingsButton {
+      color:#795b25;
+      background:#f5eddb;
+    }
+    body.home-light-mode #niniSettingsPanel {
+      background:#fffaf0 !important;
+      color:#393329 !important;
+    }
+    body.home-light-mode .profile {
+      background:linear-gradient(145deg,#fffdf8,#f2ecdf);
+    }
+    body.home-light-mode .profile h3,
+    body.home-light-mode .timeline-item h3,
+    body.home-light-mode .timeline-title,
+    body.home-light-mode .anniversary-date {
+      color:#795b25;
+    }
+    body.home-light-mode .anniversary {
+      background:linear-gradient(135deg,#f3ead7,#fffaf0);
+    }
+    body.home-light-mode .counter-box {
+      background:rgba(255,255,255,.55);
+    }
+    body.home-light-mode .feature {
+      background:#fffdf8;
+    }
+    body.home-light-mode .quote {
+      background:
+        linear-gradient(rgba(20,16,10,.72),rgba(20,16,10,.82)),
+        url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1600&q=80')
+        center/cover;
+      color:#fff;
+    }
+    body.home-light-mode footer {
+      background:#eee6d7;
+    }
+    body.home-light-mode .footer-links { color:#514838; }
+    body.home-light-mode .menu-btn {
+      color:#8b6a2d;
     }
 
-    @media (prefers-reduced-motion: reduce) {
+    @media(max-width:760px) {
+      .hero { min-height:570px; }
+      .about-grid { grid-template-columns:1fr; }
+      .feature-grid { grid-template-columns:1fr; }
+      section { padding:65px 0; }
+      .counter-box { min-width:78px; padding:15px 9px; }
+      .counter-box strong { font-size:30px; }
+      .timeline { margin-top:40px; }
+      nav#navMenu {
+        left:0;
+        right:0;
+        width:100%;
+        top:76px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
       .hero-slide { transition:none; }
     }
   </style>
@@ -584,55 +645,38 @@
   <div class="container navbar">
     <a class="logo" href="index.html">NiNi <span>ᥫ᭡</span></a>
 
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
       <i class="fa-solid fa-bars"></i>
     </button>
 
-    <nav id="navMenu">
-      <a href="index.html">HOME</a>
-      <a href="about.html">ABOUT</a>
-      <a href="gallery.html">GALLERY</a>
-      <a href="love-story.html">OUR STORY</a>
-      <a href="login.html">LOGIN</a>
+    <nav id="navMenu" aria-label="Main navigation">
+      <a href="index.html" class="active" aria-current="page" data-i18n="navHome">HOME</a>
+      <a href="about.html" data-i18n="navAbout">ABOUT</a>
+      <a href="gallery.html" data-i18n="navGallery">GALLERY</a>
+      <a href="love-story.html" data-i18n="navStory">OUR STORY</a>
+      <a href="login.html" data-i18n="navLogin">LOGIN</a>
     </nav>
   </div>
 </header>
 
 <main>
-
   <section class="hero">
-
-    <div
-      class="hero-slide active"
-      id="heroSlideOne"
-      aria-hidden="true"
-      style="background-image:url('./images/nini-couple-home-background-1.jpg')">
-    </div>
-
-    <div
-      class="hero-slide"
-      id="heroSlideTwo"
-      aria-hidden="true">
-    </div>
+    <div class="hero-slide active" id="heroSlideOne" aria-hidden="true"
+      style="background-image:url('./images/nini-couple-home-background-1.jpg')"></div>
+    <div class="hero-slide" id="heroSlideTwo" aria-hidden="true"></div>
 
     <div class="hero-content">
       <div class="infinity">∞</div>
-      <div class="eyebrow">Two Hearts · One Beautiful Journey</div>
-
+      <div class="eyebrow" data-i18n="heroEyebrow">Two Hearts · One Beautiful Journey</div>
       <h1>NiNi <span class="gold">Couple</span></h1>
-
-      <div class="hero-names">
-        Nishchal <span class="gold">♥</span> Nirjala
-      </div>
-
-      <p>
+      <div class="hero-names">Nishchal <span class="gold">♥</span> Nirjala</div>
+      <p data-i18n="heroDescription">
         Every moment becomes a memory, every memory becomes a story,
         and every story is a part of our forever.
       </p>
-
       <div class="buttons">
-        <a href="gallery.html" class="btn btn-primary">EXPLORE MEMORIES</a>
-        <a href="love-story.html" class="btn">READ OUR STORY</a>
+        <a href="gallery.html" class="btn btn-primary" data-i18n="exploreMemories">EXPLORE MEMORIES</a>
+        <a href="love-story.html" class="btn" data-i18n="readStory">READ OUR STORY</a>
       </div>
     </div>
   </section>
@@ -640,37 +684,31 @@
   <section id="about">
     <div class="container">
       <div class="section-title">
-        <small>THE PEOPLE BEHIND THE STORY</small>
-        <h2>Meet <span class="gold">NiNi</span></h2>
-        <p>Two individuals, one beautiful journey.</p>
+        <small data-i18n="aboutEyebrow">THE PEOPLE BEHIND THE STORY</small>
+        <h2><span data-i18n="meet">Meet</span> <span class="gold">NiNi</span></h2>
+        <p data-i18n="aboutDescription">Two individuals, one beautiful journey.</p>
       </div>
 
       <div class="about-grid">
-
         <div class="profile">
-          <div class="profile-icon" id="ownerIcon">
-            <i class="fa-solid fa-user"></i>
-          </div>
+          <div class="profile-icon" id="ownerIcon"><i class="fa-solid fa-user"></i></div>
           <img class="profile-photo" id="ownerPhoto" alt="Owner Profile Photo">
           <h3 id="ownerName">Nishchal Timalsina</h3>
-          <p>Owner · NiNi Couple</p>
+          <p data-i18n="ownerRole">Owner · NiNi Couple</p>
           <div class="profile-bio" id="ownerBio"></div>
         </div>
 
         <div class="profile">
-          <div class="profile-icon" id="partnerIcon">
-            <i class="fa-solid fa-heart"></i>
-          </div>
+          <div class="profile-icon" id="partnerIcon"><i class="fa-solid fa-heart"></i></div>
           <img class="profile-photo" id="partnerPhoto" alt="Partner Profile Photo">
           <h3 id="partnerName">Nirjala Sapkota</h3>
-          <p>Partner · NiNi Couple</p>
+          <p data-i18n="partnerRole">Partner · NiNi Couple</p>
           <div class="profile-bio" id="partnerBio"></div>
         </div>
-
       </div>
 
       <div style="text-align:center;margin-top:30px">
-        <a href="about.html" class="btn">KNOW MORE ABOUT US</a>
+        <a href="about.html" class="btn" data-i18n="knowMore">KNOW MORE ABOUT US</a>
       </div>
     </div>
   </section>
@@ -678,56 +716,42 @@
   <section class="anniversary">
     <div class="container">
       <div class="section-title">
-        <small>OUR SPECIAL DAY</small>
-        <h2>Forever <span class="gold">Begins Here</span></h2>
+        <small data-i18n="specialDay">OUR SPECIAL DAY</small>
+        <h2><span data-i18n="foreverBegins">Forever</span> <span class="gold" data-i18n="beginsHere">Begins Here</span></h2>
       </div>
 
       <div class="anniversary-date">14 May 2026</div>
 
       <div class="counter">
-        <div class="counter-box">
-          <strong id="years">0</strong>
-          <span>Years</span>
-        </div>
-
-        <div class="counter-box">
-          <strong id="months">0</strong>
-          <span>Months</span>
-        </div>
-
-        <div class="counter-box">
-          <strong id="days">0</strong>
-          <span>Days</span>
-        </div>
+        <div class="counter-box"><strong id="years">0</strong><span data-i18n="years">Years</span></div>
+        <div class="counter-box"><strong id="months">0</strong><span data-i18n="months">Months</span></div>
+        <div class="counter-box"><strong id="days">0</strong><span data-i18n="days">Days</span></div>
       </div>
 
       <p id="countdown">Counting our beautiful moments...</p>
 
       <div class="timeline">
-        <h3 class="timeline-title">Our Journey Together ❤️</h3>
+        <h3 class="timeline-title" data-i18n="journeyTitle">Our Journey Together ❤️</h3>
 
         <div class="timeline-item">
           <span>12 DECEMBER 2023</span>
-          <h3>Our First Conversation</h3>
-          <p>The day our beautiful conversations began.</p>
+          <h3 data-i18n="firstConversation">Our First Conversation</h3>
+          <p data-i18n="firstConversationDesc">The day our beautiful conversations began.</p>
         </div>
-
         <div class="timeline-item">
           <span>8 DECEMBER 2025</span>
-          <h3>Our First Meeting</h3>
-          <p>Our first meeting at Bajrabarahi Temple.</p>
+          <h3 data-i18n="firstMeeting">Our First Meeting</h3>
+          <p data-i18n="firstMeetingDesc">Our first meeting at Bajrabarahi Temple.</p>
         </div>
-
         <div class="timeline-item">
           <span>8 MAY 2026</span>
-          <h3>Our New Journey Together</h3>
-          <p>The day we began a new chapter of life together.</p>
+          <h3 data-i18n="newJourney">Our New Journey Together</h3>
+          <p data-i18n="newJourneyDesc">The day we began a new chapter of life together.</p>
         </div>
-
         <div class="timeline-item">
           <span>14 MAY 2026</span>
-          <h3>Our Wedding Day ❤️</h3>
-          <p>The day we promised to stay together forever.</p>
+          <h3 data-i18n="weddingDay">Our Wedding Day ❤️</h3>
+          <p data-i18n="weddingDayDesc">The day we promised to stay together forever.</p>
         </div>
       </div>
     </div>
@@ -736,44 +760,37 @@
   <section id="memories">
     <div class="container">
       <div class="section-title">
-        <small>OUR WORLD</small>
-        <h2>Explore Our <span class="gold">Memories</span></h2>
-        <p>Every picture, video and chapter has a special place.</p>
+        <small data-i18n="ourWorld">OUR WORLD</small>
+        <h2><span data-i18n="exploreOur">Explore Our</span> <span class="gold" data-i18n="memories">Memories</span></h2>
+        <p data-i18n="memoriesDescription">Every picture, video and chapter has a special place.</p>
       </div>
 
       <div class="feature-grid">
-
         <div class="feature">
           <i class="fa-regular fa-images"></i>
-          <h3>Photo Gallery</h3>
-          <p>A collection of our favourite moments together.</p>
-          <a href="gallery.html?type=photo" class="text-link">VIEW GALLERY →</a>
+          <h3 data-i18n="photoGallery">Photo Gallery</h3>
+          <p data-i18n="photoDescription">A collection of our favourite moments together.</p>
+          <a href="gallery.html?type=photo" class="text-link" data-i18n="viewGallery">VIEW GALLERY →</a>
         </div>
-
         <div class="feature">
           <i class="fa-solid fa-film"></i>
-          <h3>Video Memories</h3>
-          <p>Our special moments captured in motion.</p>
-          <a href="gallery.html?type=video" class="text-link">WATCH MEMORIES →</a>
+          <h3 data-i18n="videoMemories">Video Memories</h3>
+          <p data-i18n="videoDescription">Our special moments captured in motion.</p>
+          <a href="gallery.html?type=video" class="text-link" data-i18n="watchMemories">WATCH MEMORIES →</a>
         </div>
-
         <div class="feature">
           <i class="fa-solid fa-book-open"></i>
-          <h3>Our Love Story</h3>
-          <p>The journey, chapters and moments that matter.</p>
-          <a href="love-story.html" class="text-link">READ OUR STORY →</a>
+          <h3 data-i18n="loveStory">Our Love Story</h3>
+          <p data-i18n="storyDescription">The journey, chapters and moments that matter.</p>
+          <a href="love-story.html" class="text-link" data-i18n="readOurStory">READ OUR STORY →</a>
         </div>
-
       </div>
     </div>
   </section>
 
   <section class="quote">
     <div class="container">
-      <h2>
-        "Some souls are written in the stars,
-        destined to find each other."
-      </h2>
+      <h2 data-i18n="quoteText">"Some souls are written in the stars, destined to find each other."</h2>
       <p>NI N I COUPLE · FOREVER TOGETHER</p>
     </div>
   </section>
@@ -781,61 +798,302 @@
   <section id="social">
     <div class="container">
       <div class="section-title">
-        <small>STAY CONNECTED</small>
-        <h2>Follow Our <span class="gold">Journey</span></h2>
-        <p>Find us on our social media platforms.</p>
+        <small data-i18n="stayConnected">STAY CONNECTED</small>
+        <h2><span data-i18n="followOur">Follow Our</span> <span class="gold" data-i18n="journey">Journey</span></h2>
+        <p data-i18n="socialDescription">Find us on our social media platforms.</p>
       </div>
 
       <div class="socials">
         <a href="https://www.facebook.com/share/1ALqvRFUWb/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
           <i class="fa-brands fa-facebook-f"></i>
         </a>
-
         <a href="https://www.instagram.com/iamyour__1432/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
           <i class="fa-brands fa-instagram"></i>
         </a>
-
         <a href="https://www.tiktok.com/@weareyours_143?_r=1&_t=ZS-9C3T5qxVyXR" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
           <i class="fa-brands fa-tiktok"></i>
         </a>
       </div>
     </div>
   </section>
-
 </main>
 
 <footer>
   <div class="container">
     <a href="index.html" class="logo">NiNi <span>ᥫ᭡</span> Couple</a>
-
     <div class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="love-story.html">Our Story</a>
-      <a href="login.html">Login</a>
+      <a href="index.html" data-i18n="footerHome">Home</a>
+      <a href="about.html" data-i18n="footerAbout">About</a>
+      <a href="gallery.html" data-i18n="footerGallery">Gallery</a>
+      <a href="love-story.html" data-i18n="footerStory">Our Story</a>
+      <a href="login.html" data-i18n="footerLogin">Login</a>
     </div>
-
-    <p>Made with love · Nishchal & Nirjala</p>
-    <p>© <span id="yearNow"></span> NiNi Couple. All Rights Reserved.</p>
+    <p data-i18n="madeWithLove">Made with love · Nishchal & Nirjala</p>
+    <p>© <span id="yearNow"></span> NiNi Couple. <span data-i18n="rights">All Rights Reserved.</span></p>
   </div>
 </footer>
 
 <script>
-  /* MOBILE NAVIGATION */
+  /* HOMEPAGE LANGUAGE TRANSLATIONS */
+  const homeTranslations = {
+    en: {
+      navHome:"HOME",navAbout:"ABOUT",navGallery:"GALLERY",navStory:"OUR STORY",navLogin:"LOGIN",
+      heroEyebrow:"Two Hearts · One Beautiful Journey",
+      heroDescription:"Every moment becomes a memory, every memory becomes a story, and every story is a part of our forever.",
+      exploreMemories:"EXPLORE MEMORIES",readStory:"READ OUR STORY",
+      aboutEyebrow:"THE PEOPLE BEHIND THE STORY",meet:"Meet",
+      aboutDescription:"Two individuals, one beautiful journey.",
+      ownerRole:"Owner · NiNi Couple",partnerRole:"Partner · NiNi Couple",knowMore:"KNOW MORE ABOUT US",
+      specialDay:"OUR SPECIAL DAY",foreverBegins:"Forever",beginsHere:"Begins Here",
+      years:"Years",months:"Months",days:"Days",
+      journeyTitle:"Our Journey Together ❤️",firstConversation:"Our First Conversation",
+      firstConversationDesc:"The day our beautiful conversations began.",
+      firstMeeting:"Our First Meeting",firstMeetingDesc:"Our first meeting at Bajrabarahi Temple.",
+      newJourney:"Our New Journey Together",newJourneyDesc:"The day we began a new chapter of life together.",
+      weddingDay:"Our Wedding Day ❤️",weddingDayDesc:"The day we promised to stay together forever.",
+      ourWorld:"OUR WORLD",exploreOur:"Explore Our",memories:"Memories",
+      memoriesDescription:"Every picture, video and chapter has a special place.",
+      photoGallery:"Photo Gallery",photoDescription:"A collection of our favourite moments together.",
+      viewGallery:"VIEW GALLERY →",videoMemories:"Video Memories",
+      videoDescription:"Our special moments captured in motion.",watchMemories:"WATCH MEMORIES →",
+      loveStory:"Our Love Story",storyDescription:"The journey, chapters and moments that matter.",
+      readOurStory:"READ OUR STORY →",
+      quoteText:"Some souls are written in the stars, destined to find each other.",
+      stayConnected:"STAY CONNECTED",followOur:"Follow Our",journey:"Journey",
+      socialDescription:"Find us on our social media platforms.",
+      footerHome:"Home",footerAbout:"About",footerGallery:"Gallery",footerStory:"Our Story",
+      footerLogin:"Login",madeWithLove:"Made with love · Nishchal & Nirjala",
+      rights:"All Rights Reserved.",
+      countdown:"Days Until Our Next Anniversary ❤️",
+      counting:"Counting our beautiful moments..."
+    },
+    ne: {
+      navHome:"गृहपृष्ठ",navAbout:"हाम्रो बारेमा",navGallery:"ग्यालरी",navStory:"हाम्रो कथा",navLogin:"लगइन",
+      heroEyebrow:"दुई मुटु · एउटा सुन्दर यात्रा",
+      heroDescription:"हरेक पल सम्झना बन्छ, हरेक सम्झना कथा बन्छ र हरेक कथा हाम्रो सधैँको यात्राको हिस्सा बन्छ।",
+      exploreMemories:"सम्झनाहरू हेर्नुहोस्",readStory:"हाम्रो कथा पढ्नुहोस्",
+      aboutEyebrow:"यो कथाका मुख्य पात्रहरू",meet:"भेट्नुहोस्",
+      aboutDescription:"दुई व्यक्ति, एउटा सुन्दर यात्रा।",
+      ownerRole:"मालिक · NiNi Couple",partnerRole:"जीवनसाथी · NiNi Couple",knowMore:"हाम्रो बारेमा थप जान्नुहोस्",
+      specialDay:"हाम्रो विशेष दिन",foreverBegins:"सधैँको यात्रा",beginsHere:"यहाँबाट सुरु हुन्छ",
+      years:"वर्ष",months:"महिना",days:"दिन",
+      journeyTitle:"हाम्रो सँगैको यात्रा ❤️",firstConversation:"हाम्रो पहिलो कुराकानी",
+      firstConversationDesc:"त्यही दिनदेखि हाम्रा सुन्दर कुराकानीहरू सुरु भए।",
+      firstMeeting:"हाम्रो पहिलो भेट",firstMeetingDesc:"बजरबाराही मन्दिरमा हाम्रो पहिलो भेट।",
+      newJourney:"हाम्रो नयाँ सँगैको यात्रा",newJourneyDesc:"हामीले जीवनको नयाँ अध्याय सुरु गरेको दिन।",
+      weddingDay:"हाम्रो विवाहको दिन ❤️",weddingDayDesc:"सधैँ सँगै रहने वाचा गरेको दिन।",
+      ourWorld:"हाम्रो संसार",exploreOur:"हाम्रा",memories:"सम्झनाहरू हेर्नुहोस्",
+      memoriesDescription:"हरेक तस्बिर, भिडियो र अध्यायको आफ्नै विशेष स्थान छ।",
+      photoGallery:"फोटो ग्यालरी",photoDescription:"हामीसँग बिताएका मनपर्ने पलहरूको संग्रह।",
+      viewGallery:"ग्यालरी हेर्नुहोस् →",videoMemories:"भिडियो सम्झनाहरू",
+      videoDescription:"भिडियोमा कैद भएका हाम्रा विशेष पलहरू।",watchMemories:"भिडियो हेर्नुहोस् →",
+      loveStory:"हाम्रो प्रेम कथा",storyDescription:"हाम्रो यात्रा, अध्याय र महत्वपूर्ण पलहरू।",
+      readOurStory:"हाम्रो कथा पढ्नुहोस् →",
+      quoteText:"केही आत्माहरू ताराहरूमा लेखिएका हुन्छन्, एकअर्कालाई भेट्नका लागि।",
+      stayConnected:"सम्पर्कमा रहनुहोस्",followOur:"हाम्रो",journey:"यात्रालाई पछ्याउनुहोस्",
+      socialDescription:"हामीलाई सामाजिक सञ्जालमा भेट्नुहोस्।",
+      footerHome:"गृहपृष्ठ",footerAbout:"हाम्रो बारेमा",footerGallery:"ग्यालरी",
+      footerStory:"हाम्रो कथा",footerLogin:"लगइन",
+      madeWithLove:"मायाले बनाइएको · निश्छल र निरजला",rights:"सर्वाधिकार सुरक्षित।",
+      countdown:"हाम्रो अर्को वार्षिकोत्सव आउन बाँकी दिन ❤️",
+      counting:"हाम्रा सुन्दर पलहरू गन्दै..."
+    },
+    hi: {
+      navHome:"होम",navAbout:"हमारे बारे में",navGallery:"गैलरी",navStory:"हमारी कहानी",navLogin:"लॉगिन",
+      heroEyebrow:"दो दिल · एक खूबसूरत सफर",
+      heroDescription:"हर पल एक याद बन जाता है, हर याद एक कहानी बन जाती है और हर कहानी हमारे हमेशा का हिस्सा है।",
+      exploreMemories:"यादें देखें",readStory:"हमारी कहानी पढ़ें",
+      aboutEyebrow:"इस कहानी के मुख्य किरदार",meet:"मिलिए",
+      aboutDescription:"दो लोग, एक खूबसूरत सफर।",
+      ownerRole:"मालिक · NiNi Couple",partnerRole:"जीवनसाथी · NiNi Couple",knowMore:"हमारे बारे में और जानें",
+      specialDay:"हमारा खास दिन",foreverBegins:"हमेशा का सफर",beginsHere:"यहाँ से शुरू होता है",
+      years:"साल",months:"महीने",days:"दिन",
+      journeyTitle:"हमारा साथ का सफर ❤️",firstConversation:"हमारी पहली बातचीत",
+      firstConversationDesc:"वह दिन जब हमारी खूबसूरत बातें शुरू हुईं।",
+      firstMeeting:"हमारी पहली मुलाकात",firstMeetingDesc:"बजरबाराही मंदिर में हमारी पहली मुलाकात।",
+      newJourney:"हमारा नया सफर",newJourneyDesc:"वह दिन जब हमने जीवन का नया अध्याय शुरू किया।",
+      weddingDay:"हमारी शादी का दिन ❤️",weddingDayDesc:"वह दिन जब हमने हमेशा साथ रहने का वादा किया।",
+      ourWorld:"हमारी दुनिया",exploreOur:"देखें हमारी",memories:"यादें",
+      memoriesDescription:"हर तस्वीर, वीडियो और अध्याय की अपनी खास जगह है।",
+      photoGallery:"फोटो गैलरी",photoDescription:"हमारे साथ बिताए पसंदीदा पलों का संग्रह।",
+      viewGallery:"गैलरी देखें →",videoMemories:"वीडियो यादें",
+      videoDescription:"वीडियो में कैद हमारे खास पल।",watchMemories:"वीडियो देखें →",
+      loveStory:"हमारी प्रेम कहानी",storyDescription:"हमारा सफर, अध्याय और खास पल।",
+      readOurStory:"हमारी कहानी पढ़ें →",
+      quoteText:"कुछ रूहें सितारों में लिखी होती हैं, एक-दूसरे से मिलने के लिए।",
+      stayConnected:"जुड़े रहें",followOur:"हमारे",journey:"सफर को फॉलो करें",
+      socialDescription:"हमें सोशल मीडिया पर खोजें।",
+      footerHome:"होम",footerAbout:"हमारे बारे में",footerGallery:"गैलरी",
+      footerStory:"हमारी कहानी",footerLogin:"लॉगिन",
+      madeWithLove:"प्यार से बनाया गया · निश्छल और निरजला",rights:"सर्वाधिकार सुरक्षित।",
+      countdown:"हमारी अगली सालगिरह तक बाकी दिन ❤️",
+      counting:"हमारे खूबसूरत पलों की गिनती..."
+    }
+  };
+
+  function applyHomeLanguage(language) {
+    const selected = homeTranslations[language] ? language : 'en';
+    const words = homeTranslations[selected];
+
+    document.documentElement.lang = selected;
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+      const key = element.dataset.i18n;
+      if (words[key] !== undefined) element.textContent = words[key];
+    });
+
+    localStorage.setItem('nini-home-language', selected);
+    updateAnniversary();
+  }
+
+  function getHomeLanguage() {
+    const saved = localStorage.getItem('nini-home-language');
+    return ['en','ne','hi'].includes(saved) ? saved : 'en';
+  }
+
+  /* MENU OPEN / CLOSE */
   const menuBtn = document.getElementById('menuBtn');
   const navMenu = document.getElementById('navMenu');
 
-  menuBtn.addEventListener('click', () => {
-    navMenu.classList.toggle('open');
+  function closeHomeMenu() {
+    navMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+    menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
+    const panel = document.getElementById('niniSettingsPanel');
+    const settingsButton = document.getElementById('niniSettingsButton');
+
+    if (panel) panel.classList.remove('open');
+    if (settingsButton) settingsButton.setAttribute('aria-expanded','false');
+  }
+
+  function openHomeMenu() {
+    navMenu.classList.add('open');
+    menuBtn.setAttribute('aria-expanded','true');
+    menuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+  }
+
+  menuBtn.addEventListener('click', event => {
+    event.stopPropagation();
+    if (navMenu.classList.contains('open')) closeHomeMenu();
+    else openHomeMenu();
   });
 
   navMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => navMenu.classList.remove('open'));
+    link.addEventListener('click', closeHomeMenu);
+  });
+
+  document.addEventListener('click', event => {
+    if (
+      navMenu.classList.contains('open') &&
+      !navMenu.contains(event.target) &&
+      !menuBtn.contains(event.target)
+    ) {
+      closeHomeMenu();
+    }
+  });
+
+  let homeScrollCloseTimer;
+  window.addEventListener('scroll', () => {
+    if (!navMenu.classList.contains('open')) return;
+    clearTimeout(homeScrollCloseTimer);
+    homeScrollCloseTimer = setTimeout(closeHomeMenu,80);
+  }, {passive:true});
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeHomeMenu();
   });
 
   document.getElementById('yearNow').textContent = new Date().getFullYear();
 
+  /* CONNECT THE EXISTING SHARED SETTINGS TO THE HOME MENU */
+  function integrateHomepageSettings() {
+    const settingsButton = document.getElementById('niniSettingsButton');
+    const settingsPanel = document.getElementById('niniSettingsPanel');
+
+    if (!settingsButton || !settingsPanel) return false;
+
+    const headerControls = document.getElementById('niniHeaderControls');
+
+    if (headerControls && headerControls.contains(menuBtn)) {
+      document.querySelector('.navbar').appendChild(menuBtn);
+    }
+
+    if (headerControls && headerControls.parentElement) {
+      headerControls.remove();
+    }
+
+    if (settingsButton.parentElement !== navMenu) {
+      navMenu.appendChild(settingsButton);
+    }
+
+    if (settingsPanel.parentElement !== navMenu) {
+      navMenu.appendChild(settingsPanel);
+    }
+
+    settingsButton.style.display = 'flex';
+    settingsButton.setAttribute('aria-label','Open language and appearance settings');
+
+    if (!settingsButton.dataset.homeLabelApplied) {
+      settingsButton.innerHTML = '<i class="fa-solid fa-gear"></i><span>Settings / सेटिङ</span>';
+      settingsButton.dataset.homeLabelApplied = 'true';
+    }
+
+    settingsButton.addEventListener('click', () => {
+      setTimeout(() => {
+        if (settingsPanel.classList.contains('open')) {
+          navMenu.classList.add('open');
+        }
+      },0);
+    });
+
+    return true;
+  }
+
+  function waitForHomepageSettings(attempt = 0) {
+    if (integrateHomepageSettings()) return;
+    if (attempt < 30) setTimeout(() => waitForHomepageSettings(attempt + 1),200);
+  }
+
+  window.addEventListener('load', () => {
+    waitForHomepageSettings();
+  });
+
+  /* FOLLOW THE SHARED SETTINGS LANGUAGE */
+  window.addEventListener('nini-language-change', event => {
+    const language = event.detail?.language || getHomeLanguage();
+    applyHomeLanguage(language);
+  });
+
+  window.addEventListener('pageshow', () => {
+    applyHomeLanguage(getHomeLanguage());
+    applyHomeTheme();
+  });
+
+  /* HOMEPAGE THEME ONLY */
+  function applyHomeTheme() {
+    const theme = localStorage.getItem('nini-theme');
+    document.body.classList.toggle('home-light-mode', theme === 'light');
+  }
+
+  applyHomeLanguage(getHomeLanguage());
+  applyHomeTheme();
+
+  window.addEventListener('storage', event => {
+    if (event.key === 'nini-theme') applyHomeTheme();
+    if (event.key === 'nini-home-language') applyHomeLanguage(getHomeLanguage());
+  });
+
+  /* Keep the Home page theme in sync with the shared settings panel. */
+  document.addEventListener('click', event => {
+    if (event.target.closest('[data-theme-choice]')) {
+      setTimeout(applyHomeTheme,50);
+    }
+    const languageOption = event.target.closest('[data-language]');
+    if (languageOption) {
+      const language = languageOption.getAttribute('data-language');
+      if (['en','ne','hi'].includes(language)) applyHomeLanguage(language);
+    }
+  });
 
   /* HOMEPAGE BACKGROUND SLIDESHOW */
   const heroBackgrounds = [
@@ -849,7 +1107,6 @@
 
   const heroSlideOne = document.getElementById('heroSlideOne');
   const heroSlideTwo = document.getElementById('heroSlideTwo');
-
   let currentBackgroundIndex = 0;
   let showingFirstLayer = true;
 
@@ -861,12 +1118,9 @@
     imagePreloader.onload = () => {
       const activeLayer = showingFirstLayer ? heroSlideOne : heroSlideTwo;
       const nextLayer = showingFirstLayer ? heroSlideTwo : heroSlideOne;
-
       nextLayer.style.backgroundImage = `url("${nextImageUrl}")`;
-
       nextLayer.classList.add('active');
       activeLayer.classList.remove('active');
-
       showingFirstLayer = !showingFirstLayer;
       currentBackgroundIndex = nextIndex;
     };
@@ -879,13 +1133,12 @@
   }
 
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setInterval(changeHeroBackground, 6000);
+    setInterval(changeHeroBackground,6000);
   }
-
 
   /* ANNIVERSARY COUNTER */
   function updateAnniversary() {
-    const start = new Date(2026, 4, 14);
+    const start = new Date(2026,4,14);
     const today = new Date();
 
     let years = today.getFullYear() - start.getFullYear();
@@ -894,14 +1147,12 @@
 
     if (days < 0) {
       months--;
-      days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+      days += new Date(today.getFullYear(),today.getMonth(),0).getDate();
     }
-
     if (months < 0) {
       years--;
       months += 12;
     }
-
     if (today < start) {
       years = 0;
       months = 0;
@@ -912,20 +1163,17 @@
     document.getElementById('months').textContent = months;
     document.getElementById('days').textContent = days;
 
-    let next = new Date(today.getFullYear(), 4, 14);
-
-    if (today >= next) {
-      next = new Date(today.getFullYear() + 1, 4, 14);
-    }
+    let next = new Date(today.getFullYear(),4,14);
+    if (today >= next) next = new Date(today.getFullYear() + 1,4,14);
 
     const remaining = Math.ceil((next - today) / 86400000);
-
+    const words = homeTranslations[getHomeLanguage()];
     document.getElementById('countdown').textContent =
-      remaining + ' Days Until Our Next Anniversary ❤️';
+      remaining + ' ' + words.countdown;
   }
 
   updateAnniversary();
-  setInterval(updateAnniversary, 60000);
+  setInterval(updateAnniversary,60000);
 </script>
 
 <script type="module">
@@ -941,27 +1189,12 @@
 
       data.forEach(profile => {
         const isOwner = profile.role === 'owner';
+        const name = document.getElementById(isOwner ? 'ownerName' : 'partnerName');
+        const bio = document.getElementById(isOwner ? 'ownerBio' : 'partnerBio');
+        const photo = document.getElementById(isOwner ? 'ownerPhoto' : 'partnerPhoto');
+        const icon = document.getElementById(isOwner ? 'ownerIcon' : 'partnerIcon');
 
-        const name = document.getElementById(
-          isOwner ? 'ownerName' : 'partnerName'
-        );
-
-        const bio = document.getElementById(
-          isOwner ? 'ownerBio' : 'partnerBio'
-        );
-
-        const photo = document.getElementById(
-          isOwner ? 'ownerPhoto' : 'partnerPhoto'
-        );
-
-        const icon = document.getElementById(
-          isOwner ? 'ownerIcon' : 'partnerIcon'
-        );
-
-        if (profile.display_name) {
-          name.textContent = profile.display_name;
-        }
-
+        if (profile.display_name) name.textContent = profile.display_name;
         bio.textContent = profile.bio || '';
 
         if (profile.avatar_url) {
@@ -969,25 +1202,22 @@
             photo.style.display = 'block';
             icon.style.display = 'none';
           };
-
           photo.onerror = () => {
             photo.style.display = 'none';
             icon.style.display = 'grid';
           };
-
           photo.src = profile.avatar_url;
         }
       });
-
     } catch (error) {
-      console.error('Profile loading error:', error);
+      console.error('Profile loading error:',error);
     }
   }
 
   loadPublicProfiles();
 </script>
 
-<!-- SHARED WEBSITE SETTINGS -->
+<!-- SHARED WEBSITE SETTINGS: KEEP settings.js UNCHANGED -->
 <script src="./settings.js" defer></script>
 
 </body>
