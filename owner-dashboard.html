@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -109,6 +110,131 @@
         font-size: 29px;
       }
     }
+
+    /* HOME THEME SYNC - LIGHT MODE */
+    html[data-theme="light"] body {
+      background: #f3eee4;
+      color: #28251f;
+    }
+
+    html[data-theme="light"] .toolbar {
+      background: #f3eee4;
+      border-bottom-color: #b99a5b66;
+    }
+
+    html[data-theme="light"] button,
+    html[data-theme="light"] select {
+      background: #fffaf0;
+      color: #554323;
+      border-color: #b99a5b;
+    }
+
+    html[data-theme="light"] button:hover {
+      background: #c6a96b;
+      color: #211b10;
+    }
+
+    html[data-theme="light"] main {
+      background: #fffaf0;
+      border-color: #c6a96b88;
+      box-shadow: 0 10px 35px #8b795522;
+    }
+
+    html[data-theme="light"] h1,
+    html[data-theme="light"] h2 {
+      color: #92733b;
+    }
+
+    html[data-theme="light"] #welcome {
+      color: #66512d;
+    }
+
+    html[data-theme="light"] #status {
+      color: #665f52;
+    }
+
+    /* Dynamically created dashboard sections */
+    html[data-theme="light"] .profile-section,
+    html[data-theme="light"] .media-card {
+      background: #f8f2e7;
+      border-color: #c6a96b88;
+    }
+
+    html[data-theme="light"] .profile-form input,
+    html[data-theme="light"] .profile-form textarea,
+    html[data-theme="light"] .upload-form input,
+    html[data-theme="light"] .upload-form textarea,
+    html[data-theme="light"] .edit-form input,
+    html[data-theme="light"] .edit-form textarea {
+      background: #fffdf8;
+      color: #28251f;
+      border-color: #c6a96b99;
+    }
+
+    html[data-theme="light"] .profile-form label,
+    html[data-theme="light"] .edit-form label,
+    html[data-theme="light"] .media-card h3 {
+      color: #92733b;
+    }
+
+    html[data-theme="light"] .media-card p {
+      color: #554f43;
+    }
+
+    html[data-theme="light"] .profile-preview {
+      background: #eee5d5;
+    }
+
+    html[data-theme="light"] .media-actions button {
+      background: transparent;
+      color: #80632f;
+      border-color: #b99a5b;
+    }
+
+    html[data-theme="light"] .media-actions button:hover {
+      background: #c6a96b33;
+    }
+
+    html[data-theme="light"] .media-actions .delete-icon {
+      color: #a34d4d;
+      border-color: #bd7777;
+    }
+
+    html[data-theme="light"] .private-reactions {
+      background: #fffaf0;
+      border-color: #c6a96b88;
+    }
+
+    html[data-theme="light"] .private-reactions h4 {
+      color: #92733b;
+    }
+
+    html[data-theme="light"] .reaction-count {
+      color: #443a29;
+      border-color: #c6a96b88;
+    }
+
+    html[data-theme="light"] .no-reaction,
+    html[data-theme="light"] .edit-help {
+      color: #756d60;
+    }
+
+    html[data-theme="light"] .dashboard-edit-box {
+      background: #fffaf0;
+      border-color: #c6a96b;
+    }
+
+    html[data-theme="light"] .dashboard-edit-box h2 {
+      color: #92733b;
+    }
+
+    html[data-theme="light"] .edit-actions .edit-cancel {
+      color: #80632f;
+    }
+
+    html[data-theme="light"] .dashboard-viewer-caption {
+      color: #f0dca8;
+    }
   </style>
 </head>
 
@@ -129,6 +255,95 @@
     <p id="status">Loading dashboard...</p>
     <button id="logout" type="button">Logout</button>
   </main>
+
+  <!-- HOME LANGUAGE AND THEME SYNC -->
+  <script>
+    (() => {
+      const HOME_LANGUAGE_KEY = 'nini-home-language';
+      const HOME_THEME_KEY = 'nini-theme';
+
+      const PAGE_LANGUAGE_KEY = 'nini-page-language-owner-dashboard';
+      const PAGE_THEME_KEY = 'nini-page-theme-owner-dashboard';
+
+      const LEGACY_LANGUAGE_KEY = 'nini-dashboard-language';
+
+      const selector = document.getElementById('languageSelector');
+
+      function getLanguage() {
+        return localStorage.getItem(PAGE_LANGUAGE_KEY) ||
+          localStorage.getItem(HOME_LANGUAGE_KEY) ||
+          localStorage.getItem(LEGACY_LANGUAGE_KEY) ||
+          'en';
+      }
+
+      function getTheme() {
+        return localStorage.getItem(PAGE_THEME_KEY) ||
+          localStorage.getItem(HOME_THEME_KEY) ||
+          'dark';
+      }
+
+      function applySavedTheme() {
+        const theme = getTheme() === 'light' ? 'light' : 'dark';
+
+        document.documentElement.dataset.theme = theme;
+
+        document.querySelector('meta[name="theme-color"]')
+          ?.setAttribute(
+            'content',
+            theme === 'light' ? '#e9e3d5' : '#090909'
+          );
+      }
+
+      function applySavedLanguage() {
+        const language = getLanguage();
+
+        if (!['en', 'ne', 'hi'].includes(language)) return;
+
+        if (selector) {
+          selector.value = language;
+        }
+
+        localStorage.setItem(LEGACY_LANGUAGE_KEY, language);
+
+        document.documentElement.lang = language;
+
+        selector?.dispatchEvent(new Event('change'));
+      }
+
+      applySavedTheme();
+      applySavedLanguage();
+
+      if (selector) {
+        selector.addEventListener('change', () => {
+          const language = selector.value;
+
+          if (!['en', 'ne', 'hi'].includes(language)) return;
+
+          localStorage.setItem(PAGE_LANGUAGE_KEY, language);
+          localStorage.setItem(LEGACY_LANGUAGE_KEY, language);
+
+          document.documentElement.lang = language;
+        });
+      }
+
+      window.addEventListener('storage', (event) => {
+        if (
+          event.key === HOME_LANGUAGE_KEY ||
+          event.key === PAGE_LANGUAGE_KEY ||
+          event.key === LEGACY_LANGUAGE_KEY
+        ) {
+          applySavedLanguage();
+        }
+
+        if (
+          event.key === HOME_THEME_KEY ||
+          event.key === PAGE_THEME_KEY
+        ) {
+          applySavedTheme();
+        }
+      });
+    })();
+  </script>
 
   <script type="module" src="./dashboard.js"></script>
 </body>
