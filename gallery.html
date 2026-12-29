@@ -90,6 +90,12 @@
 
     nav a:hover { color:var(--gold); }
 
+    /* ACTIVE NAVIGATION - GALLERY */
+    .navbar nav a.active {
+      color:var(--gold);
+      font-weight:700;
+    }
+
     .header-tools {
       display:flex;
       align-items:center;
@@ -662,6 +668,13 @@
 
     html[data-theme="light"] nav { background:#e9e3d5 !important; }
     html[data-theme="light"] nav a { color:#514638 !important; }
+
+    /* ACTIVE NAVIGATION IN LIGHT MODE */
+    html[data-theme="light"] .navbar nav a.active {
+      color:#987744 !important;
+      font-weight:700 !important;
+    }
+
     html[data-theme="light"] .logo { color:#806541 !important; }
     html[data-theme="light"] .logo span { color:#514638 !important; }
 
@@ -790,7 +803,7 @@
     <nav id="navMenu">
       <a href="index.html" data-nav="home">HOME</a>
       <a href="about.html" data-nav="about">ABOUT</a>
-      <a href="gallery.html" data-nav="gallery">GALLERY</a>
+      <a href="gallery.html" data-nav="gallery" class="active" aria-current="page">GALLERY</a>
       <a href="love-story.html" data-nav="story">OUR STORY</a>
       <a href="login.html" data-nav="login">LOGIN</a>
     </nav>
