@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -122,6 +121,60 @@
       line-height: 1.6;
     }
 
+    /* HOME PAGE LIGHT MODE */
+    html[data-theme="light"] body {
+      background: #e9e3d5;
+      color: #40382d;
+    }
+
+    html[data-theme="light"] .login {
+      background: #f0eadd;
+      border-color: #d6c7a8;
+      box-shadow: 0 12px 40px rgba(65,49,27,.10);
+    }
+
+    html[data-theme="light"] h1 {
+      color: #765d37;
+    }
+
+    html[data-theme="light"] .subtitle {
+      color: #625747;
+    }
+
+    html[data-theme="light"] label {
+      color: #806541;
+    }
+
+    html[data-theme="light"] input {
+      background: #f3ede1;
+      color: #40382d;
+      border-color: #cdbb98;
+    }
+
+    html[data-theme="light"] .forgot a {
+      color: #806541;
+    }
+
+    html[data-theme="light"] #message {
+      color: #705b3d;
+    }
+
+    html[data-theme="light"] .toolbar button,
+    html[data-theme="light"] .toolbar select {
+      background: #f0eadd;
+      color: #705b3d;
+      border-color: #cdbb98;
+    }
+
+    html[data-theme="light"] .login-button {
+      background: #d5b978;
+      color: #171717;
+    }
+
+    html[data-theme="light"] .login-button:hover {
+      background: #c9a961;
+    }
+
     @media (max-width: 420px) {
       .login { padding: 27px 20px; }
       h1 { font-size: 35px; }
@@ -211,8 +264,25 @@
       }
     };
 
-    let currentLanguage =
-      localStorage.getItem('nini-dashboard-language') || 'en';
+    /* SHARED HOME PAGE SETTINGS */
+    const HOME_LANGUAGE_KEY = 'nini-home-language';
+    const HOME_THEME_KEY = 'nini-theme';
+    const PAGE_LANGUAGE_KEY = 'nini-page-language-login';
+    const PAGE_THEME_KEY = 'nini-page-theme-login';
+
+    const supportedLanguages = ['en', 'ne', 'hi'];
+
+    function getSavedLanguage() {
+      const saved =
+        localStorage.getItem(PAGE_LANGUAGE_KEY) ||
+        localStorage.getItem(HOME_LANGUAGE_KEY) ||
+        localStorage.getItem('nini-dashboard-language') ||
+        'en';
+
+      return supportedLanguages.includes(saved) ? saved : 'en';
+    }
+
+    let currentLanguage = getSavedLanguage();
 
     function t(key) {
       return translations[currentLanguage][key] || translations.en[key];
@@ -220,24 +290,73 @@
 
     function applyLanguage() {
       document.documentElement.lang = currentLanguage;
+
       document.getElementById('subtitle').textContent = t('subtitle');
       document.getElementById('emailLabel').textContent = t('email');
       document.getElementById('passwordLabel').textContent = t('password');
       document.getElementById('loginButton').textContent = t('login');
+
       forgotLink.textContent = t('forgot');
       document.getElementById('backButton').textContent = t('back');
+
+      languageSelector.value = currentLanguage;
     }
 
-    languageSelector.value = currentLanguage;
-    applyLanguage();
+    /* APPLY SAVED HOME THEME */
+    function applySavedTheme() {
+      const savedTheme =
+        localStorage.getItem(PAGE_THEME_KEY) ||
+        localStorage.getItem(HOME_THEME_KEY) ||
+        'dark';
 
+      const theme = savedTheme === 'light' ? 'light' : 'dark';
+
+      document.documentElement.dataset.theme = theme;
+
+      document.querySelector('meta[name="theme-color"]')
+        ?.setAttribute(
+          'content',
+          theme === 'light' ? '#e9e3d5' : '#090909'
+        );
+    }
+
+    applyLanguage();
+    applySavedTheme();
+
+    /* LOGIN PAGE LANGUAGE SELECTOR */
     languageSelector.addEventListener('change', () => {
-      currentLanguage = languageSelector.value;
-      localStorage.setItem('nini-dashboard-language', currentLanguage);
+      currentLanguage = supportedLanguages.includes(languageSelector.value)
+        ? languageSelector.value
+        : 'en';
+
+      localStorage.setItem(PAGE_LANGUAGE_KEY, currentLanguage);
+
       applyLanguage();
       message.textContent = '';
     });
 
+    /* AUTOMATIC HOME SETTINGS SYNC */
+    window.addEventListener('storage', (event) => {
+      if (
+        event.key === HOME_LANGUAGE_KEY ||
+        event.key === PAGE_LANGUAGE_KEY ||
+        event.key === null
+      ) {
+        currentLanguage = getSavedLanguage();
+        applyLanguage();
+        message.textContent = '';
+      }
+
+      if (
+        event.key === HOME_THEME_KEY ||
+        event.key === PAGE_THEME_KEY ||
+        event.key === null
+      ) {
+        applySavedTheme();
+      }
+    });
+
+    /* BACK BUTTON */
     document.getElementById('backButton').addEventListener('click', () => {
       if (
         document.referrer &&
@@ -249,6 +368,7 @@
       }
     });
 
+    /* FORGOT PASSWORD */
     forgotLink.addEventListener('click', async (event) => {
       event.preventDefault();
 
@@ -270,6 +390,7 @@
       }
     });
 
+    /* LOGIN AUTHENTICATION */
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       message.textContent = t('wait');
