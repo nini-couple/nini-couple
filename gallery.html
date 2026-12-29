@@ -151,9 +151,8 @@
       padding:0 !important;
     }
 
-    #niniHeaderControls #niniSettingsButton,
-    #niniHeaderControls .menu-btn,
-    #niniHeaderControls #menuBtn {
+    /* Settings button */
+    #niniHeaderControls #niniSettingsButton {
       box-sizing:border-box !important;
       display:inline-flex !important;
       align-items:center !important;
@@ -166,9 +165,6 @@
       padding:0 !important;
       flex:0 0 40px !important;
       border-radius:8px !important;
-    }
-
-    #niniHeaderControls #niniSettingsButton {
       border:1px solid rgba(214,181,109,.42) !important;
       background:#171717 !important;
       color:#f0dca8 !important;
@@ -176,8 +172,27 @@
       line-height:1 !important;
     }
 
+    /* Desktop: hide mobile menu button */
+    @media(min-width:901px) {
+      .menu-btn,
+      #niniHeaderControls .menu-btn,
+      #niniHeaderControls #menuBtn {
+        display:none !important;
+      }
+
+      nav {
+        display:flex !important;
+      }
+    }
+
     @media(max-width:900px) {
-      .menu-btn { display:inline-flex; }
+      .menu-btn,
+      #niniHeaderControls .menu-btn,
+      #niniHeaderControls #menuBtn {
+        display:inline-flex !important;
+        align-items:center !important;
+        justify-content:center !important;
+      }
 
       nav {
         display:none;
@@ -658,10 +673,11 @@
       border-color:#cdbb98 !important;
     }
 
+    /* Settings icon remains dark in Light and Dark Mode */
     html[data-theme="light"] #niniHeaderControls #niniSettingsButton {
-      background:#f0eadd !important;
-      color:#806541 !important;
-      border-color:#cdbb98 !important;
+      background:#171717 !important;
+      color:#f0dca8 !important;
+      border-color:rgba(214,181,109,.42) !important;
     }
 
     html[data-theme="light"] .hero {
@@ -836,7 +852,16 @@
   const menuBtn = document.getElementById('menuBtn');
   const navMenu = document.getElementById('navMenu');
 
-  menuBtn.addEventListener('click', () => {
+  /* MENU OPEN / CLOSE */
+  function closeGalleryMenu() {
+    navMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Open menu');
+  }
+
+  menuBtn.addEventListener('click', event => {
+    event.stopPropagation();
+
     const isOpen = navMenu.classList.toggle('open');
 
     menuBtn.setAttribute('aria-expanded', String(isOpen));
@@ -846,11 +871,35 @@
     );
   });
 
+  /* Close when touching outside the menu */
+  document.addEventListener('pointerdown', event => {
+    if (!navMenu.classList.contains('open')) return;
+
+    if (
+      navMenu.contains(event.target) ||
+      menuBtn.contains(event.target)
+    ) {
+      return;
+    }
+
+    closeGalleryMenu();
+  });
+
+  /* Close automatically when scrolling */
+  window.addEventListener('scroll', closeGalleryMenu, {
+    passive:true
+  });
+
+  /* Close after selecting a navigation option */
   navMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navMenu.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-    });
+    link.addEventListener('click', closeGalleryMenu);
+  });
+
+  /* Close when switching to desktop width */
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) {
+      closeGalleryMenu();
+    }
   });
 
   document.getElementById('backButton').addEventListener('click', () => {
