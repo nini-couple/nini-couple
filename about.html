@@ -416,7 +416,13 @@
 
     <nav id="navMenu">
       <a href="index.html" data-i18n="home">HOME</a>
-      <a href="about.html" data-i18n="about">ABOUT</a>
+
+      <!-- ABOUT PAGE: ALWAYS ACTIVE -->
+      <a href="about.html"
+         class="active"
+         aria-current="page"
+         data-i18n="about">ABOUT</a>
+
       <a href="gallery.html" data-i18n="gallery">GALLERY</a>
       <a href="love-story.html" data-i18n="story">OUR STORY</a>
       <a href="login.html" data-i18n="login">LOGIN</a>
@@ -638,17 +644,32 @@
     }
   });
 
-  // Highlight the current page in navigation
+  // Reliable current-page highlighting
+  // Supports /about, /about/, and /about.html
+  function normalizePagePath(path) {
+    let page = path.split('?')[0].split('#')[0];
+
+    page = page.replace(/\/+$/, '');
+
+    if (!page) {
+      return 'index';
+    }
+
+    page = page.split('/').pop().toLowerCase();
+    page = page.replace(/\.html$/, '');
+
+    return page || 'index';
+  }
+
   function highlightCurrentPage() {
-    const currentPage = (
-      window.location.pathname.split('/').pop() || 'index.html'
-    ).toLowerCase();
+    const currentPage = normalizePagePath(
+      window.location.pathname
+    );
 
     navMenu.querySelectorAll('a').forEach(link => {
-      const linkPage = link.getAttribute('href')
-        .split('/')
-        .pop()
-        .toLowerCase();
+      const linkPage = normalizePagePath(
+        new URL(link.getAttribute('href'), window.location.href).pathname
+      );
 
       const isCurrent = linkPage === currentPage;
 
