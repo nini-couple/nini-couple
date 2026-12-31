@@ -1,15 +1,35 @@
+
 import { supabase } from './supabase.js';
 
-// Anonymous visitor key
-function getVisitorKey() {
-  let key = localStorage.getItem('nini_anonymous_visitor_key');
+// Ensure a valid session without replacing an existing Owner/Partner session
+let anonymousSessionPromise = null;
 
-  if (!key) {
-    key = crypto.randomUUID();
-    localStorage.setItem('nini_anonymous_visitor_key', key);
+async function ensureReactionSession() {
+  const { data: sessionData, error: sessionError } =
+    await supabase.auth.getSession();
+
+  if (sessionError) throw sessionError;
+
+  if (sessionData.session) {
+    return sessionData.session;
   }
 
-  return key;
+  if (!anonymousSessionPromise) {
+    anonymousSessionPromise = (async () => {
+      const { data, error } = await supabase.auth.signInAnonymously();
+
+      if (error) throw error;
+      if (!data.session) {
+        throw new Error('Visitor session बनाउन सकिएन।');
+      }
+
+      return data.session;
+    })().finally(() => {
+      anonymousSessionPromise = null;
+    });
+  }
+
+  return anonymousSessionPromise;
 }
 
 // Upload photo or video
@@ -132,17 +152,34 @@ export async function deleteMemory(memory) {
   return true;
 }
 
-// Save or change an anonymous reaction
+// Save, change, or remove the current user's reaction
 export async function setMemoryReaction(memoryId, reactionType) {
-  const { error } = await supabase.rpc('set_memory_reaction', {
-    p_memory_id: memoryId,
-    p_visitor_key: getVisitorKey(),
-    p_reaction_type: reactionType
-  });
+  await ensureReactionSession();
+
+  const { data, error } = await supabase.rpc(
+    'set_memory_reaction_secure',
+    {
+      p_memory_id: memoryId,
+      p_reaction_type: reactionType
+    }
+  );
 
   if (error) throw error;
 
-  return true;
+  return data;
+}
+
+// Get only the current user's own reactions
+export async function getMyMemoryReactions() {
+  await ensureReactionSession();
+
+  const { data, error } = await supabase.rpc(
+    'get_my_memory_reactions'
+  );
+
+  if (error) throw error;
+
+  return data || [];
 }
 
 // Get reaction types for one public memory (no counts)
