@@ -931,7 +931,8 @@
   import {
     getMemories,
     setMemoryReaction,
-    getMemoryReactionTypes
+    getMemoryReactionTypes,
+    getMyMemoryReactions
   } from './media.js';
 
   const params = new URLSearchParams(window.location.search);
@@ -1212,41 +1213,13 @@
   const reactionSelections = new Map();
   let activePicker = null;
 
-  function selectionStorageKey(memoryId) {
-    return `nini_my_reaction_${memoryId}`;
-  }
-
+  /* Store only the current visitor's server-loaded reaction in memory */
   function getMyReaction(memoryId) {
-    if (reactionSelections.has(memoryId)) {
-      return reactionSelections.get(memoryId);
-    }
-
-    let selected = null;
-
-    try {
-      selected = localStorage.getItem(selectionStorageKey(memoryId));
-    } catch (error) {
-      console.warn('Reaction preference unavailable:', error);
-    }
-
-    if (!reactionMeta[selected]) selected = null;
-
-    reactionSelections.set(memoryId, selected);
-    return selected;
+    return reactionSelections.get(memoryId) || null;
   }
 
   function setMyReaction(memoryId, type) {
     reactionSelections.set(memoryId, type || null);
-
-    try {
-      if (type) {
-        localStorage.setItem(selectionStorageKey(memoryId), type);
-      } else {
-        localStorage.removeItem(selectionStorageKey(memoryId));
-      }
-    } catch (error) {
-      console.warn('Could not store reaction preference:', error);
-    }
   }
 
   function registerReactionControl(memoryId, control) {
@@ -1377,8 +1350,6 @@
 
     if (!controls || !controls.size) return;
 
-    const selectedBefore = getMyReaction(memory.id);
-
     controls.forEach(control => {
       const button = control.querySelector('.reaction-love');
       const status = control.querySelector('.reaction-status');
@@ -1388,14 +1359,14 @@
     });
 
     try {
-      await setMemoryReaction(memory.id, type);
+      const savedReaction = await setMemoryReaction(memory.id, type);
 
-      /* Same reaction removes it; different reaction replaces it */
-      const nextSelection = selectedBefore === type ? null : type;
+      setMyReaction(
+        memory.id,
+        reactionMeta[savedReaction] ? savedReaction : null
+      );
 
-      setMyReaction(memory.id, nextSelection);
       updateReactionButtons(memory.id);
-
       await refreshAllReactionIcons(memory);
 
     } catch (error) {
@@ -1749,6 +1720,36 @@
 
     try {
       const memories = await getMemories();
+
+      /*
+        Load only this visitor's own reactions.
+        If anonymous sign-in is unavailable, the public gallery
+        will still remain visible.
+      */
+      reactionSelections.clear();
+
+      try {
+        const myReactions = await getMyMemoryReactions();
+
+        (myReactions || []).forEach(item => {
+          if (
+            item &&
+            item.memory_id &&
+            reactionMeta[item.reaction_type]
+          ) {
+            reactionSelections.set(
+              item.memory_id,
+              item.reaction_type
+            );
+          }
+        });
+
+      } catch (reactionError) {
+        console.warn(
+          'Could not load personal reactions:',
+          reactionError
+        );
+      }
 
       const filteredMemories = (memories || []).filter(memory => {
         if (galleryType === 'photo') {
